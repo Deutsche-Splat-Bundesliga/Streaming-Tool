@@ -1,0 +1,229 @@
+/**
+ * Design Tokens - Modern Design System for DSB Streaming Tool Control Panel
+ * All colors meet WCAG AA contrast requirements on their intended backgrounds
+ */
+
+// ============================================================================
+// COLOR PALETTE
+// ============================================================================
+
+// Brand Colors (from existing branding)
+$brand-primary: #501776;
+$brand-primary-light: #7c3a9c;
+$brand-primary-dark: #3d1159;
+$brand-secondary: #c4c4c4;
+$brand-gold: #f3b038;
+$brand-gold-dark: #b8860b;
+$brand-coral: #b73a38;
+
+// Semantic Colors
+$color-success: #10b981;
+$color-success-hover: #059669;
+$color-warning: #f59e0b;
+$color-warning-hover: #d97706;
+$color-error: #ef4444;
+$color-error-hover: #dc2626;
+$color-info: #3b82f6;
+$color-info-hover: #2563eb;
+
+// Neutral Scale (Gray)
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
+$gray-900: #111827;
+$gray-950: #030712;
+
+// Surface Colors (Dark Theme)
+$surface-base: #0f1115;
+$surface-elevated: #181a1f;
+$surface-elevated-2: #1f2228;
+$surface-hover: #252930;
+$surface-active: #2d323b;
+$surface-border: #2d323b;
+$surface-border-strong: #3d4451;
+
+// Text Colors (Dark Theme)
+$text-primary: #f9fafb;
+$text-secondary: #d1d5db;
+$text-tertiary: #9ca3af;
+$text-muted: #6b7280;
+$text-inverse: #0f1115;
+$text-on-brand: #ffffff;
+$text-on-brand-muted: #e5e7eb;
+
+// Focus & Interaction
+$focus-ring: #60a5fa;
+$focus-ring-offset: #0f1115;
+
+// ============================================================================
+// SPACING SCALE (4px base)
+// ============================================================================
+$space-0: 0;
+$space-1: 0.25rem;  // 4px
+$space-2: 0.5rem;   // 8px
+$space-3: 0.75rem;  // 12px
+$space-4: 1rem;     // 16px
+$space-5: 1.25rem;  // 20px
+$space-6: 1.5rem;   // 24px
+$space-8: 2rem;     // 32px
+$space-10: 2.5rem;  // 40px
+$space-12: 3rem;    // 48px
+$space-16: 4rem;    // 64px
+
+// ============================================================================
+// TYPOGRAPHY
+// ============================================================================
+$font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-family-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+$font-size-xs: 0.75rem;    // 12px
+$font-size-sm: 0.875rem;   // 14px
+$font-size-base: 1rem;     // 16px
+$font-size-lg: 1.125rem;   // 18px
+$font-size-xl: 1.25rem;    // 20px
+$font-size-2xl: 1.5rem;    // 24px
+$font-size-3xl: 1.875rem;  // 30px
+$font-size-4xl: 2.25rem;   // 36px
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.1;
+$line-height-snug: 1.375;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.625;
+
+// ============================================================================
+// BORDER RADIUS
+// ============================================================================
+$radius-none: 0;
+$radius-sm: 0.25rem;   // 4px
+$radius-md: 0.375rem;  // 6px
+$radius-lg: 0.5rem;    // 8px
+$radius-xl: 0.75rem;   // 12px
+$radius-2xl: 1rem;     // 16px
+$radius-full: 9999px;
+
+// ============================================================================
+// SHADOWS
+// ============================================================================
+$shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+$shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+$shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.3);
+
+// ============================================================================
+// TRANSITIONS
+// ============================================================================
+$transition-fast: 100ms ease;
+$transition-base: 150ms ease;
+$transition-slow: 250ms ease;
+
+// ============================================================================
+// Z-INDEX
+// ============================================================================
+$z-dropdown: 100;
+$z-sticky: 200;
+$z-modal-backdrop: 300;
+$z-modal: 400;
+$z-popover: 500;
+$z-tooltip: 600;
+$z-toast: 700;
+
+// ============================================================================
+// LAYOUT
+// ============================================================================
+$sidebar-width: 20rem;
+$topbar-height: 4rem;
+$content-max-width: 1400px;
+
+// ============================================================================
+// CSS CUSTOM PROPERTIES (for runtime theming)
+// ============================================================================
+:root {
+  // Brand
+  --color-brand-primary: #{$brand-primary};
+  --color-brand-primary-light: #{$brand-primary-light};
+  --color-brand-primary-dark: #{$brand-primary-dark};
+  --color-brand-secondary: #{$brand-secondary};
+  --color-brand-gold: #{$brand-gold};
+  --color-brand-gold-dark: #{$brand-gold-dark};
+  --color-brand-coral: #{$brand-coral};
+
+  // Semantic
+  --color-success: #{$color-success};
+  --color-success-hover: #{$color-success-hover};
+  --color-warning: #{$color-warning};
+  --color-warning-hover: #{$color-warning-hover};
+  --color-error: #{$color-error};
+  --color-error-hover: #{$color-error-hover};
+  --color-info: #{$color-info};
+  --color-info-hover: #{$color-info-hover};
+
+  // Surfaces
+  --surface-base: #{$surface-base};
+  --surface-elevated: #{$surface-elevated};
+  --surface-elevated-2: #{$surface-elevated-2};
+  --surface-hover: #{$surface-hover};
+  --surface-active: #{$surface-active};
+  --surface-border: #{$surface-border};
+  --surface-border-strong: #{$surface-border-strong};
+
+  // Text
+  --text-primary: #{$text-primary};
+  --text-secondary: #{$text-secondary};
+  --text-tertiary: #{$text-tertiary};
+  --text-muted: #{$text-muted};
+  --text-inverse: #{$text-inverse};
+  --text-on-brand: #{$text-on-brand};
+  --text-on-brand-muted: #{$text-on-brand-muted};
+
+  // Focus
+  --focus-ring: #{$focus-ring};
+  --focus-ring-offset: #{$focus-ring-offset};
+
+  // Spacing
+  --space-1: #{$space-1};
+  --space-2: #{$space-2};
+  --space-3: #{$space-3};
+  --space-4: #{$space-4};
+  --space-5: #{$space-5};
+  --space-6: #{$space-6};
+  --space-8: #{$space-8};
+
+  // Radius
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-xl: #{$radius-xl};
+  --radius-2xl: #{$radius-2xl};
+  --radius-full: #{$radius-full};
+
+  // Shadows
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  --shadow-xl: #{$shadow-xl};
+
+  // Transitions
+  --transition-fast: #{$transition-fast};
+  --transition-base: #{$transition-base};
+  --transition-slow: #{$transition-slow};
+
+  // Layout
+  --sidebar-width: #{$sidebar-width};
+  --topbar-height: #{$topbar-height};
+
+  // Legacy support (team colors)
+  --team-alpha-color: white;
+  --team-bravo-color: black;
+}

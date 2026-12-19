@@ -1,15 +1,169 @@
-@use '../../mixins' as mixins;
+@use '../../_design-tokens.scss' as tokens;
 
-button {
-  @include mixins.sidebar-button;
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-color: var(--surface-elevated);
+  --mdc-dialog-title-text-color: var(--text-primary);
+  --mdc-dialog-content-text-color: var(--text-secondary);
+  --mdc-dialog-action-button-text-color: var(--text-primary);
+  --mdc-dialog-container-shape: var(--radius-2xl);
+  --mdc-dialog-container-shadow: var(--shadow-xl);
+  --mdc-dialog-scrim-color: rgb(0 0 0 / 0.7);
+  --mdc-dialog-max-width: 560px;
+  --mdc-dialog-min-width: 320px;
+
+  .mat-mdc-dialog-surface {
+    padding: 0;
+    border: 1px solid var(--surface-border);
+    background: var(--surface-elevated);
+  }
 }
 
-h2 {
+.mat-mdc-dialog-title {
+  padding: tokens.$space-5 tokens.$space-6 tokens.$space-2;
+  font-size: tokens.$font-size-xl;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--surface-border);
   margin: 0;
-  font-weight: 400;
-  margin-bottom: 0.5rem;
 }
 
-section {
-  margin-bottom: 1.5rem;
+.mat-mdc-dialog-content {
+  padding: tokens.$space-5 tokens.$space-6;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.mat-mdc-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: tokens.$space-3;
+  padding: tokens.$space-4 tokens.$space-6 tokens.$space-5;
+  border-top: 1px solid var(--surface-border);
+  justify-content: flex-end;
+}
+
+.mat-mdc-dialog-actions[align="end"] {
+  justify-content: flex-end;
+}
+
+.mat-mdc-dialog-actions[align="center"] {
+  justify-content: center;
+}
+
+.mat-mdc-dialog-actions[align="start"] {
+  justify-content: flex-start;
+}
+
+/* Button overrides for dialog actions */
+.mat-mdc-dialog-actions button {
+  height: 40px;
+  padding: 0 tokens.$space-5;
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.mat-mdc-dialog-actions button[mat-dialog-close] {
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  color: var(--text-secondary);
+}
+
+.mat-mdc-dialog-actions button[mat-dialog-close]:hover {
+  background: var(--surface-hover);
+  border-color: var(--surface-border-strong);
+  color: var(--text-primary);
+}
+
+.mat-mdc-dialog-actions button.mat-mdc-dialog-action-primary {
+  background: var(--color-brand-primary);
+  border: none;
+  color: var(--text-on-brand);
+}
+
+.mat-mdc-dialog-actions button.mat-mdc-dialog-action-primary:hover {
+  background: var(--color-brand-primary-light);
+}
+
+.mat-mdc-dialog-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form field styles within dialogs */
+.mat-mdc-dialog-content .mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-dialog-content .mat-mdc-form-field-label {
+  color: var(--text-tertiary) !important;
+}
+
+.mat-mdc-dialog-content .mat-mdc-input-element {
+  color: var(--text-primary) !important;
+  caret-color: var(--color-brand-primary) !important;
+}
+
+.mat-mdc-dialog-content .mat-mdc-form-field-subscript-wrapper {
+  color: var(--text-muted);
+}
+
+.mat-mdc-dialog-content .mat-mdc-select-value {
+  color: var(--text-primary) !important;
+}
+
+.mat-mdc-dialog-content .mat-mdc-select-arrow {
+  color: var(--text-tertiary) !important;
+}
+
+.mat-mdc-dialog-content .mat-mdc-select-panel {
+  background: var(--surface-elevated) !important;
+  border: 1px solid var(--surface-border) !important;
+}
+
+.mat-mdc-dialog-content .mat-mdc-option {
+  color: var(--text-primary) !important;
+}
+
+.mat-mdc-dialog-content .mat-mdc-option:hover {
+  background: var(--surface-hover) !important;
+}
+
+.mat-mdc-dialog-content .mat-mdc-option.mdc-list-item--selected {
+  background: var(--color-brand-primary) / 20% !important;
+  color: var(--color-brand-primary) !important;
+}
+
+/* Color input */
+input[type="color"] {
+  width: 48px;
+  height: 36px;
+  padding: 2px;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  background: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+input[type="color"]:hover {
+  border-color: var(--surface-border-strong);
+  transform: scale(1.05);
+}
+
+input[type="color"]::color-swatch-wrapper {
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--surface-border);
+}
+
+input[type="color"]::color-swatch {
+  border: none;
+  border-radius: var(--radius-sm);
+}
+
+/* Focus visible for dialog elements */
+.mat-mdc-dialog-content *:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }

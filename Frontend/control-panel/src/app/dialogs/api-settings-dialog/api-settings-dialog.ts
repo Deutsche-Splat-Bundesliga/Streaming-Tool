@@ -8,7 +8,6 @@ import { ApiKeyCreated } from '../../models/api-key-created';
 import { ApiKeyAccessLevel } from '../../enums/api-key-access-level';
 import { ToggleSlider } from '../../features/toggle-slider/toggle-slider';
 import { LogService } from '../../services/log';
-import { MarkdownComponent } from 'ngx-markdown';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
 /**
@@ -22,7 +21,6 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
     FormsModule,
     ToggleSlider,
     DatePipe,
-    MarkdownComponent,
     TranslocoDirective,
   ],
   templateUrl: './api-settings-dialog.html',

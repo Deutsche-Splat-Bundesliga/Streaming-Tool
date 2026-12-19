@@ -36,6 +36,11 @@ export class EditCard implements OnInit, OnDestroy {
   private _stateService: BroadcastStateService = inject(BroadcastStateService);
 
   /**
+   * The mode ID of the currently selected mode.
+   */
+  private currentModeId: string | null = null;
+
+  /**
    * Event emitter triggered when the close button of the edit card is clicked.
    */
   @Output() onCloseClick: EventEmitter<void> = new EventEmitter<void>();
@@ -80,6 +85,7 @@ export class EditCard implements OnInit, OnDestroy {
   changeMode(mode: string): void {
     this._log.info('Mode change triggered', { mode });
 
+    this.currentModeId = mode;
     this.onModeChange.emit(mode);
     this.onCloseClick.emit();
 

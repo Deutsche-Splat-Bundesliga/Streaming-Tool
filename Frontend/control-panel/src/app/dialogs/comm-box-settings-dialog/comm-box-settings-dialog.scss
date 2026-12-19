@@ -1,12 +1,119 @@
 @use '../dialog-theme.scss';
+@use '../../../_design-tokens.scss' as tokens;
 
-button.toggle-button {
-  width: 7rem;
+.comm-box-settings-dialog {
+  min-width: 420px;
 }
 
-.comm-box-display-state-buttons__container {
+.comm-box-settings-dialog__form {
+  display: grid;
+  gap: tokens.$space-5;
+}
+
+.comm-box-settings-dialog__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.comm-box-settings-dialog__label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.comm-box-settings-dialog__mode-buttons {
   display: flex;
-  flex-flow: row nowrap;
-  justify-content: flex-start;
-  column-gap: 1rem;
+  gap: tokens.$space-3;
+}
+
+.comm-box-settings-dialog__mode-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: tokens.$space-2;
+  padding: tokens.$space-4 tokens.$space-3;
+  border: 2px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-base);
+  color: var(--text-secondary);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-medium;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.comm-box-settings-dialog__mode-button:hover {
+  border-color: var(--surface-border-strong);
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.comm-box-settings-dialog__mode-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.comm-box-settings-dialog__mode-button--active {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary) / 15%;
+  color: var(--color-brand-primary);
+}
+
+.comm-box-settings-dialog__mode-button--active:hover {
+  background: var(--color-brand-primary) / 25%;
+}
+
+.comm-box-settings-dialog__mode-icon {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+}
+
+.comm-box-settings-dialog__input-with-unit {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+}
+
+.comm-box-settings-dialog__input {
+  flex: 1;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-base;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.comm-box-settings-dialog__input:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.comm-box-settings-dialog__input:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  outline: none;
+}
+
+.comm-box-settings-dialog__unit {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-medium;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.comm-box-settings-dialog__hint {
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+.comm-box-settings-dialog__action-button {
+  min-width: 100px;
 }

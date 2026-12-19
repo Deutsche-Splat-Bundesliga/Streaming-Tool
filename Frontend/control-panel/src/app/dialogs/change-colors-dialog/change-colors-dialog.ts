@@ -2,13 +2,12 @@ import { Component, inject, WritableSignal } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
 import { BroadcastStateService } from '../../services/broadcast-state';
 import { BroadcastState } from '../../models/broadcast-state';
-import { NgStyle } from '@angular/common';
 import { ToggleSlider } from '../../features/toggle-slider/toggle-slider';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-change-colors-dialog',
-  imports: [MatDialogModule, NgStyle, ToggleSlider, TranslocoDirective],
+  imports: [MatDialogModule, ToggleSlider, TranslocoDirective],
   templateUrl: './change-colors-dialog.html',
   styleUrl: './change-colors-dialog.scss',
 })

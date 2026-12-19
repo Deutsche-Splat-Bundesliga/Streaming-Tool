@@ -1,93 +1,310 @@
 @use '@angular/material' as mat;
+@use './_design-tokens.scss' as tokens;
+@use './_mixins.scss' as mixins;
+@use './app/dialogs/dialog-common' as dialog-common;
+
+// Include Material Design core styles
+@include mat.core();
+
+// Register custom theme for dialogs
+$custom-dialog-theme: (
+  container-color: tokens.$surface-elevated,
+  headline-padding: tokens.$space-4 tokens.$space-4 tokens.$space-8 tokens.$space-4,
+  subhead-size: tokens.$font-size-2xl,
+  subhead-weight: tokens.$font-weight-semibold,
+  subhead-color: tokens.$text-primary,
+  supporting-text-color: tokens.$text-secondary,
+  content-padding: tokens.$space-4,
+  with-actions-content-padding: tokens.$space-4,
+  container-shape: tokens.$radius-xl,
+  actions-padding: tokens.$space-2 tokens.$space-4,
+);
+
+@include mat.dialog-overrides($custom-dialog-theme);
 
 :root {
+  // Export design tokens as CSS custom properties for runtime access
+  --color-brand-primary: #{tokens.$brand-primary};
+  --color-brand-primary-light: #{tokens.$brand-primary-light};
+  --color-brand-primary-dark: #{tokens.$brand-primary-dark};
+  --color-brand-secondary: #{tokens.$brand-secondary};
+  --color-brand-gold: #{tokens.$brand-gold};
+  --color-brand-gold-dark: #{tokens.$brand-gold-dark};
+  --color-brand-coral: #{tokens.$brand-coral};
+
+  --color-success: #{tokens.$color-success};
+  --color-success-hover: #{tokens.$color-success-hover};
+  --color-warning: #{tokens.$color-warning};
+  --color-warning-hover: #{tokens.$color-warning-hover};
+  --color-error: #{tokens.$color-error};
+  --color-error-hover: #{tokens.$color-error-hover};
+  --color-info: #{tokens.$color-info};
+  --color-info-hover: #{tokens.$color-info-hover};
+
+  --surface-base: #{tokens.$surface-base};
+  --surface-elevated: #{tokens.$surface-elevated};
+  --surface-elevated-2: #{tokens.$surface-elevated-2};
+  --surface-hover: #{tokens.$surface-hover};
+  --surface-active: #{tokens.$surface-active};
+  --surface-border: #{tokens.$surface-border};
+  --surface-border-strong: #{tokens.$surface-border-strong};
+
+  --text-primary: #{tokens.$text-primary};
+  --text-secondary: #{tokens.$text-secondary};
+  --text-tertiary: #{tokens.$text-tertiary};
+  --text-muted: #{tokens.$text-muted};
+  --text-inverse: #{tokens.$text-inverse};
+  --text-on-brand: #{tokens.$text-on-brand};
+  --text-on-brand-muted: #{tokens.$text-on-brand-muted};
+
+  --focus-ring: #{tokens.$focus-ring};
+  --focus-ring-offset: #{tokens.$focus-ring-offset};
+
+  --space-1: #{tokens.$space-1};
+  --space-2: #{tokens.$space-2};
+  --space-3: #{tokens.$space-3};
+  --space-4: #{tokens.$space-4};
+  --space-5: #{tokens.$space-5};
+  --space-6: #{tokens.$space-6};
+  --space-8: #{tokens.$space-8};
+
+  --radius-sm: #{tokens.$radius-sm};
+  --radius-md: #{tokens.$radius-md};
+  --radius-lg: #{tokens.$radius-lg};
+  --radius-xl: #{tokens.$radius-xl};
+  --radius-2xl: #{tokens.$radius-2xl};
+  --radius-full: #{tokens.$radius-full};
+
+  --shadow-sm: #{tokens.$shadow-sm};
+  --shadow-md: #{tokens.$shadow-md};
+  --shadow-lg: #{tokens.$shadow-lg};
+  --shadow-xl: #{tokens.$shadow-xl};
+
+  --transition-fast: #{tokens.$transition-fast};
+  --transition-base: #{tokens.$transition-base};
+  --transition-slow: #{tokens.$transition-slow};
+
+  --sidebar-width: #{tokens.$sidebar-width};
+  --topbar-height: #{tokens.$topbar-height};
+
+  // Legacy team colors (updated by branding service)
   --team-alpha-color: white;
   --team-bravo-color: black;
-
   --current-division-color: white;
-  --brand-primary-color: #501776;
-  --brand-secondary-color: #c4c4c4;
+  --brand-primary-color: #{tokens.$brand-primary};
+  --brand-secondary-color: #{tokens.$brand-secondary};
   --brand-outline-logo: url('/assets/dsb/DSB_Outline_White.png');
+}
 
-  @include mat.dialog-overrides(
-    (
-      container-color: rgb(68, 72, 88),
-      headline-padding: 1rem 1rem 2rem 1rem,
-      subhead-size: 2rem,
-      subhead-weight: 600,
-      subhead-color: white,
-      supporting-text-color: white,
-      content-padding: 1rem,
-      with-actions-content-padding: 1rem,
-      container-shape: 1rem,
-    )
-  );
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html,
 body {
-  margin: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
 }
 
 body {
+  font-family: #{tokens.$font-family-base};
+  font-size: #{tokens.$font-size-base};
+  line-height: #{tokens.$line-height-normal};
+  color: var(--text-primary);
+  background: var(--surface-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Focus visible styles for accessibility
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+// Remove focus ring for mouse users
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// Selection styles
+::selection {
+  background: var(--color-brand-primary);
+  color: var(--text-on-brand);
+}
+
+// Scrollbar styling
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
   background: transparent;
 }
 
-* {
-  box-sizing: border-box;
+*::-webkit-scrollbar-thumb {
+  background: var(--surface-border-strong);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
-input {
-  padding: 0.75rem;
-  border: none;
-  border-radius: 0.625rem;
-  background: #343744;
-  color: white;
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+  background-clip: padding-box;
+}
 
-  &[type='number'] {
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      display: none;
-      margin: 0;
-    }
+// Form elements base styles
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+input[type='number'] {
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
   }
+  appearance: textfield;
 }
 
-label {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: white;
-  cursor: pointer;
+// Button reset
+button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+// Link styles
+a {
+  color: var(--color-brand-primary-light);
+  text-decoration: none;
+  transition: color var(--transition-fast);
 
   &:hover {
-    cursor: pointer;
+    color: var(--color-brand-primary);
+    text-decoration: underline;
   }
 }
 
-section {
-  display: flex;
-  flex-direction: column;
+// Utility classes
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-select {
-  padding: 0.75rem;
-  border: none;
-  border-radius: 0.625rem;
-  background: #343744;
-  color: white;
+.visually-hidden {
+  @extend .sr-only;
+}
 
-  &:hover {
-    cursor: pointer;
+// Container utility
+.container {
+  width: 100%;
+  max-width: tokens.$content-max-width;
+  margin: 0 auto;
+  padding: 0 tokens.$space-4;
+}
+
+// Animation keyframes
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
-.notifications-container-overlay {
-  bottom: 2rem;
-  right: 2rem;
+@keyframes slide-in-from-top {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in var(--transition-base) ease-out;
+}
+
+.animate-slide-in-from-top {
+  animation: slide-in-from-top var(--transition-base) ease-out;
+}
+
+.animate-slide-in-from-bottom {
+  animation: slide-in-from-bottom var(--transition-base) ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+// Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  :root {
+    --surface-border: var(--text-primary);
+    --surface-border-strong: var(--text-primary);
+    --focus-ring: var(--text-primary);
+  }
 }

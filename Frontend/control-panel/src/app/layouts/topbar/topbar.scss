@@ -1,93 +1,323 @@
-.connection-warning {
-  background-color: #c0392b;
-  color: #fff;
-  text-align: center;
-  padding: 0.375rem 1.5rem;
-  font-size: 0.875rem;
-  font-weight: bold;
-}
+@use '../../../_design-tokens.scss' as tokens;
 
 .topbar {
-  height: 4.5rem;
+  height: var(--topbar-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.5rem;
-  background: #1f1925;
-  background: linear-gradient(
-    90deg,
-    rgba(31, 25, 37, 1) 0%,
-    rgba(120, 70, 40, 1) 50%,
-    rgba(118, 108, 54, 1) 100%
-  );
-  border-bottom: 0.0625rem solid #343744;
+  gap: tokens.$space-4;
+  padding: 0 tokens.$space-4;
+  background: var(--surface-elevated);
+  border-bottom: 1px solid var(--surface-border);
+  flex-shrink: 0;
 }
 
-.tournament-info-section,
-.team-name-score-section {
+.topbar__mobile-toggle {
+  display: none;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface-base);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.topbar__mobile-toggle:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.topbar__mobile-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.topbar__mobile-toggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .topbar__mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.topbar__section {
   display: flex;
-  flex-flow: row nowrap;
   align-items: center;
+  gap: tokens.$space-3;
 }
 
-.team-name-score-section {
-  column-gap: 0.5rem;
+.topbar__section--tournament {
+  flex: 0 0 auto;
 }
 
-input {
-  font-size: 1.125rem;
-  width: 17.5rem;
-  padding: 0.5rem;
+.topbar__section--info {
+  flex: 0 0 auto;
+}
 
-  &.bracket-name-input {
-    text-align: center;
+.topbar__section--teams {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-4;
+  max-width: 600px;
+}
+
+/* Inputs */
+.topbar__input {
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-medium;
+  padding: tokens.$space-2 tokens.$space-4;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-base);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+  min-width: 0;
+}
+
+.topbar__input:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+}
+
+.topbar__input::placeholder {
+  color: var(--text-muted);
+}
+
+.topbar__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.topbar__input--tournament {
+  width: 280px;
+  font-size: tokens.$font-size-xl;
+  font-weight: tokens.$font-weight-bold;
+  text-align: center;
+  background: linear-gradient(135deg, var(--surface-base), var(--surface-elevated));
+  border-color: var(--surface-border-strong);
+}
+
+.topbar__input--number {
+  width: 70px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.topbar__input--bracket {
+  width: 200px;
+  text-align: center;
+}
+
+.topbar__input--team {
+  flex: 1;
+  min-width: 180px;
+  max-width: 280px;
+  font-size: tokens.$font-size-xl;
+  font-weight: tokens.$font-weight-semibold;
+  text-align: center;
+}
+
+.topbar__input--team-alpha {
+  border-color: var(--team-alpha-color) / 50%;
+  background: linear-gradient(135deg, var(--surface-base), var(--team-alpha-color) / 5%);
+}
+
+.topbar__input--team-bravo {
+  border-color: var(--team-bravo-color) / 50%;
+  background: linear-gradient(135deg, var(--surface-base), var(--team-bravo-color) / 5%);
+}
+
+.topbar__input--team-alpha:focus {
+  border-color: var(--team-alpha-color);
+  box-shadow: 0 0 0 3px var(--team-alpha-color) / 20%;
+}
+
+.topbar__input--team-bravo:focus {
+  border-color: var(--team-bravo-color);
+  box-shadow: 0 0 0 3px var(--team-bravo-color) / 20%;
+}
+
+/* Info Groups */
+.topbar__info-group {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+}
+
+.topbar__info-group--bracket {
+  justify-content: center;
+}
+
+.topbar__info-label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.topbar__select {
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-medium;
+  padding: tokens.$space-2 tokens.$space-4;
+  padding-right: tokens.$space-10;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-base);
+  color: var(--text-primary);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right tokens.$space-3 center;
+  transition: all var(--transition-fast);
+}
+
+.topbar__select:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.topbar__select:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+}
+
+.topbar__select--division {
+  min-width: 180px;
+}
+
+.topbar__divider {
+  width: 1px;
+  height: 28px;
+  background: var(--surface-border);
+  flex-shrink: 0;
+}
+
+.topbar__division-color {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--surface-border);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Score Display */
+.topbar__score {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+  padding: tokens.$space-2 tokens.$space-4;
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  min-width: 120px;
+  justify-content: center;
+}
+
+.topbar__score-value {
+  font-size: tokens.$font-size-2xl;
+  font-weight: tokens.$font-weight-bold;
+  font-variant-numeric: tabular-nums;
+  font-family: tokens.$font-family-mono;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.topbar__score-separator {
+  font-size: tokens.$font-size-2xl;
+  font-weight: tokens.$font-weight-medium;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+/* Connection Warning */
+.topbar__connection-warning {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+  padding: tokens.$space-2 tokens.$space-4;
+  background: var(--color-error) / 15%;
+  border: 1px solid var(--color-error) / 50%;
+  border-radius: var(--radius-lg);
+  color: var(--color-error);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-medium;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.topbar__connection-warning svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: tokens.$space-4 tokens.$space-4;
+    gap: tokens.$space-4;
   }
 
-  &.team-alpha-name-input {
-    text-align: right;
+  .topbar__section--teams {
+    order: 3;
+    width: 100%;
+    max-width: none;
   }
 
-  &[type='number'] {
-    text-align: center;
-    width: 2.5rem;
+  .topbar__section--tournament,
+  .topbar__section--info {
+    flex: 1;
+    min-width: 200px;
   }
-}
 
-.tournament-info-section input {
-  margin-left: 0.25rem;
-}
-
-select {
-  padding: 0.5rem;
-  font-size: 1.125rem;
-
-  &.division-select {
-    margin-right: 0.5rem;
+  .topbar__input--tournament {
+    width: 100%;
   }
 }
 
-.division-color-display {
-  height: 2rem;
-  width: 2rem;
-  background-color: var(--current-division-color);
-  margin-right: 0;
-  border-radius: 0.5rem;
-}
+@media (max-width: 768px) {
+  .topbar__section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: tokens.$space-2;
+  }
 
-.info-text {
-  font-size: 1.5rem;
-  font-weight: bold;
-}
+  .topbar__info-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: tokens.$space-1;
+  }
 
-.score {
-  font-size: 1.75rem;
-  font-weight: bold;
-}
+  .topbar__divider {
+    display: none;
+  }
 
-.info-separator {
-  display: block;
-  height: 2rem;
-  padding-left: 0.5rem;
-  margin-right: 0.5rem;
-  border-right: 0.125rem solid white;
+  .topbar__section--teams {
+    flex-direction: column;
+    gap: tokens.$space-3;
+  }
+
+  .topbar__input--team {
+    max-width: none;
+    width: 100%;
+  }
+
+  .topbar__score {
+    width: 100%;
+  }
 }

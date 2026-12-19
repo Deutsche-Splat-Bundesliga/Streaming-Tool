@@ -26,6 +26,13 @@ namespace DSB.StreamBackend.Migrations
                 defaultValue: 0
             );
 
+            migrationBuilder.AddColumn<bool?>(
+                name: "ShowCommentatorBoxManualMode",
+                table: "BroadcastStates",
+                type: "INTEGER",
+                nullable: true
+            );
+
             migrationBuilder.UpdateData(
                 table: "BroadcastStates",
                 keyColumn: "Id",
@@ -41,6 +48,8 @@ namespace DSB.StreamBackend.Migrations
             migrationBuilder.DropColumn(name: "Division", table: "BroadcastStates");
 
             migrationBuilder.DropColumn(name: "Season", table: "BroadcastStates");
+
+            migrationBuilder.DropColumn(name: "ShowCommentatorBoxManualMode", table: "BroadcastStates");
         }
     }
 }

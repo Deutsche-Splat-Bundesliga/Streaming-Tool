@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import { Component, Input, WritableSignal, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { EditCard } from '../edit-card/edit-card';
@@ -13,7 +12,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-map-card',
-  imports: [FormsModule, EditCard, NgClass, TranslocoDirective],
+  imports: [FormsModule, EditCard, TranslocoDirective],
   templateUrl: './map-card.html',
   styleUrl: './map-card.scss',
 })

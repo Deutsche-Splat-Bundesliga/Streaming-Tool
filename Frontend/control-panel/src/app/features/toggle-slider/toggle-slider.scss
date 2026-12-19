@@ -1,39 +1,92 @@
+@use '../../../_design-tokens.scss' as tokens;
+
 :host {
-  --component-height: 2rem;
-  --slider-size: calc(var(--component-height) - 0.625rem);
+  display: inline-flex;
 }
 
-.toggle-slider__container {
+.toggle-slider {
+  appearance: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  --thumb-size: calc(var(--track-height) - 4px);
+}
+
+.toggle-slider:focus-visible {
+  outline: none;
+}
+
+.toggle-slider:focus-visible .toggle-slider__track {
+  box-shadow: 0 0 0 3px var(--focus-ring) / 40%;
+}
+
+.toggle-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.toggle-slider__track {
   position: relative;
-  width: calc(var(--component-height) * 2);
-  height: var(--component-height);
-  border: 0.125rem solid white;
-  background-color: #343744;
-  border-radius: 1rem;
-  transition: background-color 150ms ease;
+  display: block;
+  width: var(--track-width);
+  height: var(--track-height);
+  border-radius: var(--radius-full);
+  background: var(--surface-border-strong);
+  transition: background-color var(--transition-base) ease, box-shadow var(--transition-fast) ease;
 }
 
-.toggle-slider__container:before {
+.toggle-slider__track::before {
   content: '';
   position: absolute;
   top: 50%;
-  left: 0.1875rem;
-  width: var(--slider-size);
-  height: var(--slider-size);
-  background-color: white;
-  border-radius: 100%;
-  transform: translateY(-50%);
-  transition: left 150ms ease;
+  left: 2px;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border-radius: var(--radius-full);
+  background: var(--text-tertiary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-50%) translateX(0) rotate(0deg);
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease;
 }
 
-.toggle-slider__container:hover {
-  cursor: pointer;
+.toggle-slider.toggled .toggle-slider__track {
+  background: var(--color-brand-primary);
 }
 
-:host(.toggled) .toggle-slider__container {
-  background-color: #6d28d9;
+.toggle-slider.toggled .toggle-slider__track::before {
+  transform: translateY(-50%) translateX(calc(var(--track-width) - var(--thumb-size) - 4px)) rotate(180deg);
+  background: var(--text-on-brand);
 }
 
-:host(.toggled) .toggle-slider__container:before {
-  left: calc(100% - var(--slider-size) - 0.1875rem);
+.toggle-slider:hover:not(:disabled) .toggle-slider__track {
+  box-shadow: 0 0 0 1px var(--surface-border-strong);
+}
+
+.toggle-slider.toggled:hover:not(:disabled) .toggle-slider__track {
+  background: var(--color-brand-primary-light);
+  box-shadow: 0 0 0 1px var(--color-brand-primary-light);
+}
+
+.toggle-slider:active:not(:disabled) .toggle-slider__track::before {
+  transform: translateY(-50%) translateX(0) scale(1.1);
+}
+
+.toggle-slider.toggled:active:not(:disabled) .toggle-slider__track::before {
+  transform: translateY(-50%) translateX(calc(var(--track-width) - var(--thumb-size) - 4px)) rotate(180deg) scale(1.1);
+}
+
+/* CSS Custom Properties for sizing */
+.toggle-slider {
+  --track-height: 28px;
+  --track-width: 52px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .toggle-slider__track,
+  .toggle-slider__track::before {
+    transition: none !important;
+  }
 }

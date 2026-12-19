@@ -1,4 +1,15 @@
-import { Component, inject, WritableSignal, OnInit, OnDestroy } from '@angular/core';
+import {
+  Component,
+  inject,
+  WritableSignal,
+  OnInit,
+  OnDestroy,
+  Output,
+  EventEmitter,
+  Input,
+  signal,
+  computed,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BroadcastState } from '../../models/broadcast-state';
 import { BroadcastStateService } from '../../services/broadcast-state';
@@ -21,6 +32,9 @@ import { SettingsDialog } from '../../dialogs/settings-dialog/settings-dialog';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { BrandingService } from '../../services/branding';
 import { BrandingDialog } from '../../dialogs/branding-dialog/branding-dialog';
+import { NotificationManager } from '../../services/notification-manager';
+import { NotificationType } from '../../enums/notification-type';
+import { Notification as NotificationInterface } from '../../models/notification';
 
 @Component({
   selector: 'app-sidebar',
@@ -29,6 +43,9 @@ import { BrandingDialog } from '../../dialogs/branding-dialog/branding-dialog';
   styleUrl: './sidebar.scss',
 })
 export class Sidebar implements OnInit, OnDestroy {
+  @Input() open = false;
+  @Output() closeSidebar = new EventEmitter<void>();
+
   /**
    * Instance for transmitting SignalrEvents
    */
@@ -63,15 +80,43 @@ export class Sidebar implements OnInit, OnDestroy {
   );
 
   /**
-   * Writable signal representing the current broadcast state.
+   * Service for managing toast notifications.
    */
-  state: WritableSignal<BroadcastState> = this.stateService.state;
+  notificationManager: NotificationManager = inject(NotificationManager);
 
   /**
    * Writable signal representing the commentator box time data.
    */
   commentatorBoxTimeData: WritableSignal<CommentatorBoxTimeData> =
     this.commentatorBoxTimeDataService.commentatorBoxTimeData;
+
+  /**
+   * Writable signal representing the current broadcast state.
+   */
+  state: WritableSignal<BroadcastState> = this.stateService.state;
+
+  /**
+   * Local signal tracking whether the commentator box is manually hidden (via sidebar buttons).
+   * This is separate from broadcast state - the sidebar only controls overlay visibility via SignalR,
+   * not the broadcast state itself.
+   */
+  commBoxManualHidden: WritableSignal<boolean> = signal<boolean>(false);
+
+  /**
+   * Derived signal: true when commentator box should be highlighted as "visible/hide-able"
+   * (Hide button highlighted when box is currently hidden)
+   */
+  commBoxIsVisibleForHighlight = computed(() => {
+    return this.commBoxManualHidden();
+  });
+
+  /**
+   * Derived signal: true when commentator box should be highlighted as "show-able"
+   * (Show button highlighted when box is currently visible)
+   */
+  commBoxIsVisibleForShowHighlight = computed(() => {
+    return !this.commBoxManualHidden();
+  });
 
   /**
    * Handle click event for next color button that advances the current color id by one
@@ -158,23 +203,39 @@ export class Sidebar implements OnInit, OnDestroy {
   }
 
   /**
-   * Click event handling for the hide commentator box button
+   * Handle click event for the hide commentator box button
+   * Only hides the commentator box in the overlay via SignalR event,
+   * without changing the broadcast state.
    */
   handleHideButtonClick(): void {
     this._log.trace('Firing click event for commentator box display button to Signalr EventHub', {
       type: CommBoxDisplayEvents.CommBoxHideButtonClicked,
     });
+
+    // Hide the commentator box in the overlay only via SignalR event.
+    // Do not change broadcast state, so the box is not disabled altogether.
     this._signalrEvents.connection?.invoke(CommBoxDisplayEvents.CommBoxHideButtonClicked);
+
+    // Update local highlight state for button toggling
+    this.commBoxManualHidden.set(true);
   }
 
   /**
-   * Click event handling for the show commentator box button
+   * Handle click event for the show commentator box button
+   * Only shows the commentator box in the overlay via SignalR event,
+   * without changing the broadcast state.
    */
   handleShowButtonClick(): void {
     this._log.trace('Firing click event for commentator box display button to Signalr EventHub', {
-      type: CommBoxDisplayEvents.CommBoxHideButtonClicked,
+      type: CommBoxDisplayEvents.CommBoxShowButtonClicked,
     });
+
+    // Show the commentator box in the overlay only via SignalR event.
+    // Do not change broadcast state, so the box is not disabled altogether.
     this._signalrEvents.connection?.invoke(CommBoxDisplayEvents.CommBoxShowButtonClicked);
+
+    // Update local highlight state for button toggling
+    this.commBoxManualHidden.set(false);
   }
 
   /**
@@ -184,7 +245,16 @@ export class Sidebar implements OnInit, OnDestroy {
     this._log.trace('Firing click event for commentator box display button to Signalr EventHub', {
       type: CommBoxDisplayEvents.CommBoxHideButtonClicked,
     });
+
+    // Show the commentator box temporarily via SignalR
     this._signalrEvents.connection?.invoke(CommBoxDisplayEvents.CommBoxShowTempButtonClicked);
+
+    // Show success toast notification
+    this.notificationManager.createTempNotification(
+      NotificationType.Success,
+      'notification.commentator-box-shown-temporarily',
+      5000,
+    );
   }
 
   /**

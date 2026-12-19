@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Sidebar } from '../sidebar/sidebar';
 import { Topbar } from '../topbar/topbar';
@@ -43,6 +43,11 @@ export class MainLayout implements OnInit, OnDestroy {
   );
 
   /**
+   * Signal controlling the mobile sidebar visibility.
+   */
+  protected readonly sidebarOpen = signal(false);
+
+  /**
    * Initialize the main layout and bootstrap required overlay services.
    * @returns void
    */
@@ -77,5 +82,19 @@ export class MainLayout implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this._log.trace('Main Layout destroyed.');
     this._scope.dispose();
+  }
+
+  /**
+   * Toggle the mobile sidebar visibility.
+   */
+  protected toggleSidebar(): void {
+    this.sidebarOpen.update((open) => !open);
+  }
+
+  /**
+   * Close the mobile sidebar.
+   */
+  protected closeSidebar(): void {
+    this.sidebarOpen.set(false);
   }
 }

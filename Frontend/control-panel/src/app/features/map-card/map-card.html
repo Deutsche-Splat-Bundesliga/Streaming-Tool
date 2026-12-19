@@ -1,58 +1,150 @@
-<div
+<article
   class="map-card"
-  [class.counterpick]="!map.isVisible"
-  [class.map-won]="map.winner !== null"
+  [class.map-card--counterpick]="!map.isVisible"
+  [class.map-card--won]="map.winner !== null"
   *transloco="let t"
 >
-  <img
-    class="map-image"
-    [src]="'assets/maps/' + map.mapId + '.png'"
-    alt="{{ t('map.' + map.mapId) }}"
-  />
-  <div class="overlay">
-    <div class="controls" [class.alpha-is-left]="state().alphaIsLeft">
+  <figure class="map-card__media">
+    <img
+      class="map-card__image"
+      [src]="'assets/maps/' + map.mapId + '.png'"
+      [alt]="t('map.' + map.mapId)"
+      loading="eager"
+    />
+    <figcaption class="map-card__overlay" aria-hidden="true"></figcaption>
+  </figure>
+
+  <div class="map-card__content">
+    <!-- Team Controls -->
+    <div
+      class="map-card__controls"
+      [class.map-card__controls--alpha-left]="state().alphaIsLeft"
+      role="group"
+      [attr.aria-label]="t('text.map-winner')"
+    >
       <button
-        class="team-button"
-        [class.toggled]="map.winner === 'alpha'"
-        [ngClass]="state().alphaIsLeft ? 'button-alpha-color' : 'button-bravo-color'"
+        class="map-card__team-button map-card__team-button--alpha"
+        [class.map-card__team-button--won]="map.winner === 'alpha'"
         [disabled]="!map.isVisible"
         (click)="handleWinnerSelection('alpha')"
+        [attr.aria-pressed]="map.winner === 'alpha'"
+        [attr.aria-label]="state().teamAlphaName + ' ' + t('button.select-winner')"
+        type="button"
       >
-        {{ state().teamAlphaName }}
+        <span class="map-card__team-name">{{
+          state().teamAlphaName || t('text.placeholder.team-alpha')
+        }}</span>
+        @if (map.winner === 'alpha') {
+          <svg
+            class="map-card__win-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            aria-hidden="true"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        }
       </button>
+
       <button
-        class="team-button"
-        [class.toggled]="map.winner === 'bravo'"
-        [ngClass]="state().alphaIsLeft ? 'button-bravo-color' : 'button-alpha-color'"
+        class="map-card__team-button map-card__team-button--bravo"
+        [class.map-card__team-button--won]="map.winner === 'bravo'"
         [disabled]="!map.isVisible"
         (click)="handleWinnerSelection('bravo')"
+        [attr.aria-pressed]="map.winner === 'bravo'"
+        [attr.aria-label]="state().teamBravoName + ' ' + t('button.select-winner')"
+        type="button"
       >
-        {{ state().teamBravoName }}
+        <span class="map-card__team-name">{{
+          state().teamBravoName || t('text.placeholder.team-bravo')
+        }}</span>
+        @if (map.winner === 'bravo') {
+          <svg
+            class="map-card__win-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            aria-hidden="true"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        }
       </button>
     </div>
-    <div class="settings__container">
-      <button class="counterpick-button" (click)="handleCounterPickClick()">
-        {{ t('button.counterpick') }}
+
+    <!-- Settings Row 1: Counterpick & Mode -->
+    <div class="map-card__settings-row">
+      <button
+        class="map-card__action-button map-card__action-button--counterpick"
+        (click)="handleCounterPickClick()"
+        [class.map-card__action-button--active]="!map.isVisible"
+        [attr.aria-pressed]="!map.isVisible"
+        [attr.aria-label]="map.isVisible ? t('button.make-counterpick') : t('button.make-visible')"
+        type="button"
+      >
+        <img
+          class="map-card__action-icon"
+          src="assets/misc/counterpick.png"
+          [alt]="map.isVisible ? t('button.counterpick') : t('button.visible')"
+          loading="lazy"
+        />
+        <span>{{ map.isVisible ? t('button.counterpick') : t('button.visible') }}</span>
       </button>
-      <img class="mode-image" [src]="'assets/modes/' + map.modeId + '.png'" alt="Mode Icon" />
+
+      <img
+        class="map-card__mode-image"
+        [src]="'assets/modes/' + map.modeId + '.png'"
+        [alt]="t('mode.' + map.modeId)"
+        loading="lazy"
+      />
     </div>
-    <div class="settings__container">
-      <select [ngModel]="map.mapId" (ngModelChange)="updateMap($event)">
-        @for (entry of availableMaps(); track entry.mapName) {
-          <option [value]="entry.id">
-            {{ entry.mapName }}
-          </option>
+
+    <!-- Settings Row 2: Map Select & Edit -->
+    <div class="map-card__settings-row">
+      <select
+        class="map-card__map-select"
+        [ngModel]="map.mapId"
+        (ngModelChange)="updateMap($event)"
+        [attr.aria-label]="t('text.select-map')"
+      >
+        @for (entry of availableMaps(); track entry.id) {
+          <option [value]="entry.id">{{ entry.mapName }}</option>
         }
       </select>
-      <button class="edit-button" (click)="openEditMenu()">{{ t('button.edit-map') }}</button>
+
+      <button
+        class="map-card__action-button map-card__action-button--edit"
+        (click)="openEditMenu()"
+        [attr.aria-label]="t('button.edit-map')"
+        [attr.aria-expanded]="showEditMenu"
+        type="button"
+      >
+        <svg
+          class="map-card__action-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+        </svg>
+        <span>{{ t('button.edit-map') }}</span>
+      </button>
     </div>
-    @if (showEditMenu) {
-      <app-edit-card
-        class="edit-menu"
-        (onCloseClick)="closeEditMenu()"
-        (onModeChange)="updateMode($event)"
-        (onDeleteMap)="removeMap()"
-      />
-    }
   </div>
-</div>
+
+  <!-- Edit Menu -->
+  @if (showEditMenu) {
+    <app-edit-card
+      class="map-card__edit-menu"
+      (onCloseClick)="closeEditMenu()"
+      (onModeChange)="updateMode($event)"
+      (onDeleteMap)="removeMap()"
+    />
+  }
+</article>

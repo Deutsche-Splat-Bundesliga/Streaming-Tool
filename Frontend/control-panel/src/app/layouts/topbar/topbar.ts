@@ -7,10 +7,12 @@ import {
   afterNextRender,
   AfterRenderRef,
   afterRenderEffect,
+  Input,
+  Output,
+  EventEmitter,
 } from '@angular/core';
 import { BroadcastState } from '../../models/broadcast-state';
 import { BroadcastStateService } from '../../services/broadcast-state';
-import { Signalr } from '../../services/signalr';
 import { LogService } from '../../services/log';
 import { LogScope } from '../../models/log-scope';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +20,7 @@ import { Division } from '../../models/division';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { NotificationManager } from '../../services/notification-manager';
 import { NotificationType } from '../../enums/notification-type';
+import { Signalr as SignalrService } from '../../services/signalr';
 
 @Component({
   selector: 'app-topbar',
@@ -26,6 +29,8 @@ import { NotificationType } from '../../enums/notification-type';
   styleUrl: './topbar.scss',
 })
 export class Topbar implements OnInit, OnDestroy {
+  @Input() sidebarOpen = false;
+  @Output() toggleSidebar = new EventEmitter<void>();
   /**
    * Logger instance for topbar events.
    */
@@ -80,14 +85,29 @@ export class Topbar implements OnInit, OnDestroy {
   state: WritableSignal<BroadcastState> = inject(BroadcastStateService).state;
 
   /**
+   * SignalR service instance for connection state access.
+   */
+  signalrService: SignalrService = inject(SignalrService);
+
+  /**
    * SignalR connection state signal.
    */
-  isConnected: WritableSignal<boolean> = inject(Signalr).isConnected;
+  isConnected: WritableSignal<boolean> = this.signalrService.isConnected;
 
   /**
    * Available divisions for the broadcast state.
    */
   availableDivisions: Division[] = this.stateService.availableDivisions;
+
+  /**
+   * Gets the color for a division by its ID.
+   * @param divisionId - The ID of the division
+   * @returns The division color or a default color if not found
+   */
+  getDivisionColor(divisionId: number): string {
+    const division = this.availableDivisions.find((d) => d.id === divisionId);
+    return division?.color || '#6366f1';
+  }
 
   /**
    * Set initialized status of topbar to `true` 1500ms after render. This prevents the Backend not connected error message from showing during initialization of component

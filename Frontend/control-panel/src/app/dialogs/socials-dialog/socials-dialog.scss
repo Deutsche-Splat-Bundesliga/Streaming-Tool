@@ -1,5 +1,87 @@
 @use '../dialog-theme.scss';
+@use '../../../_design-tokens.scss' as tokens;
 
-.twitter-handle-input {
-  margin-bottom: 1.5rem;
+.socials-dialog {
+  min-width: 420px;
+}
+
+.socials-dialog__form {
+  display: grid;
+  gap: tokens.$space-5;
+}
+
+.socials-dialog__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.socials-dialog__label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.socials-dialog__input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.socials-dialog__prefix {
+  position: absolute;
+  left: tokens.$space-4;
+  font-size: tokens.$font-size-base;
+  font-weight: tokens.$font-weight-medium;
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+.socials-dialog__input {
+  width: 100%;
+  padding: tokens.$space-3 tokens.$space-4;
+  padding-left: tokens.$space-12;
+  font-size: tokens.$font-size-base;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.socials-dialog__prefix--discord {
+  position: static;
+  margin-right: tokens.$space-2;
+  white-space: nowrap;
+}
+
+.socials-dialog__input--discord {
+  padding-left: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.socials-dialog__input:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.socials-dialog__input:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  outline: none;
+}
+
+.socials-dialog__input::placeholder {
+  color: var(--text-muted);
+}
+
+.socials-dialog__hint {
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+.socials-dialog__action-button {
+  min-width: 100px;
 }

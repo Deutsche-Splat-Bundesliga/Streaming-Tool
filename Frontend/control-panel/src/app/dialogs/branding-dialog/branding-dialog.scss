@@ -1,57 +1,78 @@
 @use '../dialog-theme.scss';
+@use '../../../_design-tokens.scss' as tokens;
 
-mat-dialog-content {
+.branding-dialog {
+  min-width: 480px;
+  max-width: 560px;
+}
+
+.branding-dialog__form {
   display: grid;
-  gap: 1rem;
-  max-height: 65vh;
+  gap: tokens.$space-5;
 }
 
-mat-dialog-actions {
-  gap: 0.75rem;
-}
-
-label {
+.branding-dialog__field {
   display: grid;
-  gap: 0.4rem;
+  gap: tokens.$space-1;
 }
 
-.branding-image-dropzone {
-  padding: 0.75rem;
-  border: 0.125rem dashed rgba(255, 255, 255, 0.6);
-  border-radius: 0.625rem;
-  text-align: center;
-
-  &.dragging {
-    border-color: white;
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  input[type='file'] {
-    width: 100%;
-    padding: 0;
-    background: transparent;
-  }
-}
-
-.branding-image-preview {
-  display: grid;
-  justify-items: start;
-  gap: 0.4rem;
+.branding-dialog__preview {
   margin: 0;
-  padding: 0.75rem;
-  border-radius: 0.625rem;
-  background: #242630;
-
-  img {
-    display: block;
-    max-width: 100%;
-    height: 5rem;
-    object-fit: contain;
-  }
+  display: grid;
+  gap: tokens.$space-2;
 }
 
-input[type='color'] {
-  width: 4rem;
-  height: 2.5rem;
-  padding: 0.2rem;
+.branding-dialog__preview-caption {
+  font-size: tokens.$font-size-xs;
+  font-weight: tokens.$font-weight-medium;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.branding-dialog__preview-image {
+  display: block;
+  max-width: 100%;
+  height: 80px;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+}
+
+.branding-dialog__spinner {
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.branding-dialog__color-row {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+}
+
+.branding-dialog__color-value {
+  font-family: tokens.$font-family-mono;
+  font-size: tokens.$font-size-sm;
+  color: var(--text-tertiary);
+  min-width: 80px;
+}
+
+.branding-dialog__action-button .branding-dialog__spinner {
+  width: 18px;
+  height: 18px;
+  margin-right: tokens.$space-2;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .branding-dialog__spinner {
+    animation: none !important;
+  }
 }

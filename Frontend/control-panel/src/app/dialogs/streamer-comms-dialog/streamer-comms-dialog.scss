@@ -1,5 +1,72 @@
 @use '../dialog-theme.scss';
+@use '../../../_design-tokens.scss' as tokens;
 
-.caster1-input {
-  margin-bottom: 0.5rem;
+.streamer-comms-dialog {
+  min-width: 420px;
+}
+
+.streamer-comms-dialog__form {
+  display: grid;
+  gap: tokens.$space-5;
+}
+
+.streamer-comms-dialog__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.streamer-comms-dialog__label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.streamer-comms-dialog__label--inline {
+  margin-bottom: tokens.$space-2;
+}
+
+.streamer-comms-dialog__input {
+  width: 100%;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-base;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.streamer-comms-dialog__input:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.streamer-comms-dialog__input:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  outline: none;
+}
+
+.streamer-comms-dialog__input::placeholder {
+  color: var(--text-muted);
+}
+
+.streamer-comms-dialog__input-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: tokens.$space-4;
+}
+
+.streamer-comms-dialog__action-button {
+  min-width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .streamer-comms-dialog__input-group {
+    grid-template-columns: 1fr;
+    gap: tokens.$space-4;
+  }
 }

@@ -60,6 +60,12 @@ public class BroadcastStateDto
     public bool ShowCommentatorBox { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the commentator box should be shown in manual mode.
+    /// Null when in automatic mode, true/false when in manual mode.
+    /// </summary>
+    public bool? ShowCommentatorBoxManualMode { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the infobox is shown.
     /// </summary>
     public bool ShowInfobox { get; set; } = true;
