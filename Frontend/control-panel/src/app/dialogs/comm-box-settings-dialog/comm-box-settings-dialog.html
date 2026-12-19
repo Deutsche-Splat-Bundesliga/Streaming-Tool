@@ -1,84 +1,129 @@
-<main *transloco="let t">
+<main *transloco="let t" class="comm-box-settings-dialog">
   <h1 mat-dialog-title>{{ t('text.show-hide-commbox') }}</h1>
+
   <mat-dialog-content>
-    <h2>{{ t('text.comm-box-blend-mode') }}</h2>
-    <div class="comm-box-display-state-buttons__container">
-      <button
-        class="toggle-button display-mode-button manual-display-mode-button"
-        [class.toggled]="commentatorBoxTimeData().displayMode === commBoxDisplayMode.Manual"
-        (click)="
-          commentatorBoxTimeDataService.update({
-            displayMode: commBoxDisplayMode.Manual,
-          })
-        "
-      >
-        {{ t('button.blend-mode-manual') }}
-      </button>
-      <button
-        class="toggle-button display-mode-button auto-display-mode-button"
-        [class.toggled]="commentatorBoxTimeData().displayMode === commBoxDisplayMode.Auto"
-        (click)="
-          commentatorBoxTimeDataService.update({
-            displayMode: commBoxDisplayMode.Auto,
-          })
-        "
-      >
-        {{ t('button.blend-mode-auto') }}
-      </button>
+    <div class="comm-box-settings-dialog__form">
+      <!-- Display Mode Selection -->
+      <div class="comm-box-settings-dialog__field">
+        <label class="comm-box-settings-dialog__label">{{ t('text.comm-box-blend-mode') }}</label>
+        <div class="comm-box-settings-dialog__mode-buttons" role="radiogroup" [attr.aria-label]="t('text.comm-box-blend-mode')">
+          <button
+            class="comm-box-settings-dialog__mode-button"
+            [class.comm-box-settings-dialog__mode-button--active]="commentatorBoxTimeData().displayMode === commBoxDisplayMode.Manual"
+            (click)="
+              commentatorBoxTimeDataService.update({
+                displayMode: commBoxDisplayMode.Manual,
+              })
+            "
+            [attr.aria-pressed]="commentatorBoxTimeData().displayMode === commBoxDisplayMode.Manual"
+            [attr.aria-label]="t('button.blend-mode-manual')"
+            role="radio"
+            type="button"
+          >
+            <svg class="comm-box-settings-dialog__mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>{{ t('button.blend-mode-manual') }}</span>
+          </button>
+
+          <button
+            class="comm-box-settings-dialog__mode-button"
+            [class.comm-box-settings-dialog__mode-button--active]="commentatorBoxTimeData().displayMode === commBoxDisplayMode.Auto"
+            (click)="
+              commentatorBoxTimeDataService.update({
+                displayMode: commBoxDisplayMode.Auto,
+              })
+            "
+            [attr.aria-pressed]="commentatorBoxTimeData().displayMode === commBoxDisplayMode.Auto"
+            [attr.aria-label]="t('button.blend-mode-auto')"
+            role="radio"
+            type="button"
+          >
+            <svg class="comm-box-settings-dialog__mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            <span>{{ t('button.blend-mode-auto') }}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Manual Mode Settings -->
+      @switch (commentatorBoxTimeData().displayMode) {
+        @case (commBoxDisplayMode.Manual) {
+          <div class="comm-box-settings-dialog__field">
+            <label class="comm-box-settings-dialog__label" for="hide-interval">{{ t('text.time-visible') }}</label>
+            <div class="comm-box-settings-dialog__input-with-unit">
+              <input
+                id="hide-interval"
+                class="comm-box-settings-dialog__input"
+                type="number"
+                min="5"
+                [ngModel]="commentatorBoxTimeData().hideDisplayIntervalInSeconds"
+                (ngModelChange)="
+                  commentatorBoxTimeDataService.update({
+                    hideDisplayIntervalInSeconds: $event,
+                  })
+                "
+                [attr.aria-label]="t('text.time-visible')"
+              />
+              <span class="comm-box-settings-dialog__unit">{{ t('text.seconds') }}</span>
+            </div>
+            <span class="comm-box-settings-dialog__hint">{{ t('text.manual-mode-hint') }}</span>
+          </div>
+        }
+
+        @case (commBoxDisplayMode.Auto) {
+          <div class="comm-box-settings-dialog__field">
+            <label class="comm-box-settings-dialog__label" for="hide-interval-auto">{{ t('text.time-visible') }}</label>
+            <div class="comm-box-settings-dialog__input-with-unit">
+              <input
+                id="hide-interval-auto"
+                class="comm-box-settings-dialog__input"
+                type="number"
+                min="5"
+                [ngModel]="commentatorBoxTimeData().hideDisplayIntervalInSeconds"
+                (ngModelChange)="
+                  commentatorBoxTimeDataService.update({
+                    hideDisplayIntervalInSeconds: $event,
+                  })
+                "
+                [attr.aria-label]="t('text.time-visible')"
+              />
+              <span class="comm-box-settings-dialog__unit">{{ t('text.seconds') }}</span>
+            </div>
+            <span class="comm-box-settings-dialog__hint">{{ t('text.auto-visible-hint') }}</span>
+          </div>
+
+          <div class="comm-box-settings-dialog__field">
+            <label class="comm-box-settings-dialog__label" for="show-interval-auto">{{ t('text.time-hidden') }}</label>
+            <div class="comm-box-settings-dialog__input-with-unit">
+              <input
+                id="show-interval-auto"
+                class="comm-box-settings-dialog__input"
+                type="number"
+                min="5"
+                [ngModel]="commentatorBoxTimeData().showDisplayIntervalInSeconds"
+                (ngModelChange)="
+                  commentatorBoxTimeDataService.update({
+                    showDisplayIntervalInSeconds: $event,
+                  })
+                "
+                [attr.aria-label]="t('text.time-hidden')"
+              />
+              <span class="comm-box-settings-dialog__unit">{{ t('text.seconds') }}</span>
+            </div>
+            <span class="comm-box-settings-dialog__hint">{{ t('text.auto-hidden-hint') }}</span>
+          </div>
+        }
+      }
     </div>
-
-    @switch (commentatorBoxTimeData().displayMode) {
-      @case (commBoxDisplayMode.Manual) {
-        <section class="comm-box-visible-time-input__section no-margin">
-          <h2>{{ t('text.time-visible') }}</h2>
-          <input
-            class="show-comm-box-interval-input"
-            type="number"
-            min="5"
-            [ngModel]="commentatorBoxTimeData().hideDisplayIntervalInSeconds"
-            (ngModelChange)="
-              commentatorBoxTimeDataService.update({
-                hideDisplayIntervalInSeconds: $event,
-              })
-            "
-          />
-        </section>
-      }
-
-      @case (commBoxDisplayMode.Auto) {
-        <section class="comm-box-visible-time-input__section">
-          <h2>{{ t('text.time-visible') }}</h2>
-          <input
-            class="show-comm-box-interval-input"
-            type="number"
-            min="5"
-            [ngModel]="commentatorBoxTimeData().hideDisplayIntervalInSeconds"
-            (ngModelChange)="
-              commentatorBoxTimeDataService.update({
-                hideDisplayIntervalInSeconds: $event,
-              })
-            "
-          />
-        </section>
-
-        <section class="comm-box-hidden-time-input__section">
-          <h2>{{ t('text.time-hidden') }}</h2>
-          <input
-            class="hide-comm-box-interval-input"
-            type="number"
-            min="5"
-            [ngModel]="commentatorBoxTimeData().showDisplayIntervalInSeconds"
-            (ngModelChange)="
-              commentatorBoxTimeDataService.update({
-                showDisplayIntervalInSeconds: $event,
-              })
-            "
-          />
-        </section>
-      }
-    }
   </mat-dialog-content>
+
   <mat-dialog-actions>
-    <button class="click-button" mat-dialog-close>✖</button>
+    <button class="comm-box-settings-dialog__action-button" mat-dialog-close type="button">
+      {{ t('button.close') }}
+    </button>
   </mat-dialog-actions>
 </main>
