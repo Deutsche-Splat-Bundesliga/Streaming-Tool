@@ -1,5 +1,23 @@
+@use '../../../_design-tokens.scss' as tokens;
+
 :host {
+  position: fixed;
+  bottom: tokens.$space-6;
+  right: tokens.$space-6;
+  z-index: tokens.$z-toast;
   display: flex;
   flex-flow: column nowrap;
-  row-gap: 1rem;
+  row-gap: tokens.$space-3;
+  width: fit-content;
+  max-width: calc(100vw - tokens.$space-12);
+}
+
+@media (max-width: 640px) {
+  :host {
+    bottom: tokens.$space-4;
+    left: tokens.$space-4;
+    right: tokens.$space-4;
+    max-width: none;
+    width: auto;
+  }
 }
