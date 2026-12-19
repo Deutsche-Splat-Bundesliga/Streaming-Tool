@@ -2,12 +2,14 @@
 @use '../../../_design-tokens.scss' as tokens;
 
 .tourney-settings-dialog {
-  min-width: 480px;
+  min-width: 420px;
+  max-width: 560px;
 }
 
 .tourney-settings-dialog__form {
   display: grid;
   gap: tokens.$space-5;
+  padding-top: tokens.$space-6;
 }
 
 .tourney-settings-dialog__field {
@@ -120,6 +122,12 @@
 
 /* Responsive */
 @media (max-width: 480px) {
+  .tourney-settings-dialog {
+    min-width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
   .tourney-settings-dialog__format-buttons {
     grid-template-columns: 1fr;
   }

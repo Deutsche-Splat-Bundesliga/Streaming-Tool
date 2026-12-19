@@ -2,13 +2,14 @@
 @use '../../../_design-tokens.scss' as tokens;
 
 .branding-dialog {
-  min-width: 480px;
-  max-width: 560px;
+  min-width: 440px;
+  max-width: 600px;
 }
 
 .branding-dialog__form {
   display: grid;
   gap: tokens.$space-5;
+  padding-top: tokens.$space-6;
 }
 
 .branding-dialog__field {
@@ -68,6 +69,23 @@
   width: 18px;
   height: 18px;
   margin-right: tokens.$space-2;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .branding-dialog {
+    min-width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .branding-dialog__dropzone {
+    padding: tokens.$space-4 tokens.$space-3;
+  }
+
+  .branding-dialog__preview-image {
+    height: 60px;
+  }
 }
 
 /* Reduced Motion */

@@ -2,12 +2,14 @@
 @use '../../../_design-tokens.scss' as tokens;
 
 .comm-box-settings-dialog {
-  min-width: 420px;
+  min-width: 380px;
+  max-width: 520px;
 }
 
 .comm-box-settings-dialog__form {
   display: grid;
   gap: tokens.$space-5;
+  padding-top: tokens.$space-6;
 }
 
 .comm-box-settings-dialog__field {
@@ -116,4 +118,17 @@
 
 .comm-box-settings-dialog__action-button {
   min-width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .comm-box-settings-dialog {
+    min-width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .comm-box-settings-dialog__mode-buttons {
+    flex-direction: column;
+  }
 }

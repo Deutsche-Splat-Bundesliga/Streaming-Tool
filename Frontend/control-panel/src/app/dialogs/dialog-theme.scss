@@ -8,29 +8,36 @@
   --mdc-dialog-container-shape: var(--radius-2xl);
   --mdc-dialog-container-shadow: var(--shadow-xl);
   --mdc-dialog-scrim-color: rgb(0 0 0 / 0.7);
-  --mdc-dialog-max-width: 560px;
-  --mdc-dialog-min-width: 320px;
+  --mdc-dialog-max-width: 640px;
+  --mdc-dialog-min-width: 280px;
 
   .mat-mdc-dialog-surface {
     padding: 0;
     border: 1px solid var(--surface-border);
     background: var(--surface-elevated);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
   }
 }
 
 .mat-mdc-dialog-title {
-  padding: tokens.$space-5 tokens.$space-6 tokens.$space-2;
+  padding: tokens.$space-5 tokens.$space-6 tokens.$space-4;
   font-size: tokens.$font-size-xl;
   font-weight: tokens.$font-weight-semibold;
   color: var(--text-primary);
   border-bottom: 1px solid var(--surface-border);
   margin: 0;
+  flex-shrink: 0;
 }
 
 .mat-mdc-dialog-content {
-  padding: tokens.$space-5 tokens.$space-6;
+  padding: tokens.$space-6 tokens.$space-6 tokens.$space-5;
   max-height: 70vh;
   overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .mat-mdc-dialog-actions {
@@ -40,6 +47,57 @@
   padding: tokens.$space-4 tokens.$space-6 tokens.$space-5;
   border-top: 1px solid var(--surface-border);
   justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+/* Responsive dialog padding for smaller screens */
+@media (max-width: 640px) {
+  .mat-mdc-dialog-title {
+    padding: tokens.$space-4 tokens.$space-5 tokens.$space-1;
+  }
+
+  .mat-mdc-dialog-content {
+    padding: tokens.$space-4 tokens.$space-5;
+    max-height: 60vh;
+  }
+
+  .mat-mdc-dialog-actions {
+    padding: tokens.$space-3 tokens.$space-5 tokens.$space-4;
+  }
+}
+
+@media (max-width: 480px) {
+  .mat-mdc-dialog-container {
+    --mdc-dialog-max-width: 100%;
+    --mdc-dialog-min-width: 100%;
+  }
+
+  .mat-mdc-dialog-surface {
+    max-height: 100vh;
+    border-radius: 0;
+    border: none;
+  }
+
+  .mat-mdc-dialog-title {
+    padding: tokens.$space-4 tokens.$space-4 tokens.$space-1;
+    border-bottom: none;
+  }
+
+  .mat-mdc-dialog-content {
+    padding: tokens.$space-4 tokens.$space-4;
+    max-height: 75vh;
+  }
+
+  .mat-mdc-dialog-actions {
+    padding: tokens.$space-3 tokens.$space-4 tokens.$space-4;
+    flex-direction: column-reverse;
+    gap: tokens.$space-3;
+  }
+
+  .mat-mdc-dialog-actions button {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 .mat-mdc-dialog-actions[align="end"] {

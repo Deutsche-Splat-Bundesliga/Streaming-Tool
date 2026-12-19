@@ -10,6 +10,7 @@
 .api-settings-dialog__content {
   display: grid;
   gap: tokens.$space-6;
+  padding-top: tokens.$space-6;
 }
 
 .api-settings-dialog__section {

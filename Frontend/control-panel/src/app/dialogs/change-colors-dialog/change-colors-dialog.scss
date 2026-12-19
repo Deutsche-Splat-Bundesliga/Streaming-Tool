@@ -2,12 +2,14 @@
 @use '../../../_design-tokens.scss' as tokens;
 
 .change-colors-dialog {
-  min-width: 420px;
+  min-width: 360px;
+  max-width: 560px;
 }
 
 .change-colors-dialog__form {
   display: grid;
   gap: tokens.$space-5;
+  padding-top: tokens.$space-6;
 }
 
 .change-colors-dialog__field {
@@ -115,4 +117,13 @@
 
 .change-colors-dialog__close-button {
   min-width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .change-colors-dialog {
+    min-width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
 }

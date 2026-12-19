@@ -2,12 +2,14 @@
 @use '../../../_design-tokens.scss' as tokens;
 
 .socials-dialog {
-  min-width: 420px;
+  min-width: 380px;
+  max-width: 480px;
 }
 
 .socials-dialog__form {
   display: grid;
   gap: tokens.$space-5;
+  padding-top: tokens.$space-6;
 }
 
 .socials-dialog__field {
@@ -84,4 +86,13 @@
 
 .socials-dialog__action-button {
   min-width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .socials-dialog {
+    min-width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
 }

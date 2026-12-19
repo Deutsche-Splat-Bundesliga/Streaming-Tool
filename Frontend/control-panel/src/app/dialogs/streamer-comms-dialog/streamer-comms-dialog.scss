@@ -2,12 +2,14 @@
 @use '../../../_design-tokens.scss' as tokens;
 
 .streamer-comms-dialog {
-  min-width: 420px;
+  min-width: 380px;
+  max-width: 520px;
 }
 
 .streamer-comms-dialog__form {
   display: grid;
   gap: tokens.$space-5;
+  padding-top: tokens.$space-6;
 }
 
 .streamer-comms-dialog__field {
@@ -65,6 +67,12 @@
 
 /* Responsive */
 @media (max-width: 480px) {
+  .streamer-comms-dialog {
+    min-width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
   .streamer-comms-dialog__input-group {
     grid-template-columns: 1fr;
     gap: tokens.$space-4;
