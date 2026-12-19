@@ -138,9 +138,9 @@
 
 /* Alpha Team Button */
 .map-card__team-button--alpha {
-  border-color: var(--team-alpha-color) / 50%;
+  border-color: var(--team-alpha-color);
 
-  .map-card__team-button--won & {
+  &.map-card__team-button--won {
     background: var(--team-alpha-color);
     border-color: var(--team-alpha-color);
     color: var(--text-inverse);
@@ -149,9 +149,9 @@
 
 /* Bravo Team Button */
 .map-card__team-button--bravo {
-  border-color: var(--team-bravo-color) / 50%;
+  border-color: var(--team-bravo-color);
 
-  .map-card__team-button--won & {
+  &.map-card__team-button--won {
     background: var(--team-bravo-color);
     border-color: var(--team-bravo-color);
     color: var(--text-on-brand);
