@@ -145,6 +145,10 @@
     border-color: var(--team-alpha-color);
     color: var(--text-inverse);
   }
+
+  &.map-card__team-button--won:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--team-alpha-color), black 15%);
+  }
 }
 
 /* Bravo Team Button */
@@ -155,6 +159,10 @@
     background: var(--team-bravo-color);
     border-color: var(--team-bravo-color);
     color: var(--text-on-brand);
+  }
+
+  &.map-card__team-button--won:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--team-bravo-color), black 15%);
   }
 }
 
