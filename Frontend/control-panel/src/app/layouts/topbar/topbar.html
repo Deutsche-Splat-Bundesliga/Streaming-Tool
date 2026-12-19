@@ -162,17 +162,21 @@
   @if (!signalrService.isConnected()) {
     <div class="topbar__connection-warning" role="alert" aria-live="polite">
       <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         stroke-width="2"
-        aria-hidden="true"
+        stroke-linecap="round"
+        stroke-linejoin="round"
       >
+        <path d="M12 9v4" />
         <path
-          d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+          d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"
         />
-        <line x1="12" y1="9" x2="12" y2="13" />
-        <line x1="12" y1="17" x2="12.01" y2="17" />
+        <path d="M12 16h.01" />
       </svg>
       <span>{{ t('text.connection-lost') }}</span>
     </div>
