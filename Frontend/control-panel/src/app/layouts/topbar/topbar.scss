@@ -129,12 +129,12 @@
 }
 
 .topbar__input--team-alpha {
-  border-color: var(--team-alpha-color) / 50%;
+  border-color: var(--team-alpha-color);
   background: linear-gradient(135deg, var(--surface-base), var(--team-alpha-color) / 5%);
 }
 
 .topbar__input--team-bravo {
-  border-color: var(--team-bravo-color) / 50%;
+  border-color: var(--team-bravo-color);
   background: linear-gradient(135deg, var(--surface-base), var(--team-bravo-color) / 5%);
 }
 
