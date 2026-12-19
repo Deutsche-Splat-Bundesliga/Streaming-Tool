@@ -106,14 +106,17 @@ export class App implements OnDestroy {
 
     if (currentColorsId === null || !currentColors) return;
 
-    document.documentElement.style.setProperty(
-      '--team-alpha-color',
-      currentColors[currentColorsId].colorAlpha,
-    );
-    document.documentElement.style.setProperty(
-      '--team-bravo-color',
-      currentColors[currentColorsId].colorBravo,
-    );
+    const colorAlpha = currentColors[currentColorsId].colorAlpha;
+    const colorBravo = currentColors[currentColorsId].colorBravo;
+
+    // When alphaIsLeft is false, swap the team colors so the team
+    // visually matches its position on screen
+    const [alphaCssColor, bravoCssColor] = this.state().alphaIsLeft
+      ? [colorAlpha, colorBravo]
+      : [colorBravo, colorAlpha];
+
+    document.documentElement.style.setProperty('--team-alpha-color', alphaCssColor);
+    document.documentElement.style.setProperty('--team-bravo-color', bravoCssColor);
   });
 
   private _brandingEffect = afterRenderEffect(() => {
