@@ -143,27 +143,28 @@ body {
 // Scrollbar styling
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--surface-border) transparent;
+  scrollbar-color: var(--text-tertiary) var(--surface-border);
 }
 
 *::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 *::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--surface-border);
+  border-radius: var(--radius-full);
 }
 
 *::-webkit-scrollbar-thumb {
-  background: var(--surface-border-strong);
+  background: var(--text-tertiary);
   border-radius: var(--radius-full);
-  border: 2px solid transparent;
+  border: 2px solid var(--surface-border);
   background-clip: padding-box;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: var(--text-tertiary);
+  background: var(--text-secondary);
   background-clip: padding-box;
 }
 
