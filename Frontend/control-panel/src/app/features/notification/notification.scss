@@ -107,6 +107,14 @@
   overflow-wrap: break-word;
 }
 
+.notification-timestamp {
+  flex-shrink: 0;
+  font-size: tokens.$font-size-xs;
+  color: currentColor;
+  opacity: 0.8;
+  margin-left: tokens.$space-2;
+}
+
 .notification-timer {
   position: absolute;
   bottom: 0;

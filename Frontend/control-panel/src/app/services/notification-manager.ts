@@ -43,6 +43,7 @@ export class NotificationManager implements OnDestroy {
       type,
       text,
       duration,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
       isDismissed: false,
     };
 
@@ -72,6 +73,7 @@ export class NotificationManager implements OnDestroy {
       type,
       text,
       duration: 0,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
       isDismissed: false,
     };
 

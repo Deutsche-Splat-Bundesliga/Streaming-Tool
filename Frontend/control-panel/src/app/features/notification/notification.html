@@ -1,6 +1,7 @@
 <div class="notification__container" [ngClass]="notificationTypeClass" *transloco="let t">
   <span class="notification-icon"></span>
   <span class="notification-text">{{ t(text) }}</span>
+  <span class="notification-timestamp">{{ timestamp }}</span>
 
   <button
     class="btn-dismiss-notification"
