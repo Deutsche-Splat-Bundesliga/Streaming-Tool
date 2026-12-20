@@ -82,7 +82,7 @@ Key properties:
 - `scoreAlpha`, `scoreBravo`
 - `streamer`
 - `commentator1`, `commentator2`
-- `showMapScreen`, `showScoreBox`, `showCommentatorBox`, `showInfobox`
+- `showMapScreen`, `showScoreBox`, `showCommentatorBox`, `showCommentatorBoxManualMode`, `showInfobox`
 - `maps` (`MapState[]`)
 - `season`, `division`, `week`, `isLeague`, `tournamentName`, `bracketName`
 - `currentColorsId`, `colorLockActive`
@@ -143,6 +143,7 @@ Key properties:
 - `type`
 - `text`
 - `duration`
+- `timestamp`
 - `isDismissed`
 
 ---
