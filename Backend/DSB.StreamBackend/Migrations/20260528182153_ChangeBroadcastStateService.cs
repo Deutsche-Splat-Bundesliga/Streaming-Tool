@@ -49,7 +49,10 @@ namespace DSB.StreamBackend.Migrations
 
             migrationBuilder.DropColumn(name: "Season", table: "BroadcastStates");
 
-            migrationBuilder.DropColumn(name: "ShowCommentatorBoxManualMode", table: "BroadcastStates");
+            migrationBuilder.DropColumn(
+                name: "ShowCommentatorBoxManualMode",
+                table: "BroadcastStates"
+            );
         }
     }
 }
