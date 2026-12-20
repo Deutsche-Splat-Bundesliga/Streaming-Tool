@@ -83,14 +83,10 @@
 /* Team Controls */
 .map-card__controls {
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
   justify-content: space-between;
   gap: tokens.$space-3;
   padding-top: tokens.$space-2;
-
-  &.map-card__controls--alpha-is-left {
-    flex-direction: row;
-  }
 }
 
 .map-card__team-button {
@@ -111,10 +107,7 @@
   color: var(--text-primary);
   background: rgb(0 0 0 / 0.4);
   backdrop-filter: blur(8px);
-  transition:
-    all var(--transition-fast),
-    border-color 0s,
-    background-color 0s;
+  transition: all var(--transition-fast);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -340,12 +333,8 @@
   }
 
   .map-card__controls {
-    flex-direction: column-reverse;
+    flex-direction: column;
     gap: tokens.$space-2;
-
-    &.map-card__controls--alpha-is-left {
-      flex-direction: column;
-    }
   }
 
   .map-card__team-button {

@@ -23,21 +23,18 @@
       [attr.aria-label]="t('text.map-winner')"
     >
       <button
-        class="map-card__team-button"
-        [ngClass]="
-          state().alphaIsLeft ? 'map-card__team-button--alpha' : 'map-card__team-button--bravo'
-        "
-        [class.map-card__team-button--won]="map.winner === 'alpha'"
+        class="map-card__team-button map-card__team-button--alpha"
+        [class.map-card__team-button--won]="leftTeamButtonWinner"
         [disabled]="!map.isVisible"
-        (click)="handleWinnerSelection('alpha')"
-        [attr.aria-pressed]="map.winner === 'alpha'"
-        [attr.aria-label]="state().teamAlphaName + ' ' + t('button.select-winner')"
+        (click)="handleLeftButtonWinnerSelection()"
+        [attr.aria-pressed]="leftTeamButtonWinner"
+        [attr.aria-label]="teamNameSwitchingService.leftTeamName + ' ' + t('button.select-winner')"
         type="button"
       >
         <span class="map-card__team-name">{{
-          state().teamAlphaName || t('text.placeholder.team-alpha')
+          teamNameSwitchingService.leftTeamName || t('text.placeholder.team-alpha')
         }}</span>
-        @if (map.winner === 'alpha') {
+        @if (leftTeamButtonWinner) {
           <svg
             class="map-card__win-icon"
             viewBox="0 0 24 24"
@@ -52,21 +49,18 @@
       </button>
 
       <button
-        class="map-card__team-button"
-        [ngClass]="
-          state().alphaIsLeft ? 'map-card__team-button--bravo' : 'map-card__team-button--alpha'
-        "
-        [class.map-card__team-button--won]="map.winner === 'bravo'"
+        class="map-card__team-button map-card__team-button--bravo"
+        [class.map-card__team-button--won]="rightTeamButtonWinner"
         [disabled]="!map.isVisible"
-        (click)="handleWinnerSelection('bravo')"
-        [attr.aria-pressed]="map.winner === 'bravo'"
-        [attr.aria-label]="state().teamBravoName + ' ' + t('button.select-winner')"
+        (click)="handleRightButtonWinnerSelection()"
+        [attr.aria-pressed]="rightTeamButtonWinner"
+        [attr.aria-label]="teamNameSwitchingService.rightTeamName + ' ' + t('button.select-winner')"
         type="button"
       >
         <span class="map-card__team-name">{{
-          state().teamBravoName || t('text.placeholder.team-bravo')
+          teamNameSwitchingService.rightTeamName || t('text.placeholder.team-bravo')
         }}</span>
-        @if (map.winner === 'bravo') {
+        @if (rightTeamButtonWinner) {
           <svg
             class="map-card__win-icon"
             viewBox="0 0 24 24"
