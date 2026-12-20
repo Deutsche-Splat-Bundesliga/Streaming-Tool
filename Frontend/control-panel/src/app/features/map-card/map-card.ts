@@ -9,10 +9,11 @@ import { BroadcastStateService } from '../../services/broadcast-state';
 import { LogService } from '../../services/log';
 import { LogScope } from '../../models/log-scope';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-map-card',
-  imports: [FormsModule, EditCard, TranslocoDirective],
+  imports: [FormsModule, EditCard, TranslocoDirective, NgClass],
   templateUrl: './map-card.html',
   styleUrl: './map-card.scss',
 })

@@ -18,11 +18,15 @@
     <!-- Team Controls -->
     <div
       class="map-card__controls"
+      [class.map-card__controls--alpha-is-left]="state().alphaIsLeft"
       role="group"
       [attr.aria-label]="t('text.map-winner')"
     >
       <button
-        class="map-card__team-button map-card__team-button--alpha"
+        class="map-card__team-button"
+        [ngClass]="
+          state().alphaIsLeft ? 'map-card__team-button--alpha' : 'map-card__team-button--bravo'
+        "
         [class.map-card__team-button--won]="map.winner === 'alpha'"
         [disabled]="!map.isVisible"
         (click)="handleWinnerSelection('alpha')"
@@ -48,7 +52,10 @@
       </button>
 
       <button
-        class="map-card__team-button map-card__team-button--bravo"
+        class="map-card__team-button"
+        [ngClass]="
+          state().alphaIsLeft ? 'map-card__team-button--bravo' : 'map-card__team-button--alpha'
+        "
         [class.map-card__team-button--won]="map.winner === 'bravo'"
         [disabled]="!map.isVisible"
         (click)="handleWinnerSelection('bravo')"

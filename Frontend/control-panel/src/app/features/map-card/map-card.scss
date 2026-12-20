@@ -27,12 +27,16 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: filter var(--transition-base), transform var(--transition-slow);
+  transition:
+    filter var(--transition-base),
+    transform var(--transition-slow);
 }
 
 .map-card:focus-within {
   border-color: var(--color-brand-primary);
-  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%, var(--shadow-lg);
+  box-shadow:
+    0 0 0 3px var(--color-brand-primary) / 20%,
+    var(--shadow-lg);
 }
 
 /* Counterpick State */
@@ -62,11 +66,7 @@
 .map-card__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 40%,
-    rgb(0 0 0 / 0.7) 100%
-  );
+  background: linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.7) 100%);
   pointer-events: none;
 }
 
@@ -83,10 +83,14 @@
 /* Team Controls */
 .map-card__controls {
   display: flex;
-  flex-direction: row;
+  flex-direction: row-reverse;
   justify-content: space-between;
   gap: tokens.$space-3;
   padding-top: tokens.$space-2;
+
+  &.map-card__controls--alpha-is-left {
+    flex-direction: row;
+  }
 }
 
 .map-card__team-button {
@@ -107,7 +111,10 @@
   color: var(--text-primary);
   background: rgb(0 0 0 / 0.4);
   backdrop-filter: blur(8px);
-  transition: all var(--transition-fast);
+  transition:
+    all var(--transition-fast),
+    border-color 0s,
+    background-color 0s;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -333,8 +340,12 @@
   }
 
   .map-card__controls {
-    flex-direction: column;
+    flex-direction: column-reverse;
     gap: tokens.$space-2;
+
+    &.map-card__controls--alpha-is-left {
+      flex-direction: column;
+    }
   }
 
   .map-card__team-button {
