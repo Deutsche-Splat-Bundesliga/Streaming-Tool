@@ -21,10 +21,11 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { NotificationManager } from '../../services/notification-manager';
 import { NotificationType } from '../../enums/notification-type';
 import { Signalr as SignalrService } from '../../services/signalr';
+import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-topbar',
-  imports: [FormsModule, TranslocoDirective],
+  imports: [FormsModule, TranslocoDirective, NgClass],
   templateUrl: './topbar.html',
   styleUrl: './topbar.scss',
 })

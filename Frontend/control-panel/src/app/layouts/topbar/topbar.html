@@ -126,7 +126,8 @@
     aria-label="{{ t('text.teams-and-score') }}"
   >
     <input
-      class="topbar__input topbar__input--team topbar__input--team-alpha"
+      class="topbar__input topbar__input--team"
+      [ngClass]="state().alphaIsLeft ? 'topbar__input--team-alpha' : 'topbar__input--team-bravo'"
       [placeholder]="t('text.placeholder.team-alpha')"
       [ngModel]="state().teamAlphaName"
       (ngModelChange)="
@@ -145,7 +146,8 @@
     </div>
 
     <input
-      class="topbar__input topbar__input--team topbar__input--team-bravo"
+      class="topbar__input topbar__input--team"
+      [ngClass]="state().alphaIsLeft ? 'topbar__input--team-bravo' : 'topbar__input--team-alpha'"
       [placeholder]="t('text.placeholder.team-bravo')"
       [ngModel]="state().teamBravoName"
       (ngModelChange)="
