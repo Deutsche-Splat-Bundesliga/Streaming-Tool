@@ -109,23 +109,14 @@ export class App implements OnDestroy {
     const colorAlpha = currentColors[currentColorsId].colorAlpha;
     const colorBravo = currentColors[currentColorsId].colorBravo;
 
-    // When alphaIsLeft is false, swap the team colors so the team
-    // visually matches its position on screen
-    const [alphaCssColor, bravoCssColor] = this.state().alphaIsLeft
-      ? [colorAlpha, colorBravo]
-      : [colorBravo, colorAlpha];
-
-    document.documentElement.style.setProperty('--team-alpha-color', alphaCssColor);
-    document.documentElement.style.setProperty('--team-bravo-color', bravoCssColor);
+    document.documentElement.style.setProperty('--team-alpha-color', colorAlpha);
+    document.documentElement.style.setProperty('--team-bravo-color', colorBravo);
   });
 
   private _brandingEffect = afterRenderEffect(() => {
     const branding = this.brandingService.branding();
     document.documentElement.style.setProperty('--brand-primary-color', branding.primaryColor);
-    document.documentElement.style.setProperty(
-      '--brand-secondary-color',
-      branding.secondaryColor,
-    );
+    document.documentElement.style.setProperty('--brand-secondary-color', branding.secondaryColor);
     document.documentElement.style.setProperty(
       '--brand-outline-logo',
       `url(${JSON.stringify(branding.outlineLogoUrl)})`,
