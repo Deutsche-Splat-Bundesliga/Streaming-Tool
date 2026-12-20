@@ -14,6 +14,7 @@ describe('NotificationManager', () => {
       text: 'Mocked Ntf 1',
       isDismissed: false,
       duration: 5000,
+      timestamp: '',
     },
     {
       id: 'mock-2',
@@ -21,6 +22,7 @@ describe('NotificationManager', () => {
       text: 'Mocked Ntf 2',
       isDismissed: false,
       duration: 1500,
+      timestamp: '',
     },
     {
       id: 'mock-3',
@@ -28,6 +30,7 @@ describe('NotificationManager', () => {
       text: 'Mocked Ntf 3',
       isDismissed: false,
       duration: 3000,
+      timestamp: '',
     },
   ];
 

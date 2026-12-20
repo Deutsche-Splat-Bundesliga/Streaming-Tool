@@ -7,6 +7,7 @@ import { BroadcastStateService } from '../../services/broadcast-state';
 import { Signalr } from '../../services/signalr';
 import { BroadcastState } from '../../models/broadcast-state';
 import { LogService } from '../../services/log';
+import { Division } from '../../models/division';
 import { getTranslocoModule } from '../../transloco-testing.module';
 
 describe('Topbar', () => {
@@ -36,13 +37,21 @@ describe('Topbar', () => {
     bracketName: '',
     currentColorsId: 0,
     colorLockActive: false,
+    showCommentatorBoxManualMode: null,
   };
 
   const mockState = signal<BroadcastState>(defaultState);
   const mockIsConnected = signal<boolean>(false);
 
+  const availableDivisions: Division[] = [
+    { id: 1, name: 'Division 1', color: '#FF0000' },
+    { id: 2, name: 'Division 2', color: '#FF8800' },
+    { id: 3, name: 'Division 3', color: '#FFFF00' },
+  ];
+
   const mockStateService = {
     state: mockState,
+    availableDivisions,
   };
 
   const mockSignalr = {

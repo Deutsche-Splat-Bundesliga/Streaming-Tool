@@ -23,22 +23,22 @@ public class SidebarTests : PageTest
     [Test]
     public async Task Sidebar_AlphaIsLeft_ToggleSliderIsVisible()
     {
-        var toggleSlider = Page.Locator(".sidebar .swap-sides app-toggle-slider.toggle-slider-alpha-left");
+        var toggleSlider = Page.Locator(".sidebar .toggle-slider-alpha-left");
         await Expect(toggleSlider).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Sidebar_Visibility_AllThreeButtonsPresent()
     {
-        await Expect(Page.Locator("app-toggle-slider.toggle-slider-show-map-screen")).ToBeVisibleAsync();
-        await Expect(Page.Locator("app-toggle-slider.toggle-slider-show-score-box")).ToBeVisibleAsync();
-        await Expect(Page.Locator("app-toggle-slider.toggle-slider-show-commentator-box")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".sidebar__control .toggle-slider-show-map-screen")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".sidebar__control .toggle-slider-show-score-box")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".sidebar__control .toggle-slider-show-commentator-box")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Sidebar_Visibility_MapScreenButton_TogglesActiveClass()
     {
-        var btn = Page.Locator("app-toggle-slider.toggle-slider-show-map-screen");
+        var btn = Page.Locator(".sidebar__control .toggle-slider-show-map-screen button.toggle-slider");
         var wasActive = await btn.EvaluateAsync<bool>("el => el.classList.contains('toggled')");
 
         await btn.ClickAsync();
@@ -52,7 +52,7 @@ public class SidebarTests : PageTest
     [Test]
     public async Task Sidebar_Visibility_ScoreBoxButton_TogglesActiveClass()
     {
-        var btn = Page.Locator("app-toggle-slider.toggle-slider-show-score-box");
+        var btn = Page.Locator(".sidebar__control .toggle-slider-show-score-box button.toggle-slider");
         var wasActive = await btn.EvaluateAsync<bool>("el => el.classList.contains('toggled')");
 
         await btn.ClickAsync();
@@ -66,7 +66,7 @@ public class SidebarTests : PageTest
     [Test]
     public async Task Sidebar_Visibility_CommentatorButton_TogglesActiveClass()
     {
-        var btn = Page.Locator("app-toggle-slider.toggle-slider-show-commentator-box");
+        var btn = Page.Locator(".sidebar__control .toggle-slider-show-commentator-box button.toggle-slider");
         var wasActive = await btn.EvaluateAsync<bool>("el => el.classList.contains('toggled')");
 
         await btn.ClickAsync();

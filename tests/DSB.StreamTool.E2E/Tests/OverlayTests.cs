@@ -146,7 +146,7 @@ public partial class OverlayTests : PageTest
     {
         // Navigate to dashboard and read current visibility state
         await Page.GotoAsync(BaseUrl);
-        var btn = Page.Locator("app-toggle-slider.toggle-slider-show-score-box");
+        var btn = Page.Locator(".sidebar__control .toggle-slider-show-score-box button.toggle-slider");
         var isCurrentlyActive = await btn.EvaluateAsync<bool>("el => el.classList.contains('toggled')");
 
         // Open the overlay in a second tab
@@ -170,21 +170,25 @@ public partial class OverlayTests : PageTest
         await overlayPage.CloseAsync();
     }
 
+    [Test]
     public async Task EndScreen_Socials_SocialsContentVisible()
     {
         await Page.GotoAsync(BaseUrl);
 
-        var socialsDialogButton = Page.Locator(".sidebar .open-socials-dialog-button");
+        var socialsDialogButton = Page.Locator(".sidebar__button[aria-label='Socials']");
         await socialsDialogButton.ClickAsync();
 
-        var twitterInput = Page.Locator(".socials-dialog .twitter-handle-input");
-        var discordInput = Page.Locator(".socials-dialog .discord-invite-input");
+        var twitterInput = Page.Locator(".socials-dialog__input[placeholder='TwitterHandle']");
+        var discordInput = Page.Locator(".socials-dialog__input.socials-dialog__input--discord");
 
         await twitterInput.FillAsync("@E2ETestDSB");
         await Expect(twitterInput).ToHaveValueAsync("@E2ETestDSB");
 
         await discordInput.FillAsync("e2eDiscordInv");
         await Expect(discordInput).ToHaveValueAsync("e2eDiscordInv");
+
+        // Allow the async socials POST to complete before navigating to the end screen
+        await Page.WaitForTimeoutAsync(1000);
 
         var endScreenPage = await Page.Context.NewPageAsync();
         await endScreenPage.GotoAsync($"{BaseUrl}/overlay/end-screen");
@@ -203,17 +207,20 @@ public partial class OverlayTests : PageTest
     {
         await Page.GotoAsync(BaseUrl);
 
-        var socialsDialogButton = Page.Locator(".sidebar .open-socials-dialog-button");
+        var socialsDialogButton = Page.Locator(".sidebar__button[aria-label='Socials']");
         await socialsDialogButton.ClickAsync();
 
-        var twitterInput = Page.Locator(".socials-dialog .twitter-handle-input");
-        var discordInput = Page.Locator(".socials-dialog .discord-invite-input");
+        var twitterInput = Page.Locator(".socials-dialog__input[placeholder='TwitterHandle']");
+        var discordInput = Page.Locator(".socials-dialog__input.socials-dialog__input--discord");
 
         await twitterInput.FillAsync(string.Empty);
         await Expect(twitterInput).ToHaveValueAsync(string.Empty);
 
         await discordInput.FillAsync(string.Empty);
         await Expect(discordInput).ToHaveValueAsync(string.Empty);
+
+        // Allow the async socials POST to complete before navigating to the end screen
+        await Page.WaitForTimeoutAsync(1000);
 
         var endScreenPage = await Page.Context.NewPageAsync();
         await endScreenPage.GotoAsync($"{BaseUrl}/overlay/end-screen");

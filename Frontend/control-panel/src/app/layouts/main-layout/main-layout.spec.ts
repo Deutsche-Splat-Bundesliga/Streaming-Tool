@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterOutlet, provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -21,7 +21,10 @@ class MockSidebar {}
   standalone: true,
   template: '',
 })
-class MockTopbar {}
+class MockTopbar {
+  @Input() sidebarOpen = false;
+  @Output() toggleSidebar = new EventEmitter<void>();
+}
 
 describe('MainLayout', () => {
   let component: MainLayout;

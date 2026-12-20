@@ -19,24 +19,24 @@ public class DashboardTests : PageTest
     {
         await Page.GotoAsync(BaseUrl);
         await Expect(Page.Locator(".topbar")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".topbar .tournament-name-input")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".topbar .tournament-info-section")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".topbar .team-alpha-name-input")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".topbar .team-bravo-name-input")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".topbar .score")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".topbar__input--tournament")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".topbar__section--info")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".topbar__input--team-alpha")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".topbar__input--team-bravo")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".topbar__score")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Dashboard_Loads_TopbarLeagueFormat()
     {
         await Page.GotoAsync(BaseUrl);
-        await TourneySettingsDialog_ClickTourneyFormatButton(Page, "league-format-button");
+        await TourneySettingsDialog_ClickTourneyFormatButton(Page, "League");
 
-        await Expect(Page.Locator(".topbar .season-input")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".topbar .week-input")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".topbar__input--number").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".topbar__input--number").Last).ToBeVisibleAsync();
 
-        await Expect(Page.Locator(".topbar .division-select")).ToBeVisibleAsync();
-        var options = Page.Locator(".topbar .division-select option");
+        await Expect(Page.Locator(".topbar__select--division")).ToBeVisibleAsync();
+        var options = Page.Locator(".topbar__select--division option");
         var count = await options.CountAsync();
         Assert.That(count, Is.GreaterThan(0), "Division select should have at least one option.");
     }
@@ -45,17 +45,17 @@ public class DashboardTests : PageTest
     public async Task Dashboard_Loads_TopbarStandardFormat()
     {
         await Page.GotoAsync(BaseUrl);
-        await TourneySettingsDialog_ClickTourneyFormatButton(Page, "standard-format-button");
+        await TourneySettingsDialog_ClickTourneyFormatButton(Page, "Standard");
 
-        await Expect(Page.Locator(".topbar .bracket-name-input")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".topbar__input--bracket")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Dashboard_Topbar_Teams_BothInputsAreVisible()
     {
         await Page.GotoAsync(BaseUrl);
-        await Expect(Page.Locator(".topbar .team-alpha-name-input")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".topbar .team-bravo-name-input")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".topbar__input--team-alpha")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".topbar__input--team-bravo")).ToBeVisibleAsync();
     }
 
     [Test]
@@ -63,8 +63,8 @@ public class DashboardTests : PageTest
     {
         await Page.GotoAsync(BaseUrl);
 
-        var alphaInput = Page.Locator(".topbar .team-alpha-name-input");
-        var bravoInput = Page.Locator(".topbar .team-bravo-name-input");
+        var alphaInput = Page.Locator(".topbar__input--team-alpha");
+        var bravoInput = Page.Locator(".topbar__input--team-bravo");
         // maxLength is 30 characters
         await alphaInput.ClearAsync();
         await alphaInput.FillAsync("1WayTooLongTeamNameHereSeriously");
@@ -96,8 +96,8 @@ public class DashboardTests : PageTest
     public async Task Dashboard_Loads_ShowsAddMapButton()
     {
         await Page.GotoAsync(BaseUrl);
-        await Expect(Page.Locator(".add-map-card")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".add-map-text")).ToContainTextAsync("Add Map");
+        await Expect(Page.Locator(".dashboard__add-map")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".dashboard__add-text")).ToContainTextAsync("Add Map");
     }
 
     [Test]
@@ -106,7 +106,7 @@ public class DashboardTests : PageTest
         await Page.GotoAsync(BaseUrl);
         var initialCount = await Page.Locator(".map-card").CountAsync();
 
-        await Page.Locator(".add-map-card").ClickAsync();
+        await Page.Locator(".dashboard__add-map").ClickAsync();
 
         await Expect(Page.Locator(".map-card")).ToHaveCountAsync(initialCount + 1);
     }
@@ -120,11 +120,11 @@ public class DashboardTests : PageTest
         var count = await Page.Locator(".map-card").CountAsync();
         if (count == 0)
         {
-            await Page.Locator(".add-map-card").ClickAsync();
+            await Page.Locator(".dashboard__add-map").ClickAsync();
             await Expect(Page.Locator(".map-card").First).ToBeVisibleAsync();
         }
 
-        await Expect(Page.Locator(".map-card .controls button").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".map-card__controls button").First).ToBeVisibleAsync();
     }
 
     [Test]
@@ -136,11 +136,11 @@ public class DashboardTests : PageTest
         var count = await Page.Locator(".map-card").CountAsync();
         if (count == 0)
         {
-            await Page.Locator(".add-map-card").ClickAsync();
+            await Page.Locator(".dashboard__add-map").ClickAsync();
             await Expect(Page.Locator(".map-card").First).ToBeVisibleAsync();
         }
 
-        await Expect(Page.Locator(".map-card .settings__container button.counterpick-button").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".map-card__action-button--counterpick").First).ToBeVisibleAsync();
     }
 
     [Test]
@@ -150,9 +150,9 @@ public class DashboardTests : PageTest
 
         var count = await Page.Locator(".map-card").CountAsync();
         if (count == 0)
-            await Page.Locator(".add-map-card").ClickAsync();
+            await Page.Locator(".dashboard__add-map").ClickAsync();
 
-        await Expect(Page.Locator(".map-card button.edit-button").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".map-card__action-button--edit").First).ToBeVisibleAsync();
     }
 
     [Test]
@@ -162,11 +162,11 @@ public class DashboardTests : PageTest
 
         var count = await Page.Locator(".map-card").CountAsync();
         if (count == 0)
-            await Page.Locator(".add-map-card").ClickAsync();
+            await Page.Locator(".dashboard__add-map").ClickAsync();
 
-        await Page.Locator(".map-card button.edit-button").First.ClickAsync();
+        await Page.Locator(".map-card__action-button--edit").First.ClickAsync();
         // The app-edit-card host has no CSS dimensions; check the inner div which has position:absolute + explicit size
-        await Expect(Page.Locator("app-edit-card .edit-menu")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".map-card__edit-menu .edit-menu")).ToBeVisibleAsync();
     }
 
     [Test]
@@ -178,16 +178,16 @@ public class DashboardTests : PageTest
         var count = await Page.Locator(".map-card").CountAsync();
         if (count == 0)
         {
-            await Page.Locator(".add-map-card").ClickAsync();
+            await Page.Locator(".dashboard__add-map").ClickAsync();
             await Expect(Page.Locator(".map-card").First).ToBeVisibleAsync();
         }
 
-        await Page.Locator(".map-card button.edit-button").First.ClickAsync();
-        await Expect(Page.Locator("app-edit-card .edit-menu")).ToBeVisibleAsync();
+        await Page.Locator(".map-card__action-button--edit").First.ClickAsync();
+        await Expect(Page.Locator(".map-card__edit-menu .edit-menu")).ToBeVisibleAsync();
 
         // Force the click because WebKit may report the div as unstable during Angular re-renders
-        await Page.Locator("app-edit-card .close").ClickAsync(new() { Force = true });
-        await Expect(Page.Locator("app-edit-card")).ToHaveCountAsync(0);
+        await Page.Locator(".edit-menu__close").ClickAsync(new() { Force = true });
+        await Expect(Page.Locator(".map-card__edit-menu")).ToHaveCountAsync(0);
     }
 
     [Test]
@@ -197,32 +197,32 @@ public class DashboardTests : PageTest
 
         var count = await Page.Locator(".map-card").CountAsync();
         if (count == 0)
-            await Page.Locator(".add-map-card").ClickAsync();
+            await Page.Locator(".dashboard__add-map").ClickAsync();
 
-        await Expect(Page.Locator(".map-card .settings__container select").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".map-card__map-select").First).ToBeVisibleAsync();
     }
 
     /// <summary>
     /// Clicks the tournament format button to test topbar settings
     /// </summary>
     /// <param name="currentPage">Current page that the tester is running on</param>
-    /// <param name="ButtonClass">Class of button to be clicked</param>
-    public async Task TourneySettingsDialog_ClickTourneyFormatButton(IPage currentPage, string ButtonClass)
+    /// <param name="formatLabel">Localized label of the format button ("standard" or "league")</param>
+    public async Task TourneySettingsDialog_ClickTourneyFormatButton(IPage currentPage, string formatLabel)
     {
-        var dialogOpenButton = currentPage.Locator(".sidebar .open-tourney-settings-dialog-button");
+        var dialogOpenButton = currentPage.Locator(".sidebar__button[aria-label='Tournament Settings']");
         await dialogOpenButton.ClickAsync();
 
-        var formatButton = currentPage.Locator($".tourney-settings-dialog .{ButtonClass}");
+        var formatButton = currentPage.Locator($".tourney-settings-dialog .tourney-settings-dialog__format-button:has-text(\"{formatLabel}\")");
         await Expect(formatButton).ToBeVisibleAsync();
 
-        var formatButtonIsActive = await formatButton.EvaluateAsync<bool>("el => el.classList.contains('toggled')");
+        var formatButtonIsActive = await formatButton.EvaluateAsync<bool>("el => el.classList.contains('tourney-settings-dialog__format-button--active')");
         if (!formatButtonIsActive)
         {
             await formatButton.ClickAsync();
-            await Expect(formatButton).ToHaveClassAsync(new Regex(@"\btoggled\b"));
+            await Expect(formatButton).ToHaveClassAsync(new Regex(@"\btourney-settings-dialog__format-button--active\b"));
         }
 
-        var closeButton = currentPage.Locator(".tourney-settings-dialog mat-dialog-actions .click-button");
+        var closeButton = currentPage.Locator(".tourney-settings-dialog .tourney-settings-dialog__close-button");
         await Expect(closeButton).ToBeVisibleAsync();
         await closeButton.ClickAsync();
     }

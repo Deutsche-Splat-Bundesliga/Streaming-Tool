@@ -40,6 +40,7 @@ describe('App', () => {
     bracketName: '',
     currentColorsId: 0,
     colorLockActive: false,
+      showCommentatorBoxManualMode: null,
   });
 
   const availableDivisions: Division[] = [

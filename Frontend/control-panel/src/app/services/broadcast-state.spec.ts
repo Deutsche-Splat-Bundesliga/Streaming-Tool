@@ -37,6 +37,7 @@ describe('BroadcastStateService', () => {
     bracketName: '',
     currentColorsId: 0,
     colorLockActive: false,
+    showCommentatorBoxManualMode: null,
   };
 
   const mockApi = {

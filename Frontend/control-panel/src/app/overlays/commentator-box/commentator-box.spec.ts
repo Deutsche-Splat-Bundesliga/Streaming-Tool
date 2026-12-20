@@ -39,6 +39,7 @@ describe('CommentatorBox', () => {
     bracketName: '',
     currentColorsId: 0,
     colorLockActive: false,
+    showCommentatorBoxManualMode: null,
   };
 
   const defaultTimeData: CommentatorBoxTimeData = {
