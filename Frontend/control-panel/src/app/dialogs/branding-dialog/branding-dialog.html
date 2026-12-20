@@ -5,7 +5,9 @@
     <div class="branding-dialog__form">
       <!-- Text Fields -->
       <div class="branding-dialog__field">
-        <label class="branding-dialog__label dialog-label" for="org-name">{{ t('text.organization-name') }}</label>
+        <label class="branding-dialog__label dialog-label" for="org-name">{{
+          t('text.organization-name')
+        }}</label>
         <input
           id="org-name"
           class="branding-dialog__input dialog-input"
@@ -13,11 +15,15 @@
           (ngModelChange)="markDirty()"
           [attr.aria-describedby]="'org-name-hint'"
         />
-        <span id="org-name-hint" class="branding-dialog__hint dialog-hint">{{ t('text.org-name-hint') }}</span>
+        <span id="org-name-hint" class="branding-dialog__hint dialog-hint">{{
+          t('text.org-name-hint')
+        }}</span>
       </div>
 
       <div class="branding-dialog__field">
-        <label class="branding-dialog__label dialog-label" for="org-short-name">{{ t('text.organization-short-name') }}</label>
+        <label class="branding-dialog__label dialog-label" for="org-short-name">{{
+          t('text.organization-short-name')
+        }}</label>
         <input
           id="org-short-name"
           class="branding-dialog__input dialog-input"
@@ -26,11 +32,15 @@
           maxlength="10"
           [attr.aria-describedby]="'org-short-name-hint'"
         />
-        <span id="org-short-name-hint" class="branding-dialog__hint dialog-hint">{{ t('text.org-short-name-hint') }}</span>
+        <span id="org-short-name-hint" class="branding-dialog__hint dialog-hint">{{
+          t('text.org-short-name-hint')
+        }}</span>
       </div>
 
       <div class="branding-dialog__field">
-        <label class="branding-dialog__label dialog-label" for="tournament-name">{{ t('text.tournament-name') }}</label>
+        <label class="branding-dialog__label dialog-label" for="tournament-name">{{
+          t('text.tournament-name')
+        }}</label>
         <input
           id="tournament-name"
           class="branding-dialog__input dialog-input"
@@ -39,13 +49,17 @@
           maxlength="30"
           [attr.aria-describedby]="'tournament-name-hint'"
         />
-        <span id="tournament-name-hint" class="branding-dialog__hint dialog-hint">{{ t('text.tournament-name-hint') }}</span>
+        <span id="tournament-name-hint" class="branding-dialog__hint dialog-hint">{{
+          t('text.tournament-name-hint')
+        }}</span>
       </div>
 
       <!-- Image Upload Fields -->
       @for (field of imageFields; track field.key) {
         <div class="branding-dialog__field">
-          <label class="branding-dialog__label dialog-label" [for]="field.key">{{ t(field.label) }}</label>
+          <label class="branding-dialog__label dialog-label" [for]="field.key">{{
+            t(field.label)
+          }}</label>
 
           <input
             [id]="field.key"
@@ -57,9 +71,18 @@
           />
 
           @if (draft[field.key]) {
-            <figure class="branding-dialog__preview" [attr.aria-label]="t('text.preview') + ': ' + t(field.label)">
-              <figcaption class="branding-dialog__preview-caption">{{ t('text.preview') }}</figcaption>
-              <img [src]="draft[field.key]" [alt]="t(field.label)" class="branding-dialog__preview-image" />
+            <figure
+              class="branding-dialog__preview"
+              [attr.aria-label]="t('text.preview') + ': ' + t(field.label)"
+            >
+              <figcaption class="branding-dialog__preview-caption">
+                {{ t('text.preview') }}
+              </figcaption>
+              <img
+                [src]="draft[field.key]"
+                [alt]="t(field.label)"
+                class="branding-dialog__preview-image"
+              />
             </figure>
           }
 
@@ -73,16 +96,27 @@
             [attr.aria-label]="t('text.drop-or-choose-image')"
             role="button"
             tabindex="0"
-            (keydown.enter)="handleDropzoneKeydown($event, field.key)"
-            (keydown.space)="handleDropzoneKeydown($event, field.key)"
+            (keydown.enter)="handleDropzoneKeydown($event)"
+            (keydown.space)="handleDropzoneKeydown($event)"
           >
-            <svg class="branding-dialog__dropzone-icon dialog-dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <svg
+              class="branding-dialog__dropzone-icon dialog-dropzone-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="17 8 12 3 7 8" />
               <line x1="12" y1="3" x2="12" y2="15" />
             </svg>
-            <span class="branding-dialog__dropzone-text dialog-dropzone-text">{{ t('text.drop-or-choose-image') }}</span>
-            <span class="branding-dialog__dropzone-hint dialog-dropzone-hint">{{ t('text.or-click-to-browse') }}</span>
+            <span class="branding-dialog__dropzone-text dialog-dropzone-text">{{
+              t('text.drop-or-choose-image')
+            }}</span>
+            <span class="branding-dialog__dropzone-hint dialog-dropzone-hint">{{
+              t('text.or-click-to-browse')
+            }}</span>
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp,image/gif"
@@ -91,15 +125,33 @@
               aria-hidden="true"
             />
           </div>
-          <span [id]="field.key + '-hint'" class="branding-dialog__hint dialog-hint">{{ t(field.hint) }}</span>
+          <span [id]="field.key + '-hint'" class="branding-dialog__hint dialog-hint">{{
+            t(field.hint)
+          }}</span>
         </div>
       }
 
       @if (uploading()) {
         <div class="branding-dialog__uploading dialog-uploading" role="status" aria-live="polite">
           <svg class="branding-dialog__spinner" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 60" stroke-linecap="round">
-              <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite" />
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="3"
+              fill="none"
+              stroke-dasharray="30 60"
+              stroke-linecap="round"
+            >
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 12 12"
+                to="360 12 12"
+                dur="1s"
+                repeatCount="indefinite"
+              />
             </circle>
           </svg>
           <span>{{ t('text.uploading-image') }}</span>
@@ -112,7 +164,9 @@
 
       <!-- Color Pickers -->
       <div class="branding-dialog__field">
-        <label class="branding-dialog__label dialog-label" for="primary-color">{{ t('text.primary-color') }}</label>
+        <label class="branding-dialog__label dialog-label" for="primary-color">{{
+          t('text.primary-color')
+        }}</label>
         <div class="branding-dialog__color-row dialog-color-row">
           <input
             id="primary-color"
@@ -121,12 +175,16 @@
             (ngModelChange)="markDirty()"
             [attr.aria-label]="t('text.primary-color')"
           />
-          <span class="branding-dialog__color-value dialog-color-value">{{ draft.primaryColor }}</span>
+          <span class="branding-dialog__color-value dialog-color-value">{{
+            draft.primaryColor
+          }}</span>
         </div>
       </div>
 
       <div class="branding-dialog__field">
-        <label class="branding-dialog__label dialog-label" for="secondary-color">{{ t('text.secondary-color') }}</label>
+        <label class="branding-dialog__label dialog-label" for="secondary-color">{{
+          t('text.secondary-color')
+        }}</label>
         <div class="branding-dialog__color-row dialog-color-row">
           <input
             id="secondary-color"
@@ -135,18 +193,16 @@
             (ngModelChange)="markDirty()"
             [attr.aria-label]="t('text.secondary-color')"
           />
-          <span class="branding-dialog__color-value dialog-color-value">{{ draft.secondaryColor }}</span>
+          <span class="branding-dialog__color-value dialog-color-value">{{
+            draft.secondaryColor
+          }}</span>
         </div>
       </div>
     </div>
   </mat-dialog-content>
 
   <mat-dialog-actions>
-    <button
-      class="branding-dialog__action-button dialog-btn"
-      mat-dialog-close
-      type="button"
-    >
+    <button class="branding-dialog__action-button dialog-btn" mat-dialog-close type="button">
       {{ t('button.cancel') }}
     </button>
     <button
@@ -157,8 +213,24 @@
     >
       @if (saving()) {
         <svg class="branding-dialog__spinner" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 60" stroke-linecap="round">
-            <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite" />
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="3"
+            fill="none"
+            stroke-dasharray="30 60"
+            stroke-linecap="round"
+          >
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 12 12"
+              to="360 12 12"
+              dur="1s"
+              repeatCount="indefinite"
+            />
           </circle>
         </svg>
         {{ t('button.saving') }}

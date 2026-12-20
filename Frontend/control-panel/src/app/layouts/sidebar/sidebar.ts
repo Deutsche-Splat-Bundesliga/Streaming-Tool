@@ -34,7 +34,6 @@ import { BrandingService } from '../../services/branding';
 import { BrandingDialog } from '../../dialogs/branding-dialog/branding-dialog';
 import { NotificationManager } from '../../services/notification-manager';
 import { NotificationType } from '../../enums/notification-type';
-import { Notification as NotificationInterface } from '../../models/notification';
 
 @Component({
   selector: 'app-sidebar',

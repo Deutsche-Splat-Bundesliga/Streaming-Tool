@@ -68,7 +68,7 @@ export class BrandingDialog {
     }
   }
 
-  handleDropzoneKeydown(event: Event, field: BrandingImageField): void {
+  handleDropzoneKeydown(event: Event): void {
     const keyboardEvent = event as KeyboardEvent;
     if (keyboardEvent.key === 'Enter' || keyboardEvent.key === ' ') {
       event.preventDefault();
