@@ -1,1 +1,17 @@
-<div class="toggle-slider__container" (click)="handleToggleSliderClick($event)"></div>
+<button
+  class="toggle-slider"
+  [class.toggled]="toggled"
+  role="switch"
+  [attr.aria-checked]="toggled"
+  [attr.aria-label]="ariaLabel"
+  [attr.aria-disabled]="disabled"
+  [disabled]="disabled"
+  (click)="handleToggleSliderClick($event)"
+  (keydown.space)="handleKeydown($event)"
+  (keydown.enter)="handleKeydown($event)"
+  type="button"
+>
+  <span class="toggle-slider__track" aria-hidden="true">
+    <span class="toggle-slider__thumb" aria-hidden="true"></span>
+  </span>
+</button>

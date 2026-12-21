@@ -1,26 +1,138 @@
 @use '../dialog-theme.scss';
-@use '../../../mixins' as mixins;
+@use '../../../_design-tokens.scss' as tokens;
 
-.tourney-format-buttons__container,
-.set-data-export-import-buttons__container {
+.tourney-settings-dialog {
+  min-width: 420px;
+  max-width: 560px;
+}
+
+.tourney-settings-dialog__form {
+  display: grid;
+  gap: tokens.$space-5;
+  padding-top: tokens.$space-6;
+}
+
+.tourney-settings-dialog__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.tourney-settings-dialog__format-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: tokens.$space-3;
+}
+
+.tourney-settings-dialog__format-button {
   display: flex;
-  flex-flow: row nowrap;
-  justify-content: flex-start;
-  column-gap: 1rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-2;
+  padding: tokens.$space-5 tokens.$space-4;
+  height: auto;
+  border: 2px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-base);
+  color: var(--text-secondary);
+  text-align: center;
+  cursor: pointer;
 }
 
-button.toggle-button {
-  width: 5rem;
+.tourney-settings-dialog__format-button:hover {
+  border-color: var(--surface-border-strong);
+  background: var(--surface-hover);
+  color: var(--text-primary);
 }
 
-input#file-upload-input {
-  display: none;
+.tourney-settings-dialog__format-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
-label.import-set-data-button {
-  @include mixins.sidebar-button;
-  font-weight: normal;
-  font-size: 0.843rem;
-  font-family: sans-serif;
-  letter-spacing: normal;
+.tourney-settings-dialog__format-button--active {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary) / 15%;
+  color: var(--color-brand-primary);
+}
+
+.tourney-settings-dialog__format-button--active:hover {
+  background: var(--color-brand-primary) / 25%;
+}
+
+.tourney-settings-dialog__format-icon {
+  width: 32px;
+  height: 32px;
+  stroke: currentColor;
+  opacity: 0.8;
+}
+
+.tourney-settings-dialog__format-desc {
+  font-size: tokens.$font-size-xs;
+  color: var(--text-tertiary);
+  opacity: 0.8;
+}
+
+.tourney-settings-dialog__actions {
+  display: flex;
+  gap: tokens.$space-3;
+}
+
+.tourney-settings-dialog__action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: tokens.$space-2;
+  padding: tokens.$space-3 tokens.$space-4;
+  border-radius: var(--radius-lg);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  background: var(--surface-base);
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.tourney-settings-dialog__action-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tourney-settings-dialog__action-button--export:hover {
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
+.tourney-settings-dialog__action-button--import:hover {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.tourney-settings-dialog__action-icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+}
+
+.tourney-settings-dialog__close-button {
+  min-width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .tourney-settings-dialog {
+    min-width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .tourney-settings-dialog__format-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .tourney-settings-dialog__actions {
+    flex-direction: column;
+  }
 }

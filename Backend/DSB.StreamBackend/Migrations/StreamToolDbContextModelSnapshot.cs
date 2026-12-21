@@ -15,7 +15,7 @@ namespace DSB.StreamBackend.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.19");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("DSB.StreamBackend.Models.ApiKeyEntity", b =>
                 {
@@ -170,6 +170,9 @@ namespace DSB.StreamBackend.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("ShowCommentatorBox")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool?>("ShowCommentatorBoxManualMode")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("ShowInfobox")

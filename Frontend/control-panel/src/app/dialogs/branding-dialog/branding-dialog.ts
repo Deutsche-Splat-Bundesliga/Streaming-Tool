@@ -20,10 +20,10 @@ export class BrandingDialog {
   readonly uploading = signal(false);
   readonly draggingField = signal<BrandingImageField | null>(null);
   readonly uploadError = signal<string | null>(null);
-  readonly imageFields: { key: BrandingImageField; label: string }[] = [
-    { key: 'logoUrl', label: 'text.logo-url' },
-    { key: 'largeLogoUrl', label: 'text.large-logo-url' },
-    { key: 'outlineLogoUrl', label: 'text.outline-logo-url' },
+  readonly imageFields: { key: BrandingImageField; label: string; hint: string }[] = [
+    { key: 'logoUrl', label: 'text.logo-url', hint: 'text.logo-url-hint' },
+    { key: 'largeLogoUrl', label: 'text.large-logo-url', hint: 'text.large-logo-url-hint' },
+    { key: 'outlineLogoUrl', label: 'text.outline-logo-url', hint: 'text.outline-logo-url-hint' },
   ];
   draft: Branding = { ...this.brandingService.branding() };
   private _dirty = false;
@@ -65,6 +65,16 @@ export class BrandingDialog {
     input.value = '';
     if (image) {
       this.uploadImage(image, field);
+    }
+  }
+
+  handleDropzoneKeydown(event: Event): void {
+    const keyboardEvent = event as KeyboardEvent;
+    if (keyboardEvent.key === 'Enter' || keyboardEvent.key === ' ') {
+      event.preventDefault();
+      const input = event.currentTarget as HTMLElement;
+      const fileInput = input.querySelector('input[type="file"]') as HTMLInputElement;
+      fileInput?.click();
     }
   }
 

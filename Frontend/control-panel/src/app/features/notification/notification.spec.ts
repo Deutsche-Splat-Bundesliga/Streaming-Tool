@@ -17,6 +17,7 @@ describe('ToastNotification', () => {
       text: 'Mock Text',
       duration: 5000,
       isDismissed: true,
+      timestamp: '',
     },
   ]);
 

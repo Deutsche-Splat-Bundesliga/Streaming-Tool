@@ -1,8 +1,10 @@
-<div class="layout">
-  <app-sidebar />
+<div class="layout" [class.sidebar-open]="sidebarOpen()">
+  <app-sidebar [class.open]="sidebarOpen()" (closeSidebar)="closeSidebar()" />
 
   <div class="content">
-    <app-topbar />
-    <router-outlet />
+    <app-topbar [sidebarOpen]="sidebarOpen()" (toggleSidebar)="toggleSidebar()" />
+    <main class="main-content" role="main" (click)="closeSidebar()">
+      <router-outlet />
+    </main>
   </div>
 </div>

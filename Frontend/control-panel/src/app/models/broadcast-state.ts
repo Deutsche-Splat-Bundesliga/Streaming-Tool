@@ -27,6 +27,7 @@ export interface BroadcastState {
   showMapScreen: boolean;
   showScoreBox: boolean;
   showCommentatorBox: boolean;
+  showCommentatorBoxManualMode: boolean | null;
   showInfobox: boolean;
 
   // Maps

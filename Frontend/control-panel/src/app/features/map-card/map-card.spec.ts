@@ -55,6 +55,7 @@ describe('MapCard', () => {
     bracketName: '',
     currentColorsId: 0,
     colorLockActive: false,
+    showCommentatorBoxManualMode: null,
   };
 
   const availableMaps: WritableSignal<Map[]> = signal<Map[]>([
@@ -239,7 +240,7 @@ describe('MapCard', () => {
   it('should select winner if winner is not already selected', () => {
     const setWinnerSpy = vi.spyOn(component, 'setWinner');
 
-    component.handleWinnerSelection('alpha');
+    component.handleLeftButtonWinnerSelection();
 
     expect(setWinnerSpy).toHaveBeenCalledWith('alpha');
   });
@@ -258,7 +259,7 @@ describe('MapCard', () => {
 
     const setWinnerSpy = vi.spyOn(component, 'setWinner');
 
-    component.handleWinnerSelection('alpha');
+    component.handleLeftButtonWinnerSelection();
 
     expect(setWinnerSpy).toHaveBeenCalledWith(null);
   });

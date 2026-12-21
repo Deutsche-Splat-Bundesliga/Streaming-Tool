@@ -1,17 +1,52 @@
-<div class="edit-menu" *transloco="let t">
-  @for (mode of availableModes(); track mode.id) {
-    <img
-      class="mode-image"
-      [src]="'assets/modes/' + mode.id + '.png'"
-      [alt]="mode.name + ' Icon'"
-      (click)="changeMode(mode.id)"
-    />
-  }
-  <img
-    class="mode-image"
-    src="assets/modes/delete.png"
-    alt="Delete Map Icon"
-    (click)="deleteMap()"
-  />
-  <div class="close" (click)="closeEditMenu()">✖</div>
+<div class="edit-menu" *transloco="let t" role="dialog" aria-label="{{ t('text.edit-map') }}" aria-modal="true">
+  <div class="edit-menu__grid">
+    @for (mode of availableModes(); track mode.id) {
+      <button
+        class="edit-menu__mode-button"
+        (click)="changeMode(mode.id)"
+        [attr.aria-label]="t('mode.' + mode.id)"
+        [attr.aria-pressed]="mode.id === currentModeId"
+        type="button"
+      >
+        <img
+          class="edit-menu__mode-image"
+          [src]="'assets/modes/' + mode.id + '.png'"
+          [alt]="t('mode.' + mode.id)"
+          loading="lazy"
+        />
+      </button>
+    }
+
+    <button
+      class="edit-menu__mode-button edit-menu__mode-button--delete"
+      (click)="deleteMap()"
+      [attr.aria-label]="t('button.delete-map')"
+      type="button"
+    >
+      <svg
+        class="edit-menu__delete-icon edit-menu__mode-image"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="3 6 5 6 21 6" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      </svg>
+    </button>
+  </div>
+
+  <button
+    class="edit-menu__close"
+    (click)="closeEditMenu()"
+    [attr.aria-label]="t('button.close')"
+    type="button"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M18 6L6 18M6 6l12 12" />
+    </svg>
+  </button>
 </div>

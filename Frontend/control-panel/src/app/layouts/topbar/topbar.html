@@ -1,25 +1,52 @@
-<main *transloco="let t">
-  <div class="topbar">
-    <section class="tournament-name-section">
-      <input
-        class="tournament-name-input"
-        placeholder="Turniername"
-        type="text"
-        [ngModel]="state().tournamentName"
-        (ngModelChange)="
-          stateService.update({
-            tournamentName: $event,
-          })
-        "
-        maxlength="30"
-      />
-    </section>
+<header class="topbar" *transloco="let t" role="banner">
+  <!-- Mobile Sidebar Toggle -->
+  <button
+    class="topbar__mobile-toggle"
+    (click)="toggleSidebar.emit()"
+    [attr.aria-label]="sidebarOpen ? t('button.close-sidebar') : t('button.open-sidebar')"
+    [attr.aria-expanded]="sidebarOpen"
+    type="button"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      @if (sidebarOpen) {
+        <path d="M18 6L6 18M6 6l12 12" />
+      } @else {
+        <path d="M3 12h18M3 6h18M3 18h18" />
+      }
+    </svg>
+  </button>
 
-    <section class="tournament-info-section">
-      @if (state().isLeague) {
-        <span class="info-text">{{ t('text.season') }}</span>
+  <!-- Tournament Name Section -->
+  <section
+    class="topbar__section topbar__section--tournament"
+    aria-label="{{ t('text.tournament-name') }}"
+  >
+    <input
+      class="topbar__input topbar__input--tournament"
+      [placeholder]="t('text.placeholder.tournament-name')"
+      type="text"
+      [ngModel]="state().tournamentName"
+      (ngModelChange)="
+        stateService.update({
+          tournamentName: $event,
+        })
+      "
+      maxlength="30"
+      aria-label="{{ t('text.tournament-name') }}"
+    />
+  </section>
+
+  <!-- Tournament Info Section -->
+  <section
+    class="topbar__section topbar__section--info"
+    aria-label="{{ t('text.tournament-info') }}"
+  >
+    @if (state().isLeague) {
+      <div class="topbar__info-group">
+        <span class="topbar__info-label">{{ t('text.season') }}</span>
         <input
-          class="season-input"
+          class="topbar__input topbar__input--number"
           type="number"
           [ngModel]="state().season"
           (ngModelChange)="
@@ -27,13 +54,17 @@
               season: $event,
             })
           "
+          aria-label="{{ t('text.season') }}"
+          min="1"
         />
+      </div>
 
-        <div class="info-separator"></div>
-        <span class="info-text">{{ t('text.week') }}</span>
+      <div class="topbar__divider" aria-hidden="true"></div>
 
+      <div class="topbar__info-group">
+        <span class="topbar__info-label">{{ t('text.week') }}</span>
         <input
-          class="week-input"
+          class="topbar__input topbar__input--number"
           type="number"
           [ngModel]="state().week"
           (ngModelChange)="
@@ -41,31 +72,40 @@
               week: $event,
             })
           "
+          aria-label="{{ t('text.week') }}"
+          min="1"
         />
+      </div>
 
-        <div class="info-separator"></div>
+      <div class="topbar__divider" aria-hidden="true"></div>
 
+      <div class="topbar__info-group">
+        <span class="topbar__info-label">{{ t('text.division') }}</span>
         <select
-          class="division-select"
+          class="topbar__select topbar__select--division"
           [ngModel]="state().division"
           (ngModelChange)="
             stateService.update({
               division: $event,
             })
           "
+          aria-label="{{ t('text.division') }}"
         >
-          @for (division of availableDivisions; track division) {
-            <option [ngValue]="division.id">
-              {{ division.name }}
-            </option>
+          @for (division of availableDivisions; track division.id) {
+            <option [ngValue]="division.id">{{ division.name }}</option>
           }
         </select>
-
-        <div class="division-color-display"></div>
-      } @else {
+        <div
+          class="topbar__division-color"
+          [style.background-color]="getDivisionColor(state().division)"
+          aria-hidden="true"
+        ></div>
+      </div>
+    } @else {
+      <div class="topbar__info-group topbar__info-group--bracket">
         <input
-          class="bracket-name-input"
-          placeholder="Bracket"
+          class="topbar__input topbar__input--bracket"
+          [placeholder]="t('text.placeholder.bracket-name')"
           type="text"
           [ngModel]="state().bracketName"
           (ngModelChange)="
@@ -74,38 +114,73 @@
             })
           "
           maxlength="30"
+          aria-label="{{ t('text.bracket-name') }}"
         />
-      }
-    </section>
+      </div>
+    }
+  </section>
 
-    <section class="team-name-score-section">
-      <input
-        class="team-alpha-name-input"
-        [ngModel]="state().teamAlphaName"
-        (ngModelChange)="
-          stateService.update({
-            teamAlphaName: $event,
-          })
-        "
-        maxLength="30"
-      />
+  <!-- Team Names & Score Section -->
+  <section
+    class="topbar__section topbar__section--teams"
+    aria-label="{{ t('text.teams-and-score') }}"
+  >
+    <input
+      class="topbar__input topbar__input--team"
+      [ngClass]="state().alphaIsLeft ? 'topbar__input--team-alpha' : 'topbar__input--team-bravo'"
+      [placeholder]="t('text.placeholder.team-alpha')"
+      [ngModel]="state().teamAlphaName"
+      (ngModelChange)="
+        stateService.update({
+          teamAlphaName: $event,
+        })
+      "
+      maxLength="30"
+      aria-label="{{ t('text.team-alpha') }}"
+    />
 
-      <span class="score">
-        {{ state().scoreAlpha }}
-        :
-        {{ state().scoreBravo }}
-      </span>
+    <div class="topbar__score" aria-label="{{ t('text.current-score') }}">
+      <span class="topbar__score-value">{{ state().scoreAlpha }}</span>
+      <span class="topbar__score-separator" aria-hidden="true">:</span>
+      <span class="topbar__score-value">{{ state().scoreBravo }}</span>
+    </div>
 
-      <input
-        class="team-bravo-name-input"
-        [ngModel]="state().teamBravoName"
-        (ngModelChange)="
-          stateService.update({
-            teamBravoName: $event,
-          })
-        "
-        maxLength="30"
-      />
-    </section>
-  </div>
-</main>
+    <input
+      class="topbar__input topbar__input--team"
+      [ngClass]="state().alphaIsLeft ? 'topbar__input--team-bravo' : 'topbar__input--team-alpha'"
+      [placeholder]="t('text.placeholder.team-bravo')"
+      [ngModel]="state().teamBravoName"
+      (ngModelChange)="
+        stateService.update({
+          teamBravoName: $event,
+        })
+      "
+      maxLength="30"
+      aria-label="{{ t('text.team-bravo') }}"
+    />
+  </section>
+
+  <!-- Connection Status -->
+  @if (!signalrService.isConnected()) {
+    <div class="topbar__connection-warning" role="alert" aria-live="polite">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 9v4" />
+        <path
+          d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"
+        />
+        <path d="M12 16h.01" />
+      </svg>
+      <span>{{ t('text.connection-lost') }}</span>
+    </div>
+  }
+</header>

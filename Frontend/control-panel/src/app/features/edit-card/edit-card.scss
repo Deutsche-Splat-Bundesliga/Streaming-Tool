@@ -1,27 +1,179 @@
+@use '../../../_design-tokens.scss' as tokens;
+
 .edit-menu {
-  position: absolute;
-  background: #3d3d3d;
-  border: 0.25rem solid black;
-  border-radius: 1.875rem;
-  padding: 0.75rem;
+  width: 100%;
+  max-width: 320px;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: tokens.$space-4;
+  padding: tokens.$space-5;
+  background: var(--surface-elevated-2);
+  border: 1px solid var(--surface-border-strong);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(16px);
+  animation: fade-in var(--transition-base) ease-out;
+  z-index: 10;
+}
+
+.edit-menu__grid {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  grid-template-rows: repeat(2, auto);
-  gap: 0.625rem 1.5rem;
-  width: 21.875rem;
-  height: 11.875rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: tokens.$space-4;
+  margin-bottom: tokens.$space-6;
+  max-width: 100%;
+}
+
+.edit-menu__mode-button {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  align-content: center;
+  aspect-ratio: 1;
+  padding: tokens.$space-4;
+  border: 2px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-base);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  min-width: 0;
+  min-height: 60px;
 }
 
-.mode-image {
-  width: 4.375rem;
+.edit-menu__mode-button:hover {
+  border-color: var(--color-brand-primary);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+.edit-menu__mode-button:active {
+  transform: translateY(0);
+}
+
+.edit-menu__mode-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.edit-menu__mode-button img,
+.edit-menu__mode-button svg {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.3));
+  transition: filter var(--transition-fast);
+}
+
+.edit-menu__mode-button:hover img,
+.edit-menu__mode-button:hover svg {
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.4));
+}
+
+.edit-menu__mode-button--delete {
+  border-color: var(--surface-border);
+  color: var(--text-tertiary);
+
+  &:hover {
+    border-color: var(--color-error);
+    background: var(--color-error) / 15%;
+    color: var(--color-error);
+    box-shadow: 0 0 0 2px var(--color-error) / 30%;
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-error);
+  }
+
+  img,
+  svg {
+    color: var(--color-error);
+    stroke: var(--color-error);
+  }
+}
+
+.edit-menu__mode-image {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.3));
+  transition: filter var(--transition-fast);
+}
+
+.edit-menu__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-base);
+  color: var(--text-tertiary);
+  transition: all var(--transition-fast);
   cursor: pointer;
 }
 
-.close {
-  position: absolute;
-  right: 1.25rem;
-  bottom: 0;
-  cursor: pointer;
+.edit-menu__close:hover {
+  border-color: var(--surface-border-strong);
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.edit-menu__close:active {
+  transform: translateY(0);
+}
+
+.edit-menu__close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.edit-menu__close svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 480px) {
+  .edit-menu {
+    padding: tokens.$space-4;
+    max-width: calc(100% - 1rem);
+    border-radius: var(--radius-xl);
+  }
+
+  .edit-menu__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: tokens.$space-3;
+    margin-bottom: tokens.$space-4;
+  }
+
+  .edit-menu__mode-button {
+    padding: tokens.$space-3;
+    min-height: 50px;
+  }
+
+  .edit-menu__mode-button img,
+  .edit-menu__mode-button svg,
+  .edit-menu__mode-image {
+    width: 24px;
+    height: 24px;
+  }
+
+  .edit-menu__close {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .edit-menu,
+  .edit-menu__mode-button,
+  .edit-menu__close {
+    transition: none !important;
+    animation: none !important;
+  }
 }

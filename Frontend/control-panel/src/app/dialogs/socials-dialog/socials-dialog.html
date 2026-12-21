@@ -1,35 +1,58 @@
-<main *transloco="let t">
+<main *transloco="let t" class="socials-dialog">
   <h1 mat-dialog-title>{{ t('text.socials') }}</h1>
-  <mat-dialog-content>
-    <section>
-      <h2>{{ t('text.twitter-x') }}</h2>
-      <input
-        class="twitter-handle-input"
-        placeholder="@TwitterHandle"
-        [ngModel]="socials().xHandle"
-        (ngModelChange)="
-          socialsService.update({
-            xHandle: $event,
-          })
-        "
-      />
-    </section>
 
-    <section>
-      <h2>{{ t('text.discord-invite') }}</h2>
-      <input
-        class="discord-invite-input"
-        placeholder="Invite"
-        [ngModel]="socials().discordInvite"
-        (ngModelChange)="
-          socialsService.update({
-            discordInvite: $event,
-          })
-        "
-      />
-    </section>
+  <mat-dialog-content>
+    <div class="socials-dialog__form">
+      <div class="socials-dialog__field">
+        <label class="socials-dialog__label" for="x-handle">{{ t('text.twitter-x') }}</label>
+        <div class="socials-dialog__input-wrapper">
+          <span class="socials-dialog__prefix" aria-hidden="true">@</span>
+          <input
+            id="x-handle"
+            class="socials-dialog__input"
+            [placeholder]="t('text.placeholder.twitter-handle')"
+            [ngModel]="socials().xHandle"
+            (ngModelChange)="
+              socialsService.update({
+                xHandle: $event,
+              })
+            "
+            [attr.aria-label]="t('text.twitter-x')"
+            maxlength="15"
+          />
+        </div>
+        <span class="socials-dialog__hint">{{ t('text.twitter-handle-hint') }}</span>
+      </div>
+
+      <div class="socials-dialog__field">
+        <label class="socials-dialog__label" for="discord-invite">{{
+          t('text.discord-invite')
+        }}</label>
+        <div class="socials-dialog__input-wrapper">
+          <span class="socials-dialog__prefix socials-dialog__prefix--discord" aria-hidden="true"
+            >discord.gg/</span
+          >
+          <input
+            id="discord-invite"
+            class="socials-dialog__input socials-dialog__input--discord"
+            [placeholder]="t('text.placeholder.discord-invite')"
+            [ngModel]="socials().discordInvite"
+            (ngModelChange)="
+              socialsService.update({
+                discordInvite: $event,
+              })
+            "
+            [attr.aria-label]="t('text.discord-invite')"
+          />
+        </div>
+        <span class="socials-dialog__hint">{{ t('text.discord-invite-hint') }}</span>
+      </div>
+    </div>
   </mat-dialog-content>
+
   <mat-dialog-actions>
-    <button class="click-button" mat-dialog-close>✖</button>
+    <button class="socials-dialog__action-button" mat-dialog-close type="button">
+      {{ t('button.close') }}
+    </button>
   </mat-dialog-actions>
 </main>

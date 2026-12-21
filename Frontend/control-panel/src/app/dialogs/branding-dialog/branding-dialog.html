@@ -1,65 +1,242 @@
-<main *transloco="let t">
+<main *transloco="let t" class="branding-dialog">
   <h1 mat-dialog-title>{{ t('text.branding') }}</h1>
+
   <mat-dialog-content>
-    <label>
-      {{ t('text.organization-name') }}
-      <input [(ngModel)]="draft.organizationName" (ngModelChange)="markDirty()" />
-    </label>
-    <label>
-      {{ t('text.organization-short-name') }}
-      <input [(ngModel)]="draft.organizationShortName" (ngModelChange)="markDirty()" />
-    </label>
-    <label>
-      {{ t('text.tournament-name') }}
-      <input [(ngModel)]="draft.tournamentName" (ngModelChange)="markDirty()" />
-    </label>
-    @for (field of imageFields; track field.key) {
-      <section>
-        <label>
-          {{ t(field.label) }}
-          <input [(ngModel)]="draft[field.key]" (ngModelChange)="markDirty()" />
-        </label>
-        @if (draft[field.key]) {
-          <figure class="branding-image-preview">
-            <figcaption>{{ t('text.preview') }}</figcaption>
-            <img [src]="draft[field.key]" [alt]="t(field.label)" />
-          </figure>
-        }
-        <label
-          class="branding-image-dropzone"
-          [class.dragging]="draggingField() === field.key"
-          (dragover)="handleDragOver($event, field.key)"
-          (dragleave)="clearDraggingField()"
-          (drop)="handleDrop($event, field.key)"
-        >
-          {{ t('text.drop-or-choose-image') }}
+    <div class="branding-dialog__form">
+      <!-- Text Fields -->
+      <div class="branding-dialog__field">
+        <label class="branding-dialog__label dialog-label" for="org-name">{{
+          t('text.organization-name')
+        }}</label>
+        <input
+          id="org-name"
+          class="branding-dialog__input dialog-input"
+          [(ngModel)]="draft.organizationName"
+          (ngModelChange)="markDirty()"
+          [attr.aria-describedby]="'org-name-hint'"
+        />
+        <span id="org-name-hint" class="branding-dialog__hint dialog-hint">{{
+          t('text.org-name-hint')
+        }}</span>
+      </div>
+
+      <div class="branding-dialog__field">
+        <label class="branding-dialog__label dialog-label" for="org-short-name">{{
+          t('text.organization-short-name')
+        }}</label>
+        <input
+          id="org-short-name"
+          class="branding-dialog__input dialog-input"
+          [(ngModel)]="draft.organizationShortName"
+          (ngModelChange)="markDirty()"
+          maxlength="10"
+          [attr.aria-describedby]="'org-short-name-hint'"
+        />
+        <span id="org-short-name-hint" class="branding-dialog__hint dialog-hint">{{
+          t('text.org-short-name-hint')
+        }}</span>
+      </div>
+
+      <div class="branding-dialog__field">
+        <label class="branding-dialog__label dialog-label" for="tournament-name">{{
+          t('text.tournament-name')
+        }}</label>
+        <input
+          id="tournament-name"
+          class="branding-dialog__input dialog-input"
+          [(ngModel)]="draft.tournamentName"
+          (ngModelChange)="markDirty()"
+          maxlength="30"
+          [attr.aria-describedby]="'tournament-name-hint'"
+        />
+        <span id="tournament-name-hint" class="branding-dialog__hint dialog-hint">{{
+          t('text.tournament-name-hint')
+        }}</span>
+      </div>
+
+      <!-- Image Upload Fields -->
+      @for (field of imageFields; track field.key) {
+        <div class="branding-dialog__field">
+          <label class="branding-dialog__label dialog-label" [for]="field.key">{{
+            t(field.label)
+          }}</label>
+
           <input
-            type="file"
-            accept="image/png,image/jpeg,image/webp,image/gif"
-            (change)="handleFileSelection($event, field.key)"
+            [id]="field.key"
+            class="branding-dialog__input dialog-input"
+            [(ngModel)]="draft[field.key]"
+            (ngModelChange)="markDirty()"
+            [attr.aria-describedby]="field.key + '-hint'"
+            readonly
           />
-        </label>
-      </section>
-    }
-    @if (uploading()) {
-      <p>{{ t('text.uploading-image') }}</p>
-    }
-    @if (uploadError(); as errorKey) {
-      <p role="alert">{{ t(errorKey) }}</p>
-    }
-    <label>
-      {{ t('text.primary-color') }}
-      <input type="color" [(ngModel)]="draft.primaryColor" (ngModelChange)="markDirty()" />
-    </label>
-    <label>
-      {{ t('text.secondary-color') }}
-      <input type="color" [(ngModel)]="draft.secondaryColor" (ngModelChange)="markDirty()" />
-    </label>
+
+          @if (draft[field.key]) {
+            <figure
+              class="branding-dialog__preview"
+              [attr.aria-label]="t('text.preview') + ': ' + t(field.label)"
+            >
+              <figcaption class="branding-dialog__preview-caption">
+                {{ t('text.preview') }}
+              </figcaption>
+              <img
+                [src]="draft[field.key]"
+                [alt]="t(field.label)"
+                class="branding-dialog__preview-image"
+              />
+            </figure>
+          }
+
+          <div
+            class="branding-dialog__dropzone dialog-dropzone"
+            [class.branding-dialog__dropzone--dragging]="draggingField() === field.key"
+            [class.dialog-dropzone--dragging]="draggingField() === field.key"
+            (dragover)="handleDragOver($event, field.key)"
+            (dragleave)="clearDraggingField()"
+            (drop)="handleDrop($event, field.key)"
+            [attr.aria-label]="t('text.drop-or-choose-image')"
+            role="button"
+            tabindex="0"
+            (keydown.enter)="handleDropzoneKeydown($event)"
+            (keydown.space)="handleDropzoneKeydown($event)"
+          >
+            <svg
+              class="branding-dialog__dropzone-icon dialog-dropzone-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span class="branding-dialog__dropzone-text dialog-dropzone-text">{{
+              t('text.drop-or-choose-image')
+            }}</span>
+            <span class="branding-dialog__dropzone-hint dialog-dropzone-hint">{{
+              t('text.or-click-to-browse')
+            }}</span>
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              (change)="handleFileSelection($event, field.key)"
+              class="branding-dialog__file-input dialog-file-input"
+              aria-hidden="true"
+            />
+          </div>
+          <span [id]="field.key + '-hint'" class="branding-dialog__hint dialog-hint">{{
+            t(field.hint)
+          }}</span>
+        </div>
+      }
+
+      @if (uploading()) {
+        <div class="branding-dialog__uploading dialog-uploading" role="status" aria-live="polite">
+          <svg class="branding-dialog__spinner" viewBox="0 0 24 24" aria-hidden="true">
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="3"
+              fill="none"
+              stroke-dasharray="30 60"
+              stroke-linecap="round"
+            >
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 12 12"
+                to="360 12 12"
+                dur="1s"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span>{{ t('text.uploading-image') }}</span>
+        </div>
+      }
+
+      @if (uploadError(); as errorKey) {
+        <p class="branding-dialog__error dialog-error" role="alert">{{ t(errorKey) }}</p>
+      }
+
+      <!-- Color Pickers -->
+      <div class="branding-dialog__field">
+        <label class="branding-dialog__label dialog-label" for="primary-color">{{
+          t('text.primary-color')
+        }}</label>
+        <div class="branding-dialog__color-row dialog-color-row">
+          <input
+            id="primary-color"
+            type="color"
+            [(ngModel)]="draft.primaryColor"
+            (ngModelChange)="markDirty()"
+            [attr.aria-label]="t('text.primary-color')"
+          />
+          <span class="branding-dialog__color-value dialog-color-value">{{
+            draft.primaryColor
+          }}</span>
+        </div>
+      </div>
+
+      <div class="branding-dialog__field">
+        <label class="branding-dialog__label dialog-label" for="secondary-color">{{
+          t('text.secondary-color')
+        }}</label>
+        <div class="branding-dialog__color-row dialog-color-row">
+          <input
+            id="secondary-color"
+            type="color"
+            [(ngModel)]="draft.secondaryColor"
+            (ngModelChange)="markDirty()"
+            [attr.aria-label]="t('text.secondary-color')"
+          />
+          <span class="branding-dialog__color-value dialog-color-value">{{
+            draft.secondaryColor
+          }}</span>
+        </div>
+      </div>
+    </div>
   </mat-dialog-content>
+
   <mat-dialog-actions>
-    <button class="click-button" [disabled]="saving() || uploading()" (click)="save()">
-      {{ t('button.save') }}
+    <button class="branding-dialog__action-button dialog-btn" mat-dialog-close type="button">
+      {{ t('button.cancel') }}
     </button>
-    <button class="click-button" mat-dialog-close>✖</button>
+    <button
+      class="branding-dialog__action-button dialog-btn dialog-btn--primary"
+      [disabled]="saving() || uploading()"
+      (click)="save()"
+      type="button"
+    >
+      @if (saving()) {
+        <svg class="branding-dialog__spinner" viewBox="0 0 24 24" aria-hidden="true">
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="3"
+            fill="none"
+            stroke-dasharray="30 60"
+            stroke-linecap="round"
+          >
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 12 12"
+              to="360 12 12"
+              dur="1s"
+              repeatCount="indefinite"
+            />
+          </circle>
+        </svg>
+        {{ t('button.saving') }}
+      } @else {
+        {{ t('button.save') }}
+      }
+    </button>
   </mat-dialog-actions>
 </main>

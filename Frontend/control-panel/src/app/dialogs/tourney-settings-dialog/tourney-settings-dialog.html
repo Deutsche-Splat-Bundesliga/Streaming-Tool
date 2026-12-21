@@ -1,66 +1,139 @@
-<main *transloco="let t">
+<main *transloco="let t" class="tourney-settings-dialog">
   <h1 mat-dialog-title>{{ t('text.tourney-settings') }}</h1>
+
   <mat-dialog-content>
-    <section class="is-league-section">
-      <h2>{{ t('text.tourney-format') }}</h2>
-      <div class="tourney-format-buttons__container">
-        <button
-          class="standard-format-button toggle-button"
-          [class.toggled]="!state().isLeague"
-          (click)="
-            stateService.update({
-              isLeague: false,
-            })
-          "
+    <div class="tourney-settings-dialog__form">
+      <!-- Tournament Format -->
+      <div class="tourney-settings-dialog__field">
+        <label class="tourney-settings-dialog__label dialog-label">{{
+          t('text.tourney-format')
+        }}</label>
+        <div
+          class="tourney-settings-dialog__format-buttons"
+          role="radiogroup"
+          [attr.aria-label]="t('text.tourney-format')"
         >
-          {{ t('button.standard') }}
-        </button>
-        <button
-          class="league-format-button toggle-button"
-          [class.toggled]="state().isLeague"
-          (click)="
-            stateService.update({
-              isLeague: true,
-            })
-          "
-        >
-          {{ t('button.league') }}
-        </button>
+          <button
+            class="tourney-settings-dialog__format-button dialog-btn"
+            [class.tourney-settings-dialog__format-button--active]="!state().isLeague"
+            (click)="
+              stateService.update({
+                isLeague: false,
+              })
+            "
+            [attr.aria-pressed]="!state().isLeague"
+            role="radio"
+            type="button"
+          >
+            <span>{{ t('button.standard') }}</span>
+            <span class="tourney-settings-dialog__format-desc">{{
+              t('text.standard-format-desc')
+            }}</span>
+          </button>
+
+          <button
+            class="tourney-settings-dialog__format-button dialog-btn"
+            [class.tourney-settings-dialog__format-button--active]="state().isLeague"
+            (click)="
+              stateService.update({
+                isLeague: true,
+              })
+            "
+            [attr.aria-pressed]="state().isLeague"
+            role="radio"
+            type="button"
+          >
+            <span>{{ t('button.league') }}</span>
+            <span class="tourney-settings-dialog__format-desc">{{
+              t('text.league-format-desc')
+            }}</span>
+          </button>
+        </div>
       </div>
-    </section>
 
-    <section class="start-time-section">
-      <h2>{{ t('text.start-time') }}</h2>
-      <input
-        type="datetime-local"
-        [ngModel]="state().startTime"
-        (ngModelChange)="
-          stateService.update({
-            startTime: $event,
-          })
-        "
-      />
-    </section>
-
-    <section class="import-export-section">
-      <h2>{{ t('text.import-export-set-data') }}</h2>
-      <div class="set-data-export-import-buttons__container">
-        <button class="click-button export-set-data-button" (click)="exportSetData()">
-          {{ t('button.export-to-json') }}
-        </button>
-        <label for="file-upload-input" class="click-button import-set-data-button">
-          {{ t('button.import-from-json') }}
-        </label>
+      <!-- Start Time -->
+      <div class="tourney-settings-dialog__field">
+        <label class="tourney-settings-dialog__label dialog-label" for="start-time">{{
+          t('text.start-time')
+        }}</label>
         <input
-          id="file-upload-input"
-          type="file"
-          accept="application/json"
-          (change)="importSetData($event)"
+          id="start-time"
+          class="tourney-settings-dialog__input dialog-input"
+          type="datetime-local"
+          [ngModel]="state().startTime"
+          (ngModelChange)="
+            stateService.update({
+              startTime: $event,
+            })
+          "
+          [attr.aria-label]="t('text.start-time')"
         />
+        <span class="tourney-settings-dialog__hint dialog-hint">{{
+          t('text.start-time-hint')
+        }}</span>
       </div>
-    </section>
+
+      <!-- Import/Export -->
+      <div class="tourney-settings-dialog__field">
+        <label class="tourney-settings-dialog__label dialog-label">{{
+          t('text.import-export-set-data')
+        }}</label>
+        <div class="tourney-settings-dialog__actions">
+          <button
+            class="tourney-settings-dialog__action-button dialog-btn tourney-settings-dialog__action-button--export"
+            (click)="exportSetData()"
+            type="button"
+          >
+            <svg
+              class="tourney-settings-dialog__action-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>{{ t('button.export-to-json') }}</span>
+          </button>
+
+          <label
+            class="tourney-settings-dialog__action-button dialog-btn tourney-settings-dialog__action-button--import"
+            for="file-upload-input"
+            type="button"
+          >
+            <svg
+              class="tourney-settings-dialog__action-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>{{ t('button.import-from-json') }}</span>
+          </label>
+          <input
+            id="file-upload-input"
+            type="file"
+            accept="application/json"
+            (change)="importSetData($event)"
+            class="tourney-settings-dialog__file-input dialog-file-input--hidden"
+            aria-hidden="true"
+          />
+        </div>
+      </div>
+    </div>
   </mat-dialog-content>
+
   <mat-dialog-actions>
-    <button class="click-button" mat-dialog-close>✖</button>
+    <button class="tourney-settings-dialog__close-button dialog-btn" mat-dialog-close type="button">
+      {{ t('button.close') }}
+    </button>
   </mat-dialog-actions>
 </main>

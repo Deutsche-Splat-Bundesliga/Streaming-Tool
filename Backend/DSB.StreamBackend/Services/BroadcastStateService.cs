@@ -65,6 +65,7 @@ public class BroadcastStateService(StreamToolDbContext db, ILogService log)
         entity.ShowMapScreen = dto.ShowMapScreen;
         entity.ShowScoreBox = dto.ShowScoreBox;
         entity.ShowCommentatorBox = dto.ShowCommentatorBox;
+        entity.ShowCommentatorBoxManualMode = dto.ShowCommentatorBoxManualMode;
         entity.ShowInfobox = dto.ShowInfobox;
 
         entity.Season = dto.Season;
@@ -159,6 +160,7 @@ public class BroadcastStateService(StreamToolDbContext db, ILogService log)
             ShowMapScreen = entity.ShowMapScreen,
             ShowScoreBox = entity.ShowScoreBox,
             ShowCommentatorBox = entity.ShowCommentatorBox,
+            ShowCommentatorBoxManualMode = entity.ShowCommentatorBoxManualMode,
             ShowInfobox = entity.ShowInfobox,
             Maps =
             [

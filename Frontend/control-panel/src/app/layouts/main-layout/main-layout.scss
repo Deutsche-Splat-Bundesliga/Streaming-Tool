@@ -1,13 +1,50 @@
+@use '../../../_design-tokens.scss' as tokens;
+
 .layout {
   display: grid;
-  grid-template-columns: 22.5rem 1fr;
+  grid-template-columns: var(--sidebar-width) 1fr;
   height: 100vh;
-  background: #1e1f26;
-  color: white;
+  background: var(--surface-base);
+  color: var(--text-primary);
 }
 
 .content {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: tokens.$space-6;
+  background: var(--surface-base);
+}
+
+// Responsive: collapse sidebar on small screens
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: auto 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: tokens.$z-sticky;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-xl);
+    border-right: none;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .content {
+    grid-column: 1 / -1;
+  }
 }

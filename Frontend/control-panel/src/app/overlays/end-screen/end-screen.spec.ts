@@ -36,6 +36,7 @@ describe('EndScreen', () => {
     bracketName: '',
     currentColorsId: 0,
     colorLockActive: false,
+    showCommentatorBoxManualMode: null,
   };
 
   const defaultSocials: Socials = {

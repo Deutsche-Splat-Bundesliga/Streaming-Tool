@@ -106,27 +106,26 @@ export class App implements OnDestroy {
 
     if (currentColorsId === null || !currentColors) return;
 
-    document.documentElement.style.setProperty(
-      '--team-alpha-color',
-      currentColors[currentColorsId].colorAlpha,
-    );
-    document.documentElement.style.setProperty(
-      '--team-bravo-color',
-      currentColors[currentColorsId].colorBravo,
-    );
+    const colorAlpha = currentColors[currentColorsId].colorAlpha;
+    const colorBravo = currentColors[currentColorsId].colorBravo;
+
+    document.documentElement.style.setProperty('--team-alpha-color', colorAlpha);
+    document.documentElement.style.setProperty('--team-bravo-color', colorBravo);
   });
 
   private _brandingEffect = afterRenderEffect(() => {
     const branding = this.brandingService.branding();
-    document.documentElement.style.setProperty('--brand-primary-color', branding.primaryColor);
-    document.documentElement.style.setProperty(
-      '--brand-secondary-color',
-      branding.secondaryColor,
-    );
+    document.documentElement.style.setProperty('--color-brand-primary', branding.primaryColor);
+    document.documentElement.style.setProperty('--brand-secondary-color', branding.secondaryColor);
     document.documentElement.style.setProperty(
       '--brand-outline-logo',
       `url(${JSON.stringify(branding.outlineLogoUrl)})`,
     );
+
+    // This primary color affects the gradient on the overlays
+    // We want this to be the division color when we are in a league format
+    const brandPrimColor = this.state().isLeague ? 'initial' : branding.primaryColor;
+    document.documentElement.style.setProperty('--brand-primary-color', brandPrimColor);
   });
 
   /**

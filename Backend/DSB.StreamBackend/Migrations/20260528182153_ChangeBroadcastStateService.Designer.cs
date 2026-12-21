@@ -51,6 +51,9 @@ namespace DSB.StreamBackend.Migrations
                     b.Property<bool>("ShowCommentatorBox")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool?>("ShowCommentatorBoxManualMode")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("ShowInfobox")
                         .HasColumnType("INTEGER");
 

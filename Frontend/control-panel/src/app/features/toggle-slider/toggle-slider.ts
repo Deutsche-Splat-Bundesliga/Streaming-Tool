@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, OnDestroy, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnDestroy, Output } from '@angular/core';
 import { LogService } from '../../services/log';
 import { LogScope } from '../../models/log-scope';
 
@@ -20,6 +20,21 @@ export class ToggleSlider implements OnDestroy {
   private readonly _scope: LogScope = this._log.beginScope('Toggle Slider');
 
   /**
+   * Whether the toggle is in the "on" position.
+   */
+  @Input() toggled = false;
+
+  /**
+   * Accessible label for the toggle.
+   */
+  @Input() ariaLabel = '';
+
+  /**
+   * Whether the toggle is disabled.
+   */
+  @Input() disabled = false;
+
+  /**
    * Event emitter output for click on toggle slider
    */
   @Output() onToggleSliderClick: EventEmitter<void> = new EventEmitter<void>();
@@ -33,7 +48,20 @@ export class ToggleSlider implements OnDestroy {
       'On toggle slider clicked! Transmitting event to onToggleSliderClick output...',
       event,
     );
+
     this.onToggleSliderClick.emit();
+  }
+
+  /**
+   * Handle keyboard events for accessibility
+   * @param event {Event} Keyboard event
+   */
+  handleKeydown(event: Event): void {
+    const keyboardEvent = event as KeyboardEvent;
+    if (keyboardEvent.key === ' ' || keyboardEvent.key === 'Enter') {
+      event.preventDefault();
+      this.handleToggleSliderClick();
+    }
   }
 
   /**

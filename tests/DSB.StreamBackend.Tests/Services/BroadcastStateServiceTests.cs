@@ -81,6 +81,7 @@ public class BroadcastStateServiceTests
             ShowMapScreen = false,
             ShowScoreBox = false,
             ShowCommentatorBox = false,
+            ShowCommentatorBoxManualMode = true,
             ShowInfobox = false,
             Season = 11,
             Division = 3,
@@ -107,6 +108,7 @@ public class BroadcastStateServiceTests
         Assert.That(result.ShowMapScreen, Is.False);
         Assert.That(result.ShowScoreBox, Is.False);
         Assert.That(result.ShowCommentatorBox, Is.False);
+        Assert.That(result.ShowCommentatorBoxManualMode, Is.True);
         Assert.That(result.ShowInfobox, Is.False);
         Assert.That(result.Season, Is.EqualTo(11));
         Assert.That(result.Division, Is.EqualTo(3));
@@ -132,6 +134,24 @@ public class BroadcastStateServiceTests
 
         var entity = await _db.BroadcastStates.FirstAsync(x => x.Id == 1);
         Assert.That(entity.TeamAlphaName, Is.EqualTo("Persisted Team"));
+    }
+
+    [Test]
+    public async Task UpdateStateAsync_PersistsShowCommentatorBoxManualMode()
+    {
+        var dto = new BroadcastStateDto
+        {
+            ShowCommentatorBoxManualMode = true,
+            Maps = []
+        };
+
+        await _service.UpdateStateAsync(dto);
+
+        var entity = await _db.BroadcastStates.FirstAsync(x => x.Id == 1);
+        Assert.That(entity.ShowCommentatorBoxManualMode, Is.True);
+
+        var result = await _service.GetStateAsync();
+        Assert.That(result.ShowCommentatorBoxManualMode, Is.True);
     }
 
     [Test]

@@ -34,6 +34,7 @@ describe('ScoreBox', () => {
     bracketName: '',
     currentColorsId: 0,
     colorLockActive: false,
+    showCommentatorBoxManualMode: null,
   };
 
   const mockState = signal<BroadcastState>(defaultState);

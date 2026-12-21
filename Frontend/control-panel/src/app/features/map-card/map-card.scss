@@ -1,147 +1,443 @@
+@use '../../../_design-tokens.scss' as tokens;
+
 .map-card {
   position: relative;
-  border-radius: 1.5625rem;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-2xl);
   overflow: hidden;
-  background: #252730;
-  width: 24.375rem;
-  height: 13.75rem;
-  // No `transform` here on purpose (see #103): a transform transition makes Playwright's
-  // actionability check see the card as "not stable" while it (or a sibling) is animating,
-  // which is especially flaky under WebKit's slower rendering during E2E runs.
-  transition: border 150ms;
+  background: var(--surface-elevated);
+  border: 1px solid var(--surface-border);
+  width: 100%;
+  min-height: 220px;
+  max-width: 400px;
+  box-shadow: var(--shadow-md);
+  align-self: start;
+  justify-self: center;
 }
 
-.map-image {
+.map-card__media {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.map-card__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition:
+    filter var(--transition-base),
+    transform var(--transition-slow);
 }
 
-.counterpick .map-image {
-  filter: brightness(75%);
+.map-card:focus-within {
+  border-color: var(--color-brand-primary);
+  box-shadow:
+    0 0 0 3px var(--color-brand-primary) / 20%,
+    var(--shadow-lg);
 }
 
-.mode-image {
-  width: 4.375rem;
-  height: auto;
+/* Counterpick State */
+.map-card--counterpick {
+  opacity: 0.7;
 }
 
-.map-won .map-image,
-.map-won .mode-image {
-  filter: grayscale(100%);
+.map-card--counterpick .map-card__image {
+  filter: brightness(0.6) saturate(0.5);
 }
 
-.overlay {
+.map-card--counterpick .map-card__mode-image {
+  filter: grayscale(50%) brightness(0.8);
+}
+
+/* Won State */
+.map-card--won .map-card__image,
+.map-card--won .map-card__mode-image {
+  filter: grayscale(100%) contrast(1.2);
+}
+
+.map-card--won .map-card__team-button:not(.map-card__team-button--won) {
+  opacity: 0.4;
+}
+
+/* Overlay */
+.map-card__overlay {
   position: absolute;
   inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.7) 100%);
+  pointer-events: none;
+}
+
+/* Content */
+.map-card__content {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 1rem;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  gap: tokens.$space-4;
+  padding: tokens.$space-4;
+  pointer-events: auto;
 }
 
-.title {
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-.mode {
-  font-size: 1.125rem;
-  opacity: 0.8;
-}
-
-.controls {
+/* Team Controls */
+.map-card__controls {
   display: flex;
-  flex-direction: row-reverse;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.625rem 1rem 0rem 1rem;
-}
-
-.controls.alpha-is-left {
   flex-direction: row;
-}
-
-select {
-  padding: 0.625rem;
-  height: 2.25rem;
-  width: 10.25rem;
-  font-weight: 700;
-}
-
-button {
-  &:hover {
-    cursor: pointer;
-  }
-}
-
-button.team-button {
-  background: #3d3d3d;
-  color: white;
-  border: none;
-  border-radius: 0.625rem;
-  height: 3rem;
-  width: 8.75rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-
-  &.button-alpha-color {
-    border: 0.125rem solid var(--team-alpha-color);
-
-    &.toggled {
-      background-color: var(--team-alpha-color);
-    }
-  }
-
-  &.button-bravo-color {
-    border: 0.125rem solid var(--team-bravo-color);
-
-    &.toggled {
-      background-color: var(--team-bravo-color);
-    }
-  }
-
-  &:disabled {
-    filter: brightness(50%);
-
-    &:hover {
-      cursor: not-allowed;
-    }
-  }
-}
-
-button.edit-button {
-  background: #d9d9d9;
-  border: none;
-  border-radius: 0.625rem;
-  height: 2.25rem;
-  width: 5.625rem;
-  font-weight: 700;
-}
-
-button.counterpick-button {
-  background-color: #343744;
-  border: 0.125rem solid #d9d9d9;
-  border-radius: 0.625rem;
-  height: 2.25rem;
-  color: white;
-  font-weight: 700;
-}
-
-.counterpick button.counterpick-button {
-  background-color: #d9d9d9;
-  color: black;
-}
-
-.settings__container {
-  display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 0rem 1rem;
+  gap: tokens.$space-3;
+  padding-top: tokens.$space-2;
 }
 
-.edit-menu {
+.map-card__team-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-2;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 tokens.$space-4;
+  border: 2px solid transparent;
+  border-radius: var(--radius-xl);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-bold;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  background: rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(8px);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-card__team-button:hover:not(:disabled) {
+  background: rgb(0 0 0 / 0.6);
+  transform: scale(1.02);
+}
+
+.map-card__team-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.map-card__team-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.map-card__team-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Alpha Team Button */
+.map-card__team-button--alpha {
+  border-color: var(--team-alpha-color);
+
+  &.map-card__team-button--won {
+    background: var(--team-alpha-color);
+    border-color: var(--team-alpha-color);
+    color: var(--text-inverse);
+  }
+
+  &.map-card__team-button--won:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--team-alpha-color), black 15%);
+  }
+}
+
+/* Bravo Team Button */
+.map-card__team-button--bravo {
+  border-color: var(--team-bravo-color);
+
+  &.map-card__team-button--won {
+    background: var(--team-bravo-color);
+    border-color: var(--team-bravo-color);
+    color: var(--text-on-brand);
+  }
+
+  &.map-card__team-button--won:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--team-bravo-color), black 15%);
+  }
+}
+
+.map-card__team-name {
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-card__win-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  animation: pop-in var(--transition-fast) ease-out;
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* Settings Rows */
+.map-card__settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: tokens.$space-3;
+  padding-bottom: tokens.$space-2;
+}
+
+.map-card__settings-row:first-of-type {
+  padding-top: tokens.$space-2;
+}
+
+/* Action Buttons */
+.map-card__action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-2;
+  height: 36px;
+  padding: 0 tokens.$space-3;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  background: var(--surface-base);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.map-card__action-button:hover:not(:disabled) {
+  border-color: var(--surface-border-strong);
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.map-card__action-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.map-card__action-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.map-card__action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.map-card__action-button--counterpick {
+  flex: 1;
+  min-width: 0;
+}
+
+.map-card__action-button--counterpick.map-card__action-button--active {
+  border-color: var(--color-warning);
+  background: var(--color-warning) / 15%;
+  color: var(--color-warning);
+}
+
+.map-card__action-button--counterpick.map-card__action-button--active:hover:not(:disabled) {
+  background: var(--color-warning) / 25%;
+}
+
+.map-card__action-button--edit {
+  min-width: 100px;
+}
+
+.map-card__action-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+
+/* Mode Image */
+.map-card__mode-image {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.3));
+  flex-shrink: 0;
+}
+
+/* Map Select */
+.map-card__map-select {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 tokens.$space-3;
+  padding-right: tokens.$space-8;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right tokens.$space-3 center;
+  appearance: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.map-card__map-select:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.map-card__map-select:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+}
+
+.map-card__map-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Edit Menu */
+.map-card__edit-menu {
   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: auto;
+  max-width: 320px;
+  width: 100%;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  .map-card {
+    max-width: none;
+    min-height: auto;
+  }
+
+  .map-card__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .map-card__controls {
+    flex-direction: column;
+    gap: tokens.$space-2;
+  }
+
+  .map-card__team-button {
+    height: 40px;
+    font-size: tokens.$font-size-xs;
+    padding: 0 tokens.$space-3;
+  }
+
+  .map-card__settings-row {
+    flex-wrap: wrap;
+    gap: tokens.$space-2;
+  }
+
+  .map-card__map-select {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .map-card__action-button--edit {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .map-card__edit-menu {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: calc(100% - 2rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .map-card {
+    min-height: 180px;
+    border-radius: var(--radius-xl);
+  }
+
+  .map-card__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .map-card__content {
+    gap: tokens.$space-3;
+    padding: tokens.$space-3;
+  }
+
+  .map-card__controls {
+    gap: tokens.$space-2;
+  }
+
+  .map-card__team-button {
+    height: 36px;
+    font-size: tokens.$font-size-xs;
+    padding: 0 tokens.$space-2;
+  }
+
+  .map-card__team-name {
+    font-size: tokens.$font-size-xs;
+  }
+
+  .map-card__settings-row {
+    gap: tokens.$space-2;
+    padding-top: tokens.$space-2;
+    padding-bottom: tokens.$space-2;
+  }
+
+  .map-card__mode-image {
+    width: 36px;
+    height: 36px;
+  }
+
+  .map-card__action-button {
+    height: 32px;
+    font-size: tokens.$font-size-xs;
+    padding: 0 tokens.$space-2;
+  }
+
+  .map-card__action-button--edit {
+    min-width: auto;
+  }
+
+  .map-card__edit-menu {
+    top: tokens.$space-3;
+    right: tokens.$space-3;
+    max-width: calc(100% - 1rem);
+    padding: tokens.$space-3;
+  }
+
+  .edit-menu__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: tokens.$space-3;
+    margin-bottom: tokens.$space-4;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .map-card,
+  .map-card__image,
+  .map-card__team-button,
+  .map-card__action-button,
+  .map-card__win-icon {
+    transition: none !important;
+    animation: none !important;
+  }
 }

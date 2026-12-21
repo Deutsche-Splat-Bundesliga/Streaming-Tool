@@ -46,6 +46,7 @@ export class ToastNotification implements OnDestroy {
   @Input({ required: true }) id: string = '';
   @Input({ required: true }) type: NotificationType = NotificationType.Info;
   @Input({ required: true }) text: string = '';
+  @Input({ required: true }) timestamp: string = '';
   @Input({ required: true }) duration: number = 5000;
   isDismissed = input<boolean>(false);
 

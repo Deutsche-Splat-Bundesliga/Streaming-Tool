@@ -1,1 +1,67 @@
 @use '../dialog-theme.scss';
+@use '../../../_design-tokens.scss' as tokens;
+
+.settings-dialog {
+  min-width: 320px;
+  max-width: 480px;
+}
+
+.settings-dialog__form {
+  display: grid;
+  gap: tokens.$space-5;
+  padding-top: tokens.$space-6;
+}
+
+.settings-dialog__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.settings-dialog__label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.settings-dialog__select {
+  width: 100%;
+  padding: tokens.$space-3 tokens.$space-4;
+  padding-right: tokens.$space-10;
+  font-size: tokens.$font-size-base;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right tokens.$space-3 center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.settings-dialog__select:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.settings-dialog__select:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  outline: none;
+}
+
+.settings-dialog__action-button {
+  min-width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .settings-dialog {
+    min-width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+}

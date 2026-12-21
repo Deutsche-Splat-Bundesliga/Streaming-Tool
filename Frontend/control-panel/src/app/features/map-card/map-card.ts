@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import { Component, Input, WritableSignal, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { EditCard } from '../edit-card/edit-card';
@@ -10,10 +9,11 @@ import { BroadcastStateService } from '../../services/broadcast-state';
 import { LogService } from '../../services/log';
 import { LogScope } from '../../models/log-scope';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { TeamNameSwitchingService } from '../../services/team-name-switching';
 
 @Component({
   selector: 'app-map-card',
-  imports: [FormsModule, EditCard, NgClass, TranslocoDirective],
+  imports: [FormsModule, EditCard, TranslocoDirective],
   templateUrl: './map-card.html',
   styleUrl: './map-card.scss',
 })
@@ -59,6 +59,11 @@ export class MapCard implements OnInit, OnDestroy {
   showEditMenu: boolean = false;
 
   /**
+   * Service that handles switching between alpha and bravo team names
+   */
+  teamNameSwitchingService: TeamNameSwitchingService = inject(TeamNameSwitchingService);
+
+  /**
    * Initialize the component and log startup details.
    */
   ngOnInit(): void {
@@ -86,7 +91,7 @@ export class MapCard implements OnInit, OnDestroy {
    * Handle a winner selection for this map card.
    * @param winner {'alpha' | 'bravo'} Selected winner
    */
-  handleWinnerSelection(winner: 'alpha' | 'bravo'): void {
+  private handleWinnerSelection(winner: 'alpha' | 'bravo'): void {
     const current = this.state().maps.find((m) => m.id === this.map.id)?.winner ?? null;
 
     if (current === winner) {
@@ -104,6 +109,44 @@ export class MapCard implements OnInit, OnDestroy {
     });
 
     this.setWinner(winner);
+  }
+
+  /**
+   * Handle winner selection for left team button.
+   * `alpha` when `BroadcastState.alphaIsLeft` is `true`, `bravo` if `false`
+   */
+  handleLeftButtonWinnerSelection(): void {
+    const selectedWinner = this.state().alphaIsLeft ? 'alpha' : 'bravo';
+
+    this.handleWinnerSelection(selectedWinner);
+  }
+
+  /**
+   * Handle winner selection for left team button.
+   * `bravo` when `BroadcastState.alphaIsLeft` is `true`, `alpha` if `false`
+   */
+  handleRightButtonWinnerSelection(): void {
+    const selectedWinner = this.state().alphaIsLeft ? 'bravo' : 'alpha';
+
+    this.handleWinnerSelection(selectedWinner);
+  }
+
+  /**
+   * Get boolean value for left winner team.
+   * Winner team value is `alpha` when `alphaIsLeft` is `true`, and `bravo` if it's `false`
+   */
+  get leftTeamButtonWinner(): boolean {
+    const selectedWinner = this.state().alphaIsLeft ? 'alpha' : 'bravo';
+    return this.map.winner === selectedWinner;
+  }
+
+  /**
+   * Get boolean value for right winner team.
+   * Winner team value is `bravo` when `alphaIsLeft` is `true`, and `alpha` if it's `false`
+   */
+  get rightTeamButtonWinner(): boolean {
+    const selectedWinner = this.state().alphaIsLeft ? 'bravo' : 'alpha';
+    return this.map.winner === selectedWinner;
   }
 
   /**

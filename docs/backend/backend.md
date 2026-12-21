@@ -98,11 +98,13 @@ The entire Broadcast State is held in the database as **a single row** (`Broadca
 | `Commentator1/2`     | `string`   | Commentator Names                                                              |
 | `ShowMapScreen`      | `bool`     | Overlay Visibility                                                             |
 | `ShowScoreBox`       | `bool`     |                                                                                |
-| `ShowCommentatorBox` | `bool`     |                                                                                |
-| `ShowInfobox`        | `bool`     |                                                                                |
-| `Season`             | `int`      | Current Season                                                                 |
-| `Division`           | `int`      | Current Division                                                               |
-| `StartTime`          | `DateTime` | Start time of the next match                                                   |
+| `ShowCommentatorBox`       | `bool`      |                                                                                |
+| `ShowCommentatorBoxManualMode` | `bool?`  | `null` in automatic mode, `true`/`false` in manual mode                      |
+| `ShowInfobox`              | `bool`      |                                                                                |
+| `Season`                   | `int`       | Current Season                                                                 |
+| `Division`                 | `int`       | Current Division                                                               |
+| `Week`                     | `int`       | Current Week                                                                   |
+| `StartTime`                | `DateTime`  | Start time of the next match                                                   |
 | `CurrentColorsId`    | `int`      | Current id of the displayed match colors                                       |
 | `ColorLockActive`    | `boolean`  |                                                                                |
 | `IsLeague`           | `boolean`  | Boolean that defines if the current bracket format is a league or a tournament |

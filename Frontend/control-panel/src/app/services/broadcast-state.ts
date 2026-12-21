@@ -254,6 +254,7 @@ export class BroadcastStateService {
     showMapScreen: true,
     showScoreBox: true,
     showCommentatorBox: true,
+    showCommentatorBoxManualMode: null,
     showInfobox: true,
     maps: [],
     season: 10,

@@ -115,6 +115,12 @@ export class CommentatorBox implements OnInit, OnDestroy {
 
         this._log.trace('Switched to comm box manual display mode, connecting event listeners');
         this.connectEventListeners();
+
+        // Use the new backend state if available (not null) in manual mode.
+        // This state is null in automatic mode, and a boolean in manual mode.
+        if (this.state().showCommentatorBoxManualMode !== null) {
+          this.commBoxHidden.set(this.state().showCommentatorBoxManualMode!);
+        }
         break;
 
       case CommBoxDisplayMode.Auto:

@@ -1,0 +1,337 @@
+@use '../../_design-tokens.scss' as tokens;
+
+/* Dialog form input - shared across all dialogs */
+.dialog-input {
+  width: 100%;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-base;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.dialog-input:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.dialog-input:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  outline: none;
+}
+
+.dialog-input:read-only {
+  background: var(--surface-elevated);
+  cursor: default;
+}
+
+.dialog-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Dialog label */
+.dialog-label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Dialog hint */
+.dialog-hint {
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Dialog buttons */
+.dialog-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-2;
+  height: 40px;
+  padding: 0 tokens.$space-4;
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.dialog-btn:hover {
+  border-color: var(--surface-border-strong);
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.dialog-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.dialog-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dialog-btn--primary {
+  background: var(--color-brand-primary);
+  border: none;
+  color: var(--text-on-brand);
+}
+
+.dialog-btn--primary:hover:not(:disabled) {
+  background: var(--color-brand-primary-light);
+}
+
+.dialog-btn--outline {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.dialog-btn--outline:hover:not(:disabled) {
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
+.dialog-btn--danger {
+  background: transparent;
+  color: var(--text-tertiary);
+  border-color: var(--surface-border);
+}
+
+.dialog-btn--danger:hover:not(:disabled) {
+  background: var(--color-error) / 10%;
+  border-color: var(--color-error) / 50%;
+  color: var(--color-error);
+}
+
+/* Dialog dropzone */
+.dialog-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-2;
+  padding: tokens.$space-6 tokens.$space-4;
+  border: 2px dashed var(--surface-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-base);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.dialog-dropzone:hover {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary) / 5%;
+  color: var(--color-brand-primary);
+}
+
+.dialog-dropzone:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.dialog-dropzone--dragging {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary) / 15%;
+  color: var(--color-brand-primary);
+}
+
+.dialog-dropzone-icon {
+  width: 32px;
+  height: 32px;
+  opacity: 0.7;
+}
+
+.dialog-dropzone-text {
+  font-size: tokens.$font-size-base;
+  font-weight: tokens.$font-weight-medium;
+}
+
+.dialog-dropzone-hint {
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+/* Dialog file input */
+.dialog-file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Dialog visually hidden file input */
+.dialog-file-input--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Dialog upload state */
+.dialog-uploading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-3;
+  padding: tokens.$space-3;
+  color: var(--color-info);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-medium;
+}
+
+/* Dialog error state */
+.dialog-error {
+  margin: 0;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-sm;
+  color: var(--color-error);
+  background: var(--color-error) / 10%;
+  border: 1px solid var(--color-error) / 30%;
+  border-radius: var(--radius-lg);
+}
+
+/* Dialog success state */
+.dialog-success {
+  display: grid;
+  gap: tokens.$space-3;
+  padding: tokens.$space-4;
+  background: var(--color-success) / 10%;
+  border: 1px solid var(--color-success) / 30%;
+  border-radius: var(--radius-xl);
+  animation: fade-in var(--transition-base) ease-out;
+}
+
+.dialog-success-hint {
+  margin: 0;
+  font-size: tokens.$font-size-sm;
+  color: var(--color-success);
+}
+
+/* Dialog info hint */
+.dialog-info-hint {
+  margin: 0;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-sm;
+  line-height: tokens.$line-height-relaxed;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  background: var(--color-info) / 10%;
+  border-color: var(--color-info) / 30%;
+  color: var(--color-info);
+}
+
+/* Dialog section */
+.dialog-section {
+  display: grid;
+  gap: tokens.$space-3;
+}
+
+.dialog-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: tokens.$space-4;
+  flex-wrap: wrap;
+}
+
+.dialog-section-title {
+  margin: 0;
+  font-size: tokens.$font-size-base;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Dialog toggle */
+.dialog-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+  cursor: pointer;
+}
+
+.dialog-toggle-text {
+  font-size: tokens.$font-size-base;
+  font-weight: tokens.$font-weight-medium;
+  color: var(--text-primary);
+}
+
+/* Dialog key/badge */
+.dialog-key-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px tokens.$space-2;
+  font-size: tokens.$font-size-xs;
+  font-weight: tokens.$font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-primary) / 15%;
+  color: var(--color-brand-primary);
+}
+
+.dialog-key-badge--readonly {
+  background: var(--color-info) / 15%;
+  color: var(--color-info);
+}
+
+/* Dialog color row */
+.dialog-color-row {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+}
+
+.dialog-color-value {
+  font-family: tokens.$font-family-mono;
+  font-size: tokens.$font-size-sm;
+  color: var(--text-tertiary);
+  min-width: 80px;
+}
+
+/* Dialog empty state */
+.dialog-empty {
+  margin: 0;
+  padding: tokens.$space-6;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: tokens.$font-size-sm;
+}
+
+/* Close button */
+.dialog-close-btn {
+  min-width: 100px;
+}
+
+/* Reduced motion for shared dialog elements */
+@media (prefers-reduced-motion: reduce) {
+  .dialog-input,
+  .dialog-btn,
+  .dialog-dropzone,
+  .dialog-key-item,
+  .dialog-log-entry {
+    transition: none !important;
+    animation: none !important;
+  }
+}
