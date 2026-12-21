@@ -112,7 +112,8 @@ export class MapCard implements OnInit, OnDestroy {
   }
 
   /**
-   * Handle winner selection for left team button. `alpha` when `BroadcastState.alphaIsLeft` is `true`, `bravo` if `false`
+   * Handle winner selection for left team button.
+   * `alpha` when `BroadcastState.alphaIsLeft` is `true`, `bravo` if `false`
    */
   handleLeftButtonWinnerSelection(): void {
     const selectedWinner = this.state().alphaIsLeft ? 'alpha' : 'bravo';
@@ -121,7 +122,8 @@ export class MapCard implements OnInit, OnDestroy {
   }
 
   /**
-   * Handle winner selection for left team button. `bravo` when `BroadcastState.alphaIsLeft` is `true`, `alpha` if `false`
+   * Handle winner selection for left team button.
+   * `bravo` when `BroadcastState.alphaIsLeft` is `true`, `alpha` if `false`
    */
   handleRightButtonWinnerSelection(): void {
     const selectedWinner = this.state().alphaIsLeft ? 'bravo' : 'alpha';
@@ -129,11 +131,19 @@ export class MapCard implements OnInit, OnDestroy {
     this.handleWinnerSelection(selectedWinner);
   }
 
+  /**
+   * Get boolean value for left winner team.
+   * Winner team value is `alpha` when `alphaIsLeft` is `true`, and `bravo` if it's `false`
+   */
   get leftTeamButtonWinner(): boolean {
     const selectedWinner = this.state().alphaIsLeft ? 'alpha' : 'bravo';
     return this.map.winner === selectedWinner;
   }
 
+  /**
+   * Get boolean value for right winner team.
+   * Winner team value is `bravo` when `alphaIsLeft` is `true`, and `alpha` if it's `false`
+   */
   get rightTeamButtonWinner(): boolean {
     const selectedWinner = this.state().alphaIsLeft ? 'bravo' : 'alpha';
     return this.map.winner === selectedWinner;
