@@ -182,7 +182,7 @@
 
 .sidebar__button--primary {
   background: var(--color-brand-primary);
-  color: var(--text-on-brand);
+  color: contrast-color(var(--color-brand-primary));
   border: none;
 }
 

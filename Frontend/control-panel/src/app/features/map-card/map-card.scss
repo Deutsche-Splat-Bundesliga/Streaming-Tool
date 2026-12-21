@@ -139,7 +139,7 @@
   &.map-card__team-button--won {
     background: var(--team-alpha-color);
     border-color: var(--team-alpha-color);
-    color: var(--text-inverse);
+    color: contrast-color(var(--team-alpha-color));
   }
 
   &.map-card__team-button--won:hover:not(:disabled) {
@@ -154,7 +154,7 @@
   &.map-card__team-button--won {
     background: var(--team-bravo-color);
     border-color: var(--team-bravo-color);
-    color: var(--text-on-brand);
+    color: contrast-color(var(--team-bravo-color));
   }
 
   &.map-card__team-button--won:hover:not(:disabled) {
