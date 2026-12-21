@@ -152,8 +152,8 @@ $content-max-width: 1400px;
 :root {
   // Brand
   --color-brand-primary: #{$brand-primary};
-  --color-brand-primary-light: #{$brand-primary-light};
-  --color-brand-primary-dark: #{$brand-primary-dark};
+  --color-brand-primary-light: color-mix(in srgb, var(--color-brand-primary), white 40%);
+  --color-brand-primary-dark: color-mix(in srgb, var(--color-brand-primary), black 40%);
   --color-brand-secondary: #{$brand-secondary};
   --color-brand-gold: #{$brand-gold};
   --color-brand-gold-dark: #{$brand-gold-dark};

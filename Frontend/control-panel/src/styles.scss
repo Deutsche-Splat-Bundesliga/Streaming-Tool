@@ -25,8 +25,8 @@ $custom-dialog-theme: (
 :root {
   // Export design tokens as CSS custom properties for runtime access
   --color-brand-primary: #{tokens.$brand-primary};
-  --color-brand-primary-light: #{tokens.$brand-primary-light};
-  --color-brand-primary-dark: #{tokens.$brand-primary-dark};
+  --color-brand-primary-light: color-mix(in srgb, var(--color-brand-primary), white 40%);
+  --color-brand-primary-dark: color-mix(in srgb, var(--color-brand-primary), black 40%);
   --color-brand-secondary: #{tokens.$brand-secondary};
   --color-brand-gold: #{tokens.$brand-gold};
   --color-brand-gold-dark: #{tokens.$brand-gold-dark};

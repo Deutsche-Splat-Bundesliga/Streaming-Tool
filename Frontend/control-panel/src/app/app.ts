@@ -115,13 +115,17 @@ export class App implements OnDestroy {
 
   private _brandingEffect = afterRenderEffect(() => {
     const branding = this.brandingService.branding();
-    const brandPrimColor = this.state().isLeague ? 'initial' : branding.primaryColor;
-    document.documentElement.style.setProperty('--brand-primary-color', brandPrimColor);
+    document.documentElement.style.setProperty('--color-brand-primary', branding.primaryColor);
     document.documentElement.style.setProperty('--brand-secondary-color', branding.secondaryColor);
     document.documentElement.style.setProperty(
       '--brand-outline-logo',
       `url(${JSON.stringify(branding.outlineLogoUrl)})`,
     );
+
+    // This primary color affects the gradient on the overlays
+    // We want this to be the division color when we are in a league format
+    const brandPrimColor = this.state().isLeague ? 'initial' : branding.primaryColor;
+    document.documentElement.style.setProperty('--brand-primary-color', brandPrimColor);
   });
 
   /**
