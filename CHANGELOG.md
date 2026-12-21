@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [2.0.0-alpha.1](2.0.0-alpha.1) - (2026-12-21)
 
-### Added
+### Changed
 
 - Added a modern design system with design tokens for colors, spacing, typography, border radius, shadows, transitions, z-index, and layout, exposed as CSS custom properties for runtime theming
 - Redesigned the control panel with updated layouts (sidebar, topbar, main layout), dialogs, features, and overlays
