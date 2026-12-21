@@ -70,7 +70,7 @@ test("frontend CI uses locked local dependencies and non-watching tests", () => 
 test(".NET workflows cache only packages and invalidate on project changes", () => {
   for (const file of ["build-dotnet", "test-dotnet", "e2e"]) {
     const source = workflow(file);
-    assert.match(source, /uses: actions\/cache@v5/);
+    assert.match(source, /uses: actions\/cache@v6/);
     assert.match(source, /path: ~\/\.nuget\/packages/);
     assert.match(
       source,
