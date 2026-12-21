@@ -61,6 +61,7 @@
 
 .match-score {
   padding: 0rem 3rem;
+  color: var(--text-color);
 }
 
 .ink-splat-logo {
@@ -78,7 +79,7 @@
 }
 
 app-resizable-text {
-  --font-color: white;
+  --font-color: var(--text-color);
   height: 3.1785rem;
   max-width: 27.25rem;
   font-weight: 800;
