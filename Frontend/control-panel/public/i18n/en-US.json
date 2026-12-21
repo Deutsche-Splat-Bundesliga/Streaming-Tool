@@ -118,6 +118,7 @@
 
   "button.next-color": "Next Color",
   "button.save": "Save",
+  "button.saving": "Saving...",
   "button.cancel": "Cancel",
   "button.show-commbox-temp": "{{text.show-commbox}} Temporarily",
   "button.tourney-settings": "Tournament {{text.settings}}",

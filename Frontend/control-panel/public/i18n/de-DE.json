@@ -118,6 +118,7 @@
 
   "button.next-color": "Nächste Farbe",
   "button.save": "Speichern",
+  "button.saving": "Speichert...",
   "button.cancel": "Abbrechen",
   "button.show-commbox-temp": "Temporär {{text.show-commbox}}",
   "button.blend-mode-manual": "Manuell",
