@@ -113,7 +113,7 @@ app-resizable-text {
   max-width: 25rem;
   overflow: hidden;
   border-radius: 3.5rem;
-  border: 0.375rem solid var(--current-division-color);
+  border: 0.375rem solid var(--brand-primary-color, var(--current-division-color));
 }
 
 .map-image {
