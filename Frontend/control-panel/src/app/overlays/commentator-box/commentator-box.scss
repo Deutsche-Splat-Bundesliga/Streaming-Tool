@@ -46,7 +46,24 @@
 .icon {
   height: 2.5rem;
   width: auto;
-  padding-right: 0.75rem;
+  margin-right: 0.75rem;
+  background-color: contrast-color(var(--brand-secondary-color));
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  &.commentators-icon {
+    aspect-ratio: 334 / 545;
+    -webkit-mask-image: url('/assets/misc/Microphone_Commentators.svg');
+    mask-image: url('/assets/misc/Microphone_Commentators.svg');
+  }
+
+  &.streamer-icon {
+    aspect-ratio: 507 / 370;
+    -webkit-mask-image: url('/assets/misc/Camera_Streamer.svg');
+    mask-image: url('/assets/misc/Camera_Streamer.svg');
+  }
 }
 
 .on-score-box .icon {
@@ -60,6 +77,7 @@
   font-size: 1.5625rem;
   font-weight: 800;
   white-space: nowrap;
+  color: contrast-color(var(--brand-secondary-color));
 }
 
 .commentator-box:not(.on-score-box) .commentator1-text {
