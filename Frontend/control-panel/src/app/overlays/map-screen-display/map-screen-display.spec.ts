@@ -8,6 +8,7 @@ import { BroadcastState } from '../../models/broadcast-state';
 import { LogService } from '../../services/log';
 import { BrandingService } from '../../services/branding';
 import { DEFAULT_BRANDING } from '../../models/branding';
+import { getTranslocoModule } from '../../transloco-testing.module';
 
 describe('MapScreenDisplay', () => {
   let component: MapScreenDisplay;
@@ -65,7 +66,7 @@ describe('MapScreenDisplay', () => {
     document.documentElement.style.removeProperty('--current-division-color');
 
     await TestBed.configureTestingModule({
-      imports: [MapScreenDisplay],
+      imports: [MapScreenDisplay, getTranslocoModule()],
       providers: [
         {
           provide: BroadcastStateService,
