@@ -21,5 +21,5 @@ public class BrandingEntity
 
     public string PrimaryColor { get; set; } = "#501776";
 
-    public string SecondaryColor { get; set; } = "#c4c4c4";
+    public string SecondaryColor { get; set; } = "#190c26";
 }

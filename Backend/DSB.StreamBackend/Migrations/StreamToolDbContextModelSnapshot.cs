@@ -122,7 +122,7 @@ namespace DSB.StreamBackend.Migrations
                             OrganizationShortName = "DSB",
                             OutlineLogoUrl = "assets/dsb/DSB_Outline_White.png",
                             PrimaryColor = "#501776",
-                            SecondaryColor = "#c4c4c4",
+                            SecondaryColor = "#190c26",
                             TournamentName = "Deutsche Splat Bundesliga"
                         });
                 });
