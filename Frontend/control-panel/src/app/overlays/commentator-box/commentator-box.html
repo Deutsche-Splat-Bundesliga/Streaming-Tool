@@ -1,5 +1,6 @@
 <div
   class="commentator-box dsb-panel dsb-gradient"
+  *transloco="let t"
   [class.overlay-hidden]="!state().showCommentatorBox"
   [class.on-score-box]="onScoreBox"
 >
@@ -9,7 +10,7 @@
       src="assets/misc/Camera_Streamer.svg"
       alt="Streamer Icon"
     ></span>
-    <span class="streamer-text info-text">{{ state().streamer || 'Streamer' }}</span>
+    <span class="streamer-text info-text">{{ state().streamer || t('text.streamer') }}</span>
   </div>
 
   <div class="commentators__container">
@@ -18,7 +19,11 @@
       src="assets/misc/Microphone_Commentators.svg"
       alt="Commentator Icon"
     ></span>
-    <span class="commentator1-text info-text">{{ state().commentator1 || 'Kommentator 1' }}</span>
-    <span class="commentator2-text info-text">{{ state().commentator2 || 'Kommentator 2' }}</span>
+    <span class="commentator1-text info-text">{{
+      state().commentator1 || t('text.caster-1')
+    }}</span>
+    <span class="commentator2-text info-text">{{
+      state().commentator2 || t('text.caster-1')
+    }}</span>
   </div>
 </div>

@@ -11,6 +11,7 @@ import { SocialsService } from '../../services/socials';
 import { Socials } from '../../models/socials';
 import { LogService } from '../../services/log';
 import { CommBoxDisplayMode } from '../../enums/comm-box-display-modes';
+import { getTranslocoModule } from '../../transloco-testing.module';
 
 describe('CommentatorBox', () => {
   let component: CommentatorBox;
@@ -87,7 +88,7 @@ describe('CommentatorBox', () => {
     mockState.set(defaultState);
 
     await TestBed.configureTestingModule({
-      imports: [CommentatorBox],
+      imports: [CommentatorBox, getTranslocoModule()],
       providers: [
         {
           provide: BroadcastStateService,
