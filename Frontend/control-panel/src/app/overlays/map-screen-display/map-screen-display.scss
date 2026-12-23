@@ -227,7 +227,7 @@ app-resizable-text {
   top: 8rem;
   left: 50%;
   transform: translateX(-50%);
-  aspect-ratio: 1305 / 1270;
+  aspect-ratio: var(--brand-outline-logo-ratio, 1305 / 1270);
   width: 80%;
   max-width: var(--winner-logo-max-width);
   min-width: 8.75rem;
