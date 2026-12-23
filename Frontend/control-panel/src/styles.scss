@@ -96,6 +96,7 @@ $custom-dialog-theme: (
   --brand-primary-color: #{tokens.$brand-primary};
   --brand-secondary-color: #{tokens.$brand-secondary};
   --brand-outline-logo: url('/assets/dsb/DSB_Outline_White.png');
+  --brand-outline-logo-ratio: initial;
 }
 
 * {

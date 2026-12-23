@@ -13,6 +13,7 @@ import { LogService } from '../../services/log';
 import { CommBoxDisplayMode } from '../../enums/comm-box-display-modes';
 import { BrandingService } from '../../services/branding';
 import { DEFAULT_BRANDING } from '../../models/branding';
+import { getTranslocoModule } from '../../transloco-testing.module';
 
 describe('InfoboxDisplay', () => {
   let component: InfoboxDisplay;
@@ -86,7 +87,7 @@ describe('InfoboxDisplay', () => {
     mockState.set(defaultState);
 
     await TestBed.configureTestingModule({
-      imports: [InfoboxDisplay],
+      imports: [InfoboxDisplay, getTranslocoModule()],
       providers: [
         {
           provide: BroadcastStateService,

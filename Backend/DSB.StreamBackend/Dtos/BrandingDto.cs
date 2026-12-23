@@ -29,5 +29,5 @@ public class BrandingDto
     public string PrimaryColor { get; set; } = "#501776";
 
     [Required, RegularExpression("^#[0-9a-fA-F]{6}$")]
-    public string SecondaryColor { get; set; } = "#c4c4c4";
+    public string SecondaryColor { get; set; } = "#190c26";
 }

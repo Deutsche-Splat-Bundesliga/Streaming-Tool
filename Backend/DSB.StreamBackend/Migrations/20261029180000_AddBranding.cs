@@ -39,7 +39,7 @@ public partial class AddBranding : Migration
             ) VALUES (
                 1, 'Deutsche Splat Bundesliga', 'DSB', 'Deutsche Splat Bundesliga',
                 'assets/dsb/DSB_Logo.png', 'assets/dsb/DSB_Logo-Large.png',
-                'assets/dsb/DSB_Outline_White.png', '#501776', '#c4c4c4'
+                'assets/dsb/DSB_Outline_White.png', '#501776', '#190c26'
             );
             """
         );
