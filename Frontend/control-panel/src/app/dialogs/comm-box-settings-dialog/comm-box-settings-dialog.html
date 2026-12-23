@@ -6,10 +6,16 @@
       <!-- Display Mode Selection -->
       <div class="comm-box-settings-dialog__field">
         <label class="comm-box-settings-dialog__label">{{ t('text.comm-box-blend-mode') }}</label>
-        <div class="comm-box-settings-dialog__mode-buttons" role="radiogroup" [attr.aria-label]="t('text.comm-box-blend-mode')">
+        <div
+          class="comm-box-settings-dialog__mode-buttons"
+          role="radiogroup"
+          [attr.aria-label]="t('text.comm-box-blend-mode')"
+        >
           <button
             class="comm-box-settings-dialog__mode-button"
-            [class.comm-box-settings-dialog__mode-button--active]="commentatorBoxTimeData().displayMode === commBoxDisplayMode.Manual"
+            [class.comm-box-settings-dialog__mode-button--active]="
+              commentatorBoxTimeData().displayMode === commBoxDisplayMode.Manual
+            "
             (click)="
               commentatorBoxTimeDataService.update({
                 displayMode: commBoxDisplayMode.Manual,
@@ -20,7 +26,14 @@
             role="radio"
             type="button"
           >
-            <svg class="comm-box-settings-dialog__mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg
+              class="comm-box-settings-dialog__mode-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
               <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
               <circle cx="12" cy="7" r="4" />
             </svg>
@@ -29,7 +42,9 @@
 
           <button
             class="comm-box-settings-dialog__mode-button"
-            [class.comm-box-settings-dialog__mode-button--active]="commentatorBoxTimeData().displayMode === commBoxDisplayMode.Auto"
+            [class.comm-box-settings-dialog__mode-button--active]="
+              commentatorBoxTimeData().displayMode === commBoxDisplayMode.Auto
+            "
             (click)="
               commentatorBoxTimeDataService.update({
                 displayMode: commBoxDisplayMode.Auto,
@@ -40,7 +55,14 @@
             role="radio"
             type="button"
           >
-            <svg class="comm-box-settings-dialog__mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg
+              class="comm-box-settings-dialog__mode-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
               <circle cx="12" cy="12" r="10" />
               <path d="M12 6v6l4 2" />
             </svg>
@@ -53,7 +75,9 @@
       @switch (commentatorBoxTimeData().displayMode) {
         @case (commBoxDisplayMode.Manual) {
           <div class="comm-box-settings-dialog__field">
-            <label class="comm-box-settings-dialog__label" for="hide-interval">{{ t('text.time-visible') }}</label>
+            <label class="comm-box-settings-dialog__label" for="hide-interval">{{
+              t('text.time-visible')
+            }}</label>
             <div class="comm-box-settings-dialog__input-with-unit">
               <input
                 id="hide-interval"
@@ -76,7 +100,9 @@
 
         @case (commBoxDisplayMode.Auto) {
           <div class="comm-box-settings-dialog__field">
-            <label class="comm-box-settings-dialog__label" for="hide-interval-auto">{{ t('text.time-visible') }}</label>
+            <label class="comm-box-settings-dialog__label" for="hide-interval-auto">{{
+              t('text.time-visible')
+            }}</label>
             <div class="comm-box-settings-dialog__input-with-unit">
               <input
                 id="hide-interval-auto"
@@ -97,7 +123,9 @@
           </div>
 
           <div class="comm-box-settings-dialog__field">
-            <label class="comm-box-settings-dialog__label" for="show-interval-auto">{{ t('text.time-hidden') }}</label>
+            <label class="comm-box-settings-dialog__label" for="show-interval-auto">{{
+              t('text.time-hidden')
+            }}</label>
             <div class="comm-box-settings-dialog__input-with-unit">
               <input
                 id="show-interval-auto"

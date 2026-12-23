@@ -10,6 +10,7 @@ import {
   signal,
   computed,
 } from '@angular/core';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { FormsModule } from '@angular/forms';
 import { BroadcastState } from '../../models/broadcast-state';
 import { BroadcastStateService } from '../../services/broadcast-state';
@@ -22,22 +23,15 @@ import { SignalrEvents } from '../../services/signalr-events';
 import { CommBoxDisplayMode } from '../../enums/comm-box-display-modes';
 import { ToggleSlider } from '../../features/toggle-slider/toggle-slider';
 import { MatDialog } from '@angular/material/dialog';
-import { ChangeColorsDialog } from '../../dialogs/change-colors-dialog/change-colors-dialog';
-import { SocialsDialog } from '../../dialogs/socials-dialog/socials-dialog';
-import { TourneySettingsDialog } from '../../dialogs/tourney-settings-dialog/tourney-settings-dialog';
-import { StreamerCommsDialog } from '../../dialogs/streamer-comms-dialog/streamer-comms-dialog';
-import { CommBoxSettingsDialog } from '../../dialogs/comm-box-settings-dialog/comm-box-settings-dialog';
-import { ApiSettingsDialog } from '../../dialogs/api-settings-dialog/api-settings-dialog';
 import { SettingsDialog } from '../../dialogs/settings-dialog/settings-dialog';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { BrandingService } from '../../services/branding';
-import { BrandingDialog } from '../../dialogs/branding-dialog/branding-dialog';
 import { NotificationManager } from '../../services/notification-manager';
 import { NotificationType } from '../../enums/notification-type';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [FormsModule, ToggleSlider, TranslocoDirective],
+  imports: [FormsModule, ToggleSlider, TranslocoDirective, MatTooltipModule],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
 })
@@ -134,71 +128,20 @@ export class Sidebar implements OnInit, OnDestroy {
   }
 
   /**
-   * Handle click event for color settings button that opens the dialog
-   */
-  handleColorSettingsButtonClick(): void {
-    this._dialog.closeAll();
-    this._log.trace('Opening dialog for colors settings');
-    this._dialog.open(ChangeColorsDialog, { panelClass: 'color-settings-dialog' });
-  }
-
-  /**
-   * Handle click event for socials settings button that opens the dialog
-   */
-  handleSocialsSettingsButtonClick(): void {
-    this._dialog.closeAll();
-    this._log.trace('Opening dialog for socials settings');
-    this._dialog.open(SocialsDialog, { panelClass: 'socials-dialog' });
-  }
-
-  /**
-   * Handle click event for tourney settings button that opens the dialog
-   */
-  handleTourneySettingsButtonClick(): void {
-    this._dialog.closeAll();
-    this._log.trace('Opening dialog for tourney settings');
-    this._dialog.open(TourneySettingsDialog, { panelClass: 'tourney-settings-dialog' });
-  }
-
-  /**
-   * Handle click event for streamer and commentators button that opens the dialog
-   */
-  handleStreamerCommsButtonClick(): void {
-    this._dialog.closeAll();
-    this._log.trace('Opening dialog for setting streamer and commentators');
-    this._dialog.open(StreamerCommsDialog, { panelClass: 'streamer-comms-dialog' });
-  }
-
-  /**
-   * Handle click event for commentator box display settings button that opens the dialog
-   */
-  handleCommBoxSettingsButtonClick(): void {
-    this._dialog.closeAll();
-    this._log.trace('Opening dialog for commentator box display settings');
-    this._dialog.open(CommBoxSettingsDialog, { panelClass: 'comm-box-settings-dialog' });
-  }
-
-  /**
-   * Handle click event for API settings button that opens the dialog
-   */
-  handleApiSettingsButtonClick(): void {
-    this._dialog.closeAll();
-    this._log.trace('Opening dialog for API settings');
-    this._dialog.open(ApiSettingsDialog, { panelClass: 'api-settings-dialog' });
-  }
-
-  /**
-   * Handle click event for settings button that opens the dialog
+   * Handle click event for settings button that opens the unified settings dialog
    */
   handleSettingsButtonClick(): void {
     this._dialog.closeAll();
-    this._log.trace('Opening dialog for settings');
-    this._dialog.open(SettingsDialog, { panelClass: 'settings-dialog' });
+    this._log.trace('Opening unified settings dialog (general)');
+    const ref = this._dialog.open(SettingsDialog, { panelClass: 'settings-dialog' });
+    ref.componentInstance.initialCategory = 'general';
   }
 
   handleBrandingSettingsButtonClick(): void {
     this._dialog.closeAll();
-    this._dialog.open(BrandingDialog, { panelClass: 'branding-dialog' });
+    this._log.trace('Opening unified settings dialog (branding)');
+    const ref = this._dialog.open(SettingsDialog, { panelClass: 'settings-dialog' });
+    ref.componentInstance.initialCategory = 'branding';
   }
 
   /**

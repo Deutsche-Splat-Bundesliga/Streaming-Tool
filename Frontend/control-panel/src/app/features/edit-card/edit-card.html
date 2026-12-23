@@ -1,4 +1,10 @@
-<div class="edit-menu" *transloco="let t" role="dialog" aria-label="{{ t('text.edit-map') }}" aria-modal="true">
+<div
+  class="edit-menu"
+  *transloco="let t"
+  role="dialog"
+  aria-label="{{ t('text.edit-map') }}"
+  aria-modal="true"
+>
   <div class="edit-menu__grid">
     @for (mode of availableModes(); track mode.id) {
       <button

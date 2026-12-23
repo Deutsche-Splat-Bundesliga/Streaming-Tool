@@ -115,6 +115,7 @@
   "text.edit-map": "Karte bearbeiten",
   "text.seconds": "Sekunden",
   "text.current-score": "Aktueller Spielstand",
+  "text.color-lock-tooltip": "Button ist deaktiviert, da Color Lock aktiv ist. Deaktiviere Color Lock, um die Farben zu wechseln.",
 
   "button.next-color": "Nächste Farbe",
   "button.save": "Speichern",

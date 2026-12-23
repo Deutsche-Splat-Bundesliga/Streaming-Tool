@@ -240,17 +240,17 @@
   color: var(--color-info);
 }
 
-.api-settings-dialog__log-method[data-method="POST"] {
+.api-settings-dialog__log-method[data-method='POST'] {
   background: var(--color-success) / 15%;
   color: var(--color-success);
 }
 
-.api-settings-dialog__log-method[data-method="PUT"] {
+.api-settings-dialog__log-method[data-method='PUT'] {
   background: var(--color-warning) / 15%;
   color: var(--color-warning);
 }
 
-.api-settings-dialog__log-method[data-method="DELETE"] {
+.api-settings-dialog__log-method[data-method='DELETE'] {
   background: var(--color-error) / 15%;
   color: var(--color-error);
 }
@@ -276,12 +276,12 @@
   color: var(--color-success);
 }
 
-.api-settings-dialog__log-status[data-status^="4"] {
+.api-settings-dialog__log-status[data-status^='4'] {
   background: var(--color-warning) / 15%;
   color: var(--color-warning);
 }
 
-.api-settings-dialog__log-status[data-status^="5"] {
+.api-settings-dialog__log-status[data-status^='5'] {
   background: var(--color-error) / 15%;
   color: var(--color-error);
 }
@@ -316,8 +316,8 @@
     grid-template-columns: 60px 60px 1fr;
     grid-template-rows: auto auto;
     grid-template-areas:
-      "time method path"
-      "status source source";
+      'time method path'
+      'status source source';
   }
 
   .api-settings-dialog__log-status {

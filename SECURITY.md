@@ -4,11 +4,11 @@
 
 Currently supported versions with security updates:
 
-| Version | Supported          |
-| ------- | ------------------ |
-| Latest  | ✅ Yes             |
-| N-1     | ⚠️ Depends on age  |
-| Older   | ❌ No              |
+| Version | Supported         |
+| ------- | ----------------- |
+| Latest  | ✅ Yes            |
+| N-1     | ⚠️ Depends on age |
+| Older   | ❌ No             |
 
 We recommend always using the latest version of the Streaming Tool for the best security posture.
 

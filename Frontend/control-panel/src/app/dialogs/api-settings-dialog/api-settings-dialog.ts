@@ -16,13 +16,7 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
  */
 @Component({
   selector: 'app-api-settings-dialog',
-  imports: [
-    MatDialogModule,
-    FormsModule,
-    ToggleSlider,
-    DatePipe,
-    TranslocoDirective,
-  ],
+  imports: [MatDialogModule, FormsModule, ToggleSlider, DatePipe, TranslocoDirective],
   templateUrl: './api-settings-dialog.html',
   styleUrl: './api-settings-dialog.scss',
 })

@@ -4,17 +4,17 @@
 
 The workflows defined in `.github/workflows/` automate build, test, quality checks, and release note generation for the Streaming Tool repository.
 
-| Workflow                                  | File                                       | Description                                                                                                             |
-| ----------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Workflow                                  | File                                       | Description                                                                   |
+| ----------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------- |
 | Build .NET CI                             | `.github/workflows/build-dotnet.yml`       | Checks backend formatting with CSharpier and builds the Backend .NET project. |
-| Run .NET Tests CI                         | `.github/workflows/test-dotnet.yml`        | Runs Backend unit tests on pull requests and pushes to `master`. |
-| Build Node.js CI                          | `.github/workflows/build-nodejs.yml`       | Checks workflow contracts and builds the Frontend production bundle. |
-| TypeScript Code Quality CI                | `.github/workflows/typescript-quality.yml` | Checks the code quality of the Frontend TypeScript code using ESLint.                                                   |
-| E2E Tests                                 | `.github/workflows/e2e.yml`                | Builds and runs all End-to-End Tests.                                                                                   |
-| Run Node.js Tests CI                      | `.github/workflows/test-nodejs.yml`        | Builds and runs all Frontend unit tests.                                                                                |
-| Generate Release Notes                    | `.github/workflows/release-notes.yml`      | Generates release notes when a new release with a milestone is created.                                                 |
-| Check Pull Request labels for merge block | `.github/workflows/fail-by-label.yml`       | Let workflows fail whenever a pull request has the label `NoMerge`                                                      |
-| Dependabot Issues | `.github/workflows/dependabot-issues.yml` | Periodically manages Dependabot Alert issues |
+| Run .NET Tests CI                         | `.github/workflows/test-dotnet.yml`        | Runs Backend unit tests on pull requests and pushes to `master`.              |
+| Build Node.js CI                          | `.github/workflows/build-nodejs.yml`       | Checks workflow contracts and builds the Frontend production bundle.          |
+| TypeScript Code Quality CI                | `.github/workflows/typescript-quality.yml` | Checks the code quality of the Frontend TypeScript code using ESLint.         |
+| E2E Tests                                 | `.github/workflows/e2e.yml`                | Builds and runs all End-to-End Tests.                                         |
+| Run Node.js Tests CI                      | `.github/workflows/test-nodejs.yml`        | Builds and runs all Frontend unit tests.                                      |
+| Generate Release Notes                    | `.github/workflows/release-notes.yml`      | Generates release notes when a new release with a milestone is created.       |
+| Check Pull Request labels for merge block | `.github/workflows/fail-by-label.yml`      | Let workflows fail whenever a pull request has the label `NoMerge`            |
+| Dependabot Issues                         | `.github/workflows/dependabot-issues.yml`  | Periodically manages Dependabot Alert issues                                  |
 
 ## Workflow details
 

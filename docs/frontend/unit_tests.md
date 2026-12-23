@@ -79,11 +79,11 @@ ng test path-to-test/[name].spec.ts
 ---
 
 <h3>src/app/dialogs/comm-box-settings-dialog.spec.ts</h3>
-  
+
 | Test                                                              | What it verifies                                                                                                                                                  |
 | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `should create the dialog`                                        | Checks whether the `CommBoxSettingsDialog` component is created successfully.                                                                                     |
-| `should inject BroadcastStateService`                   | Checks whether the component correctly injects and exposes the `BroadcastStateService` instance.                               |
+| `should inject BroadcastStateService`                             | Checks whether the component correctly injects and exposes the `BroadcastStateService` instance.                                                                  |
 | `should reflect state changes from CommentatorBoxTimeDataService` | Checks whether the component exposes the `commentatorBoxTimeData` signal from `CommentatorBoxTimeDataService` and reflects the default commentator box time data. |
 | `should reflect commBoxDisplayMode enum property`                 | Checks whether the component correctly exposes the `commBoxDisplayMode` getter with type `CommBoxDisplayMode`                                                     |
 
@@ -124,13 +124,13 @@ ng test path-to-test/[name].spec.ts
 <details>
   <summary>Features</summary>
   <h3>src/app/features/edit-card/edit-card.spec.ts (4 tests)</h3>
-  
-  | Test | What it verifies |
-  |---|---|
-  | `should be created` | Checks whether the `EditCard` component is created successfully. |
-  | `should emit onCloseClick when closeEditMenu is called` | Checks whether calling `closeEditMenu()` emits the `onCloseClick` event once. |
-  | `should emit selected mode when changeMode is called` | Checks whether calling `changeMode()` emits the selected mode (`'tc'`) through `onModeChange`. |
-  | `should emit onDeleteMap when deleteMap is called` | Checks whether calling `deleteMap()` emits the `onDeleteMap` event once. |
+
+| Test                                                    | What it verifies                                                                               |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `should be created`                                     | Checks whether the `EditCard` component is created successfully.                               |
+| `should emit onCloseClick when closeEditMenu is called` | Checks whether calling `closeEditMenu()` emits the `onCloseClick` event once.                  |
+| `should emit selected mode when changeMode is called`   | Checks whether calling `changeMode()` emits the selected mode (`'tc'`) through `onModeChange`. |
+| `should emit onDeleteMap when deleteMap is called`      | Checks whether calling `deleteMap()` emits the `onDeleteMap` event once.                       |
 
 ---
 
@@ -356,12 +356,12 @@ ng test path-to-test/[name].spec.ts
 ---
 
   <h3>src/app/services/socials-api.spec.ts (3 Tests)</h3>
-  
-  | Test | What it verifies |
-  |---|---|
-  | `should be created` | Checks whether the `SocialsApi` service is instantiated successfully via Angular TestBed. |
-  | `should get the current socials` | Checks whether `getSocials()` sends a GET request to the correct API endpoint and returns the expected socials data. |
-  | `should update the socials` | Checks whether `updateSocials()` sends a POST request with the updated socials payload and returns the updated response from the API. |
+
+| Test                             | What it verifies                                                                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `should be created`              | Checks whether the `SocialsApi` service is instantiated successfully via Angular TestBed.                                             |
+| `should get the current socials` | Checks whether `getSocials()` sends a GET request to the correct API endpoint and returns the expected socials data.                  |
+| `should update the socials`      | Checks whether `updateSocials()` sends a POST request with the updated socials payload and returns the updated response from the API. |
 
 ---
 
@@ -377,18 +377,18 @@ ng test path-to-test/[name].spec.ts
 ---
 
   <h3>src/app/services/team-name-switching.spec.ts (9 Tests)</h3>
-  
-  | Test | What it verifies |
-  | --- | --- |
-  | `should be created` | Checks whether the `SocialsService` is instantiated successfully via Angular TestBed. |
-  | `should return alpha team name as left team name when alpha is left`      | Checks whether the left team name is derived from Team Alpha when `alphaIsLeft` is `true`.                                    |
-  | `should return bravo team name as right team name when alpha is left`     | Checks whether the right team name is derived from Team Bravo when `alphaIsLeft` is   `true`.                                   |
-  | `should return alpha score as left score when alpha is left`              | Checks whether the left score is derived from Team Alpha when `alphaIsLeft` is  `true`.                                        |
-  | `should return bravo score as right score when alpha is left`             | Checks whether the right score is derived from Team Bravo when `alphaIsLeft` is   `true`.                                       |
-  | `should return bravo team name as left team name when alpha is not left`  | Checks whether the left team name is derived from Team Bravo when `alphaIsLeft` is  `false`.                                   |
-  | `should return alpha team name as right team name when alpha is not left` | Checks whether the right team name is derived from Team Alpha when `alphaIsLeft` is   `false`.                                  |
-  | `should return bravo score as left score when alpha is not left`          | Checks whether the left score is derived from Team Bravo when `alphaIsLeft` is  `false`.                                       |
-  | `should return alpha score as right score when alpha is not left`         | Checks whether the right score is derived from Team Alpha when `alphaIsLeft` is   `false`.                                      |
+
+| Test                                                                      | What it verifies                                                                             |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `should be created`                                                       | Checks whether the `SocialsService` is instantiated successfully via Angular TestBed.        |
+| `should return alpha team name as left team name when alpha is left`      | Checks whether the left team name is derived from Team Alpha when `alphaIsLeft` is `true`.   |
+| `should return bravo team name as right team name when alpha is left`     | Checks whether the right team name is derived from Team Bravo when `alphaIsLeft` is `true`.  |
+| `should return alpha score as left score when alpha is left`              | Checks whether the left score is derived from Team Alpha when `alphaIsLeft` is `true`.       |
+| `should return bravo score as right score when alpha is left`             | Checks whether the right score is derived from Team Bravo when `alphaIsLeft` is `true`.      |
+| `should return bravo team name as left team name when alpha is not left`  | Checks whether the left team name is derived from Team Bravo when `alphaIsLeft` is `false`.  |
+| `should return alpha team name as right team name when alpha is not left` | Checks whether the right team name is derived from Team Alpha when `alphaIsLeft` is `false`. |
+| `should return bravo score as left score when alpha is not left`          | Checks whether the left score is derived from Team Bravo when `alphaIsLeft` is `false`.      |
+| `should return alpha score as right score when alpha is not left`         | Checks whether the right score is derived from Team Alpha when `alphaIsLeft` is `false`.     |
 
 </details>
 

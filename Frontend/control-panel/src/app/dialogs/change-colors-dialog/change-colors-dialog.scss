@@ -72,6 +72,11 @@
   background: var(--surface-hover);
 }
 
+.change-colors-dialog__color-item--active {
+  border-color: var(--color-brand-primary) / 40%;
+  background: var(--color-brand-primary) / 15%;
+}
+
 .change-colors-dialog__color-preview {
   display: flex;
   gap: tokens.$space-2;

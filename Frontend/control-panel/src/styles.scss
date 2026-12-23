@@ -17,6 +17,8 @@ $custom-dialog-theme: (
   content-padding: tokens.$space-4,
   with-actions-content-padding: tokens.$space-4,
   container-shape: tokens.$radius-xl,
+  container-max-width: tokens.$content-max-width,
+  container-min-width: tokens.$content-min-width,
   actions-padding: tokens.$space-2 tokens.$space-4,
 );
 
@@ -287,6 +289,25 @@ a {
 
 .animate-pulse {
   animation: pulse 2s ease-in-out infinite;
+}
+
+// Tooltip styling - readable background on dark theme, with smooth fade animation
+.mat-mdc-tooltip-panel {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-medium;
+  padding: tokens.$space-2 tokens.$space-3;
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease !important;
+}
+
+.mat-mdc-tooltip {
+  font-family: tokens.$font-family-base;
+  transition: opacity 150ms ease !important;
 }
 
 // Reduced motion

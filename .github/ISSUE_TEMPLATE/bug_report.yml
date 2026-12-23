@@ -12,7 +12,7 @@ body:
     attributes:
       label: Affected Areas
       description: Please select which areas of the program are affected. Multiple selections possible.
-      options: 
+      options:
         - Control Panel
         - Overlays
         - Backend
@@ -70,7 +70,7 @@ body:
       label: Actual Behaviour
       description: How did the program behave in reality?
       placeholder: Program malformed map images
-    validations: 
+    validations:
       required: true
   - type: textarea
     attributes:
@@ -81,13 +81,13 @@ body:
       label: Affected Features
       description: Which features are affected by this bug?
       options:
-      - Control Panel
-      - Score-Box Overlay
-      - Map-Screen Overlay
-      - Commentator-Box Overlay
-      - Info-Box Overlay
-      - SignalR Updates
-      - Database / Persistence
+        - Control Panel
+        - Score-Box Overlay
+        - Map-Screen Overlay
+        - Commentator-Box Overlay
+        - Info-Box Overlay
+        - SignalR Updates
+        - Database / Persistence
       multiple: true
     validations:
       required: true

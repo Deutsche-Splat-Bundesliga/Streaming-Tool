@@ -115,6 +115,7 @@
   "text.edit-map": "Edit map",
   "text.seconds": "Seconds",
   "text.current-score": "Current score",
+  "text.color-lock-tooltip": "Button is disabled because color lock is enabled. Disable color lock to change colors.",
 
   "button.next-color": "Next Color",
   "button.save": "Save",

@@ -34,7 +34,9 @@
   height: var(--track-height);
   border-radius: var(--radius-full);
   background: var(--surface-border-strong);
-  transition: background-color var(--transition-base) ease, box-shadow var(--transition-fast) ease;
+  transition:
+    background-color var(--transition-base) ease,
+    box-shadow var(--transition-fast) ease;
 }
 
 .toggle-slider__track::before {
@@ -48,7 +50,9 @@
   background: var(--text-tertiary);
   box-shadow: var(--shadow-md);
   transform: translateY(-50%) translateX(0) rotate(0deg);
-  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease;
+  transition:
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms ease;
 }
 
 .toggle-slider.toggled .toggle-slider__track {
@@ -56,7 +60,8 @@
 }
 
 .toggle-slider.toggled .toggle-slider__track::before {
-  transform: translateY(-50%) translateX(calc(var(--track-width) - var(--thumb-size) - 4px)) rotate(180deg);
+  transform: translateY(-50%) translateX(calc(var(--track-width) - var(--thumb-size) - 4px))
+    rotate(180deg);
   background: var(--text-on-brand);
 }
 
@@ -74,7 +79,8 @@
 }
 
 .toggle-slider.toggled:active:not(:disabled) .toggle-slider__track::before {
-  transform: translateY(-50%) translateX(calc(var(--track-width) - var(--thumb-size) - 4px)) rotate(180deg) scale(1.1);
+  transform: translateY(-50%) translateX(calc(var(--track-width) - var(--thumb-size) - 4px))
+    rotate(180deg) scale(1.1);
 }
 
 /* CSS Custom Properties for sizing */

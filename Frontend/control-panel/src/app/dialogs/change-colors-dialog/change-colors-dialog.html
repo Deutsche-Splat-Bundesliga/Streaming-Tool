@@ -29,16 +29,39 @@
       <!-- Color Palettes -->
       <h2 class="change-colors-dialog__subsection-title">{{ t('text.colors') }}</h2>
 
-      <div class="change-colors-dialog__colors-container" role="list" [attr.aria-label]="t('text.colors')">
+      <div
+        class="change-colors-dialog__colors-container"
+        role="list"
+        [attr.aria-label]="t('text.colors')"
+      >
         @for (color of visibleColors; track color.id) {
-          <div class="change-colors-dialog__color-item" role="listitem">
+          <div
+            class="change-colors-dialog__color-item"
+            role="listitem"
+            [class.change-colors-dialog__color-item--active]="state().currentColorsId === color.id"
+            (click)="
+              stateService.update({
+                currentColorsId: color.id,
+              })
+            "
+          >
             <div class="change-colors-dialog__color-preview" aria-hidden="true">
-              <div class="change-colors-dialog__color-swatch" [style.background-color]="color.colorAlpha" [attr.aria-label]="t('text.team-alpha') + ': ' + color.colorAlpha"></div>
-              <div class="change-colors-dialog__color-swatch" [style.background-color]="color.colorBravo" [attr.aria-label]="t('text.team-bravo') + ': ' + color.colorBravo"></div>
+              <div
+                class="change-colors-dialog__color-swatch"
+                [style.background-color]="color.colorAlpha"
+                [attr.aria-label]="t('text.team-alpha') + ': ' + color.colorAlpha"
+              ></div>
+              <div
+                class="change-colors-dialog__color-swatch"
+                [style.background-color]="color.colorBravo"
+                [attr.aria-label]="t('text.team-bravo') + ': ' + color.colorBravo"
+              ></div>
             </div>
 
             <div class="change-colors-dialog__color-info">
-              <span class="change-colors-dialog__color-id">{{ t('text.color-set') }} {{ color.id }}</span>
+              <span class="change-colors-dialog__color-id"
+                >{{ t('text.color-set') }} {{ color.id }}</span
+              >
               <span class="change-colors-dialog__color-values">
                 <code>{{ color.colorAlpha }}</code> / <code>{{ color.colorBravo }}</code>
               </span>
@@ -46,13 +69,18 @@
 
             <app-toggle-slider
               class="change-colors-dialog__toggle"
+              (click)="$event.stopPropagation()"
               [toggled]="state().currentColorsId === color.id"
               (onToggleSliderClick)="
                 stateService.update({
                   currentColorsId: color.id,
                 })
               "
-              [attr.aria-label]="state().currentColorsId === color.id ? t('text.active') : t('text.select') + ' ' + t('text.color-set') + ' ' + color.id"
+              [attr.aria-label]="
+                state().currentColorsId === color.id
+                  ? t('text.active')
+                  : t('text.select') + ' ' + t('text.color-set') + ' ' + color.id
+              "
               [attr.aria-pressed]="state().currentColorsId === color.id"
             />
           </div>

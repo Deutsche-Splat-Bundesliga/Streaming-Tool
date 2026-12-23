@@ -29,8 +29,17 @@
   align-items: center;
   justify-content: center;
   gap: tokens.$space-2;
-  padding: tokens.$space-5 tokens.$space-4;
+  padding: tokens.$space-3 tokens.$space-4;
   height: auto;
+  white-space: normal;
+}
+
+// Override the shared `dialog-btn` sizing (height: 40px, padding: 0) so the
+// format buttons size to their content instead of being oversized.
+.tourney-settings-dialog__format-button.dialog-btn {
+  height: auto;
+  padding: tokens.$space-3 tokens.$space-4;
+  white-space: normal;
   border: 2px solid var(--surface-border);
   border-radius: var(--radius-xl);
   background: var(--surface-base);

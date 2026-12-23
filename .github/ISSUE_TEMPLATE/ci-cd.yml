@@ -20,16 +20,16 @@ body:
       label: Affected Pipeline
       description: Which Pipeline is affected? Multiple selections possible.
       options:
-      - Build Dotnet CI
-      - Build NodeJS CI
-      - CodeQL
-      - Dependabot Issue Sync
-      - End-To-End Test Pipelines
-      - Fail by Label
-      - Release Notes
-      - Run Dotnet Tests
-      - Run NodeJS Tests
-      - Typescript Code Quality CI
+        - Build Dotnet CI
+        - Build NodeJS CI
+        - CodeQL
+        - Dependabot Issue Sync
+        - End-To-End Test Pipelines
+        - Fail by Label
+        - Release Notes
+        - Run Dotnet Tests
+        - Run NodeJS Tests
+        - Typescript Code Quality CI
       multiple: true
     validations:
       required: true
@@ -38,9 +38,9 @@ body:
       label: Environment
       description: Where did the issue occur?
       options:
-      - Pull Request Validation
-      - Staging
-      - Local CI Environment
+        - Pull Request Validation
+        - Staging
+        - Local CI Environment
       multiple: true
     validations:
       required: true
@@ -49,12 +49,12 @@ body:
       label: Affected Components
       description: Which components are affected? Multiple selections possible.
       options:
-      - Frontend
-      - Overlays
-      - Backend
-      - Docker Containers
-      - Deployment / Infrastructure
-      - Documentation
+        - Frontend
+        - Overlays
+        - Backend
+        - Docker Containers
+        - Deployment / Infrastructure
+        - Documentation
       multiple: true
     validations:
       required: true

@@ -1,22 +1,6 @@
 @use '../dialog-theme.scss';
 @use '../../../_design-tokens.scss' as tokens;
 
-.comm-box-settings-dialog {
-  min-width: 380px;
-  max-width: 520px;
-}
-
-.comm-box-settings-dialog__form {
-  display: grid;
-  gap: tokens.$space-5;
-  padding-top: tokens.$space-6;
-}
-
-.comm-box-settings-dialog__field {
-  display: grid;
-  gap: tokens.$space-1;
-}
-
 .comm-box-settings-dialog__label {
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-semibold;
@@ -28,6 +12,7 @@
 .comm-box-settings-dialog__mode-buttons {
   display: flex;
   gap: tokens.$space-3;
+  margin-right: auto;
 }
 
 .comm-box-settings-dialog__mode-button {

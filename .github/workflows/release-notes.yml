@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag to generate notes for (e.g. v1.2.0). Leave empty for latest.'
+        description: "Release tag to generate notes for (e.g. v1.2.0). Leave empty for latest."
         required: false
-        default: ''
+        default: ""
 
 jobs:
   generate-release-notes:
@@ -24,7 +24,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Install dependencies
         run: |
