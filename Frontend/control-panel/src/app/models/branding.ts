@@ -17,5 +17,5 @@ export const DEFAULT_BRANDING: Branding = {
   largeLogoUrl: 'assets/dsb/DSB_Logo-Large.png',
   outlineLogoUrl: 'assets/dsb/DSB_Outline_White.png',
   primaryColor: '#501776',
-  secondaryColor: '#c4c4c4',
+  secondaryColor: '#190c26',
 };

@@ -2,6 +2,7 @@
   display: block;
   color: white;
   font-family: Inter, Arial, sans-serif;
+  --text-color: contrast-color(var(--brand-secondary-color));
 }
 
 .overlay-hidden {
@@ -21,11 +22,11 @@
   background: linear-gradient(
     0deg,
     var(--brand-primary-color, var(--current-division-color)) 0%,
-    rgba(25, 12, 38, 1) 31%
+    var(--brand-secondary-color, #190c26) 31%
   );
 }
 
 .tourney-info,
 .versus-text {
-  color: var(--brand-secondary-color, #c4c4c4);
+  color: #808080;
 }

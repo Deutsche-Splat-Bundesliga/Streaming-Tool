@@ -38,10 +38,11 @@
   font-size: 2.75rem;
   font-weight: 900;
   justify-content: center;
+  color: var(--text-color);
 }
 
 app-resizable-text {
-  --font-color: white;
+  --font-color: var(--text-color);
   font-weight: 800;
   flex: 1;
   height: 3.1875rem;

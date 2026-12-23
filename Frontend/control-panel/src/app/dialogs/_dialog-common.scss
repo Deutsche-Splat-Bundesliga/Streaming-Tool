@@ -84,7 +84,7 @@
 .dialog-btn--primary {
   background: var(--color-brand-primary);
   border: none;
-  color: var(--text-on-brand);
+  color: contrast-color(var(--color-brand-primary));
 }
 
 .dialog-btn--primary:hover:not(:disabled) {

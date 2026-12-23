@@ -116,16 +116,27 @@ export class App implements OnDestroy {
   private _brandingEffect = afterRenderEffect(() => {
     const branding = this.brandingService.branding();
     document.documentElement.style.setProperty('--color-brand-primary', branding.primaryColor);
-    document.documentElement.style.setProperty('--brand-secondary-color', branding.secondaryColor);
     document.documentElement.style.setProperty(
       '--brand-outline-logo',
       `url(${JSON.stringify(branding.outlineLogoUrl)})`,
     );
 
-    // This primary color affects the gradient on the overlays
-    // We want this to be the division color when we are in a league format
+    // Set aspect-ratio of our outline mask image
+    // This is needed because we set `height: auto`
+    const outlineImage = new Image();
+    outlineImage.src = branding.outlineLogoUrl;
+    outlineImage.onload = () => {
+      document.documentElement.style.setProperty(
+        '--brand-outline-logo-ratio',
+        `${outlineImage.width} / ${outlineImage.height}`,
+      );
+    };
+
+    // These colors affect the gradient on the overlays
+    // We want this primary color to be the division color when we are in a league format
     const brandPrimColor = this.state().isLeague ? 'initial' : branding.primaryColor;
     document.documentElement.style.setProperty('--brand-primary-color', brandPrimColor);
+    document.documentElement.style.setProperty('--brand-secondary-color', branding.secondaryColor);
   });
 
   /**
