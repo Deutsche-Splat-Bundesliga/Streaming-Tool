@@ -186,7 +186,6 @@
 
 .branding-tab__actions {
   display: flex;
-  justify-content: flex-end;
   gap: tokens.$space-3;
   margin-top: tokens.$space-2;
 }
@@ -227,5 +226,3 @@
   width: 20px;
   height: 20px;
 }
-
-

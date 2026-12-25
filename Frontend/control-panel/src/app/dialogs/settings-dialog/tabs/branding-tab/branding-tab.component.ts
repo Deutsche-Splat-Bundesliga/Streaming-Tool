@@ -1,6 +1,6 @@
 import { Component, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Branding } from '../../../../models/branding';
 import { BrandingService } from '../../../../services/branding';
@@ -17,7 +17,6 @@ type BrandingImageField = 'logoUrl' | 'largeLogoUrl' | 'outlineLogoUrl';
   styleUrl: './branding-tab.scss',
 })
 export class BrandingTab {
-  private readonly _dialogRef = inject(MatDialogRef<BrandingTab>);
   readonly brandingService = inject(BrandingService);
   readonly saving = signal(false);
   readonly uploading = signal(false);
@@ -94,7 +93,6 @@ export class BrandingTab {
       next: () => {
         this._dirty = false;
         this.saving.set(false);
-        this._dialogRef.close();
       },
       error: () => this.saving.set(false),
     });
@@ -122,7 +120,3 @@ export class BrandingTab {
     });
   }
 }
-
-
-
-

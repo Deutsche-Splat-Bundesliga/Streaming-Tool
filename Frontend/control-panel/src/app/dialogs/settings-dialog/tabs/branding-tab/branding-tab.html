@@ -16,7 +16,9 @@
     </div>
 
     <div class="branding-tab__field">
-      <label class="branding-tab__label" for="org-short-name">{{ t('text.organization-short-name') }}</label>
+      <label class="branding-tab__label" for="org-short-name">{{
+        t('text.organization-short-name')
+      }}</label>
       <input
         id="org-short-name"
         class="branding-tab__input"
@@ -25,11 +27,15 @@
         maxlength="10"
         [attr.aria-describedby]="'org-short-name-hint'"
       />
-      <span id="org-short-name-hint" class="branding-tab__hint">{{ t('text.org-short-name-hint') }}</span>
+      <span id="org-short-name-hint" class="branding-tab__hint">{{
+        t('text.org-short-name-hint')
+      }}</span>
     </div>
 
     <div class="branding-tab__field">
-      <label class="branding-tab__label" for="tournament-name">{{ t('text.tournament-name') }}</label>
+      <label class="branding-tab__label" for="tournament-name">{{
+        t('text.tournament-name')
+      }}</label>
       <input
         id="tournament-name"
         class="branding-tab__input"
@@ -38,7 +44,9 @@
         maxlength="30"
         [attr.aria-describedby]="'tournament-name-hint'"
       />
-      <span id="tournament-name-hint" class="branding-tab__hint">{{ t('text.tournament-name-hint') }}</span>
+      <span id="tournament-name-hint" class="branding-tab__hint">{{
+        t('text.tournament-name-hint')
+      }}</span>
     </div>
 
     <!-- Image Upload Fields -->
@@ -54,9 +62,16 @@
           readonly
         />
         @if (draft[field.key]) {
-          <figure class="branding-tab__preview" [attr.aria-label]="t('text.preview') + ': ' + t(field.label)">
+          <figure
+            class="branding-tab__preview"
+            [attr.aria-label]="t('text.preview') + ': ' + t(field.label)"
+          >
             <figcaption class="branding-tab__preview-caption">{{ t('text.preview') }}</figcaption>
-            <img [src]="draft[field.key]" [alt]="t(field.label)" class="branding-tab__preview-image" />
+            <img
+              [src]="draft[field.key]"
+              [alt]="t(field.label)"
+              class="branding-tab__preview-image"
+            />
           </figure>
         }
         <div
@@ -71,7 +86,14 @@
           (keydown.enter)="handleDropzoneKeydown($event)"
           (keydown.space)="handleDropzoneKeydown($event)"
         >
-          <svg class="branding-tab__dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <svg
+            class="branding-tab__dropzone-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="17 8 12 3 7 8" />
             <line x1="12" y1="3" x2="12" y2="15" />
@@ -93,8 +115,24 @@
     @if (uploading()) {
       <div class="branding-tab__uploading dialog-uploading" role="status" aria-live="polite">
         <svg class="branding-tab__spinner" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 60" stroke-linecap="round">
-            <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite" />
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="3"
+            fill="none"
+            stroke-dasharray="30 60"
+            stroke-linecap="round"
+          >
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 12 12"
+              to="360 12 12"
+              dur="1s"
+              repeatCount="indefinite"
+            />
           </circle>
         </svg>
         <span>{{ t('text.uploading-image') }}</span>
@@ -109,21 +147,34 @@
     <div class="branding-tab__field">
       <label class="branding-tab__label" for="primary-color">{{ t('text.primary-color') }}</label>
       <div class="branding-tab__color-row">
-        <input id="primary-color" type="color" [(ngModel)]="draft.primaryColor" (ngModelChange)="markDirty()" [attr.aria-label]="t('text.primary-color')" />
+        <input
+          id="primary-color"
+          type="color"
+          [(ngModel)]="draft.primaryColor"
+          (ngModelChange)="markDirty()"
+          [attr.aria-label]="t('text.primary-color')"
+        />
         <span class="branding-tab__color-value">{{ draft.primaryColor }}</span>
       </div>
     </div>
     <div class="branding-tab__field">
-      <label class="branding-tab__label" for="secondary-color">{{ t('text.secondary-color') }}</label>
+      <label class="branding-tab__label" for="secondary-color">{{
+        t('text.secondary-color')
+      }}</label>
       <div class="branding-tab__color-row">
-        <input id="secondary-color" type="color" [(ngModel)]="draft.secondaryColor" (ngModelChange)="markDirty()" [attr.aria-label]="t('text.secondary-color')" />
+        <input
+          id="secondary-color"
+          type="color"
+          [(ngModel)]="draft.secondaryColor"
+          (ngModelChange)="markDirty()"
+          [attr.aria-label]="t('text.secondary-color')"
+        />
         <span class="branding-tab__color-value">{{ draft.secondaryColor }}</span>
       </div>
     </div>
   </div>
 
   <div class="branding-tab__actions">
-    <button class="branding-tab__action-button dialog-btn" mat-dialog-close type="button">{{ t('button.cancel') }}</button>
     <button
       class="branding-tab__action-button dialog-btn dialog-btn--primary"
       [disabled]="saving() || uploading()"
@@ -132,8 +183,24 @@
     >
       @if (saving()) {
         <svg class="branding-tab__spinner" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 60" stroke-linecap="round">
-            <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite" />
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="3"
+            fill="none"
+            stroke-dasharray="30 60"
+            stroke-linecap="round"
+          >
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 12 12"
+              to="360 12 12"
+              dur="1s"
+              repeatCount="indefinite"
+            />
           </circle>
         </svg>
         {{ t('button.saving') }}
