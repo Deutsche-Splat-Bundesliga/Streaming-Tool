@@ -6,146 +6,154 @@
       <nav class="settings-dialog__nav">
         <ul class="settings-dialog__nav-list">
           @for (category of categories; track category.id) {
-          <li
-            class="settings-dialog__nav-item"
-            [class.settings-dialog__nav-item--active]="activeCategory() === category.id"
-            (click)="selectCategory(category.id)"
-            [attr.aria-label]="categoryLabel(category)"
-            role="button"
-            tabindex="0"
-          >
-            @switch (category.id) {
-              @case ('general') {
-                <svg
-                  class="settings-dialog__nav-item-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                </svg>
+            <li
+              class="settings-dialog__nav-item"
+              [class.settings-dialog__nav-item--active]="activeCategory() === category.id"
+              (click)="selectCategory(category.id)"
+              [attr.aria-label]="categoryLabel(category)"
+              role="button"
+              tabindex="0"
+            >
+              @switch (category.id) {
+                @case ('general') {
+                  <svg
+                    class="settings-dialog__nav-item-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                      d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+                    />
+                  </svg>
+                }
+                @case ('api') {
+                  <svg
+                    class="settings-dialog__nav-item-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m2 21 9.6-9.6" />
+                    <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" />
+                    <circle cx="15.5" cy="7.5" r="5.5" />
+                  </svg>
+                }
+                @case ('tournament') {
+                  <svg
+                    class="settings-dialog__nav-item-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+                    <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+                    <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+                    <path d="M4 22h16" />
+                    <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+                    <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+                  </svg>
+                }
+                @case ('streamer-comms') {
+                  <svg
+                    class="settings-dialog__nav-item-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <circle cx="9" cy="7" r="4" />
+                  </svg>
+                }
+                @case ('comm-box') {
+                  <svg
+                    class="settings-dialog__nav-item-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                    <path d="M3 9h18" />
+                    <path d="M9 21V9" />
+                  </svg>
+                }
+                @case ('branding') {
+                  <svg
+                    class="settings-dialog__nav-item-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                    />
+                  </svg>
+                }
+                @case ('colors') {
+                  <svg
+                    class="settings-dialog__nav-item-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path
+                      d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"
+                    />
+                    <path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                    <path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                    <path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  </svg>
+                }
+                @case ('socials') {
+                  <svg
+                    class="settings-dialog__nav-item-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                    />
+                  </svg>
+                }
               }
-              @case ('api') {
-                <svg
-                  class="settings-dialog__nav-item-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m2 21 9.6-9.6" />
-                  <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" />
-                  <circle cx="15.5" cy="7.5" r="5.5" />
-                </svg>
-              }
-              @case ('tournament') {
-                <svg
-                  class="settings-dialog__nav-item-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
-                  <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
-                  <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
-                  <path d="M4 22h16" />
-                  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
-                  <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
-                </svg>
-              }
-              @case ('streamer-comms') {
-                <svg
-                  class="settings-dialog__nav-item-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                  <circle cx="9" cy="7" r="4" />
-                </svg>
-              }
-              @case ('comm-box') {
-                <svg
-                  class="settings-dialog__nav-item-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect width="18" height="18" x="3" y="3" rx="2" />
-                  <path d="M3 9h18" />
-                  <path d="M9 21V9" />
-                </svg>
-              }
-              @case ('branding') {
-                <svg
-                  class="settings-dialog__nav-item-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-              }
-              @case ('colors') {
-                <svg
-                  class="settings-dialog__nav-item-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                  <path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25" />
-                  <path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
-                  <path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
-                  <path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
-                </svg>
-              }
-              @case ('socials') {
-                <svg
-                  class="settings-dialog__nav-item-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
-                </svg>
-              }
-            }
-            <span class="settings-dialog__nav-item-label">{{ categoryLabel(category) }}</span>
-          </li>
+              <span class="settings-dialog__nav-item-label">{{ categoryLabel(category) }}</span>
+            </li>
           }
         </ul>
       </nav>
@@ -153,7 +161,7 @@
       <div class="settings-dialog__content">
         <!-- General (Language) -->
         <section
-          class="settings-dialog__category"
+          class="settings-dialog__category general-settings"
           [class.settings-dialog__category--active]="isGeneralActive()"
         >
           <h2 class="settings-dialog__category-title">{{ t('text.settings') }}</h2>
@@ -179,7 +187,7 @@
 
         <!-- API -->
         <section
-          class="settings-dialog__category"
+          class="settings-dialog__category api-settings"
           [class.settings-dialog__category--active]="isApiActive()"
         >
           <h2 class="settings-dialog__category-title">{{ t('text.api-settings') }}</h2>
@@ -431,7 +439,7 @@
 
         <!-- Tournament -->
         <section
-          class="settings-dialog__category"
+          class="settings-dialog__category tournament-settings"
           [class.settings-dialog__category--active]="isTournamentActive()"
         >
           <h2 class="settings-dialog__category-title">{{ t('text.tourney-settings') }}</h2>
@@ -536,7 +544,7 @@
 
         <!-- Streamer & Commentators -->
         <section
-          class="settings-dialog__category"
+          class="settings-dialog__category streamer-comms-settings"
           [class.settings-dialog__category--active]="isStreamerCommsActive()"
         >
           <h2 class="settings-dialog__category-title">{{ t('text.commentator-settings') }}</h2>
@@ -597,7 +605,7 @@
 
         <!-- Commentator Box -->
         <section
-          class="settings-dialog__category"
+          class="settings-dialog__category comm-box-display-settings"
           [class.settings-dialog__category--active]="isCommBoxActive()"
         >
           <h2 class="settings-dialog__category-title">{{ t('text.show-hide-commbox') }}</h2>
@@ -748,7 +756,7 @@
 
         <!-- Branding -->
         <section
-          class="settings-dialog__category"
+          class="settings-dialog__category branding-settings"
           [class.settings-dialog__category--active]="isBrandingActive()"
         >
           <h2 class="settings-dialog__category-title">{{ t('text.branding') }}</h2>
@@ -986,7 +994,7 @@
 
         <!-- Colors -->
         <section
-          class="settings-dialog__category"
+          class="settings-dialog__category color-settings"
           [class.settings-dialog__category--active]="isColorsActive()"
         >
           <h2 class="settings-dialog__category-title">{{ t('text.color-settings') }}</h2>
@@ -1025,9 +1033,7 @@
                 <div
                   class="settings-dialog__color-item"
                   role="listitem"
-                  [class.settings-dialog__color-item--active]="
-                    state().currentColorsId === color.id
-                  "
+                  [class.settings-dialog__color-item--active]="state().currentColorsId === color.id"
                   (click)="
                     stateService.update({
                       currentColorsId: color.id,
@@ -1077,7 +1083,7 @@
 
         <!-- Socials -->
         <section
-          class="settings-dialog__category"
+          class="settings-dialog__category socials-settings"
           [class.settings-dialog__category--active]="isSocialsActive()"
         >
           <h2 class="settings-dialog__category-title">{{ t('text.socials') }}</h2>
