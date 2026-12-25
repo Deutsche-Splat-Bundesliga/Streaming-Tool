@@ -30,10 +30,6 @@
   --mdc-dialog-max-width: 100%;
 }
 
-.settings-dialog::ng-deep .mat-mdc-dialog-actions {
-  display: none;
-}
-
 .settings-dialog::ng-deep .mat-mdc-dialog-surface {
   padding: 0;
   border: none;
@@ -131,7 +127,7 @@
 }
 
 .settings-dialog__action-button {
-  height: 40px;
+  height: 2.5rem;
   padding: 0 tokens.$space-5;
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-semibold;
@@ -141,6 +137,16 @@
   color: var(--text-primary);
   cursor: pointer;
   transition: all var(--transition-fast);
+
+  &.dialog-close-button {
+    position: absolute;
+    top: tokens.$space-6;
+    right: tokens.$space-6;
+    width: 2.5rem;
+    padding: 0;
+    font-size: tokens.$font-size-lg;
+    font-weight: tokens.$font-weight-semibold;
+  }
 }
 
 .settings-dialog__action-button:hover {
