@@ -1,0 +1,95 @@
+@use '../../../../../_design-tokens.scss' as tokens;
+
+.socials-tab {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-6;
+}
+
+.socials-tab__title {
+  margin: 0 0 tokens.$space-3 0;
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
+.socials-tab__section {
+  display: grid;
+  gap: tokens.$space-4;
+  margin-right: auto;
+}
+
+.socials-tab__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.socials-tab__label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.socials-tab__input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.socials-tab__prefix {
+  position: absolute;
+  left: tokens.$space-4;
+  font-size: tokens.$font-size-base;
+  font-weight: tokens.$font-weight-medium;
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+.socials-tab__input {
+  width: 100%;
+  padding: tokens.$space-3 tokens.$space-4;
+  padding-left: tokens.$space-12;
+  font-size: tokens.$font-size-base;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.socials-tab__prefix--discord {
+  position: static;
+  margin-right: tokens.$space-2;
+  white-space: nowrap;
+}
+
+.socials-tab__input--discord {
+  padding-left: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.socials-tab__input:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.socials-tab__input:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  outline: none;
+}
+
+.socials-tab__input::placeholder {
+  color: var(--text-muted);
+}
+
+.socials-tab__hint {
+  margin: 0;
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+

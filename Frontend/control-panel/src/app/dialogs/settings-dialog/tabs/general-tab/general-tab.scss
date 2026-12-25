@@ -1,0 +1,67 @@
+@use '../../../../../_design-tokens.scss' as tokens;
+
+.general-tab {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-6;
+}
+
+.general-tab__title {
+  margin: 0 0 tokens.$space-3 0;
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
+.general-tab__subtitle {
+  margin: 0 0 tokens.$space-4 0;
+  font-size: tokens.$font-size-sm;
+  color: var(--text-tertiary);
+}
+
+.general-tab__section {
+  display: grid;
+  gap: tokens.$space-4;
+  margin-right: auto;
+}
+
+.general-tab__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.general-tab__label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.general-tab__select {
+  width: 100%;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-base;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.general-tab__select:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.general-tab__select:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  outline: none;
+}
+
+.general-tab__select::placeholder {
+  color: var(--text-muted);
+}
+
+

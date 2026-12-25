@@ -1,0 +1,151 @@
+@use '../../../../../_design-tokens.scss' as tokens;
+
+.tournament-tab {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-6;
+}
+
+.tournament-tab__title {
+  margin: 0 0 tokens.$space-3 0;
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
+.tournament-tab__section {
+  display: grid;
+  gap: tokens.$space-4;
+  margin-right: auto;
+}
+
+.tournament-tab__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.tournament-tab__label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tournament-tab__input {
+  width: 100%;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-base;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.tournament-tab__input:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.tournament-tab__input:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  outline: none;
+}
+
+.tournament-tab__hint {
+  margin: 0;
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+.tournament-tab__mode-buttons {
+  display: flex;
+  gap: tokens.$space-2;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  padding: tokens.$space-1;
+  background: var(--surface-base);
+}
+
+.tournament-tab__mode-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: tokens.$space-1;
+  padding: tokens.$space-3 tokens.$space-4;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.tournament-tab__mode-button:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.tournament-tab__mode-button--active {
+  background: var(--color-brand-primary) / 15%;
+  color: var(--color-brand-primary);
+}
+
+.tournament-tab__mode-button__desc {
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+.tournament-tab__mode-button--active .tournament-tab__mode-button__desc {
+  color: var(--color-brand-primary);
+}
+
+.tournament-tab__actions {
+  display: flex;
+  gap: tokens.$space-3;
+  margin-right: auto;
+}
+
+.tournament-tab__action-button {
+  display: inline-flex;
+  align-items: center;
+  gap: tokens.$space-2;
+  height: 40px;
+  padding: 0 tokens.$space-4;
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.tournament-tab__action-button:hover {
+  border-color: var(--surface-border-strong);
+  background: var(--surface-hover);
+}
+
+.tournament-tab__action-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.tournament-tab__file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+

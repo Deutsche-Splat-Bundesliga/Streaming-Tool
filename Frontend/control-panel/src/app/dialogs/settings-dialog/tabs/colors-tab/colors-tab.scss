@@ -1,0 +1,122 @@
+@use '../../../../../_design-tokens.scss' as tokens;
+
+.colors-tab {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-6;
+}
+
+.colors-tab__title {
+  margin: 0 0 tokens.$space-3 0;
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
+.colors-tab__section {
+  display: grid;
+  gap: tokens.$space-4;
+  margin-right: auto;
+}
+
+.colors-tab__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.colors-tab__label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.colors-tab__toggle-label {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+  cursor: pointer;
+}
+
+.colors-tab__toggle-text {
+  font-size: tokens.$font-size-base;
+  color: var(--text-primary);
+}
+
+.colors-tab__hint {
+  margin: 0;
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+.colors-tab__section-title {
+  margin: 0;
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.colors-tab__colors-container {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-3;
+}
+
+.colors-tab__color-item {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-4;
+  padding: tokens.$space-3 tokens.$space-4;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-base);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.colors-tab__color-item:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.colors-tab__color-item--active {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary) / 10%;
+}
+
+.colors-tab__color-preview {
+  display: flex;
+  gap: tokens.$space-2;
+  flex-shrink: 0;
+}
+
+.colors-tab__color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--surface-border);
+}
+
+.colors-tab__color-info {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-1;
+  flex: 1;
+  min-width: 0;
+}
+
+.colors-tab__color-id {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
+.colors-tab__color-values {
+  font-size: tokens.$font-size-xs;
+  font-family: tokens.$font-family-mono;
+  color: var(--text-secondary);
+}
+
+

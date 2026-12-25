@@ -1,0 +1,145 @@
+<main *transloco="let t" class="branding-tab">
+  <h2 class="branding-tab__title">{{ t('text.branding') }}</h2>
+
+  <div class="branding-tab__section">
+    <!-- Text Fields -->
+    <div class="branding-tab__field">
+      <label class="branding-tab__label" for="org-name">{{ t('text.organization-name') }}</label>
+      <input
+        id="org-name"
+        class="branding-tab__input"
+        [(ngModel)]="draft.organizationName"
+        (ngModelChange)="markDirty()"
+        [attr.aria-describedby]="'org-name-hint'"
+      />
+      <span id="org-name-hint" class="branding-tab__hint">{{ t('text.org-name-hint') }}</span>
+    </div>
+
+    <div class="branding-tab__field">
+      <label class="branding-tab__label" for="org-short-name">{{ t('text.organization-short-name') }}</label>
+      <input
+        id="org-short-name"
+        class="branding-tab__input"
+        [(ngModel)]="draft.organizationShortName"
+        (ngModelChange)="markDirty()"
+        maxlength="10"
+        [attr.aria-describedby]="'org-short-name-hint'"
+      />
+      <span id="org-short-name-hint" class="branding-tab__hint">{{ t('text.org-short-name-hint') }}</span>
+    </div>
+
+    <div class="branding-tab__field">
+      <label class="branding-tab__label" for="tournament-name">{{ t('text.tournament-name') }}</label>
+      <input
+        id="tournament-name"
+        class="branding-tab__input"
+        [(ngModel)]="draft.tournamentName"
+        (ngModelChange)="markDirty()"
+        maxlength="30"
+        [attr.aria-describedby]="'tournament-name-hint'"
+      />
+      <span id="tournament-name-hint" class="branding-tab__hint">{{ t('text.tournament-name-hint') }}</span>
+    </div>
+
+    <!-- Image Upload Fields -->
+    @for (field of imageFields; track field.key) {
+      <div class="branding-tab__field">
+        <label class="branding-tab__label" [for]="field.key">{{ t(field.label) }}</label>
+        <input
+          [id]="field.key"
+          class="branding-tab__input"
+          [(ngModel)]="draft[field.key]"
+          (ngModelChange)="markDirty()"
+          [attr.aria-describedby]="field.key + '-hint'"
+          readonly
+        />
+        @if (draft[field.key]) {
+          <figure class="branding-tab__preview" [attr.aria-label]="t('text.preview') + ': ' + t(field.label)">
+            <figcaption class="branding-tab__preview-caption">{{ t('text.preview') }}</figcaption>
+            <img [src]="draft[field.key]" [alt]="t(field.label)" class="branding-tab__preview-image" />
+          </figure>
+        }
+        <div
+          class="branding-tab__dropzone"
+          [class.branding-tab__dropzone--dragging]="draggingField() === field.key"
+          (dragover)="handleDragOver($event, field.key)"
+          (dragleave)="clearDraggingField()"
+          (drop)="handleDrop($event, field.key)"
+          [attr.aria-label]="t('text.drop-or-choose-image')"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="handleDropzoneKeydown($event)"
+          (keydown.space)="handleDropzoneKeydown($event)"
+        >
+          <svg class="branding-tab__dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span class="branding-tab__dropzone-text">{{ t('text.drop-or-choose-image') }}</span>
+          <span class="branding-tab__dropzone-hint">{{ t('text.or-click-to-browse') }}</span>
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            (change)="handleFileSelection($event, field.key)"
+            class="branding-tab__file-input"
+            aria-hidden="true"
+          />
+        </div>
+        <span [id]="field.key + '-hint'" class="branding-tab__hint">{{ t(field.hint) }}</span>
+      </div>
+    }
+
+    @if (uploading()) {
+      <div class="branding-tab__uploading dialog-uploading" role="status" aria-live="polite">
+        <svg class="branding-tab__spinner" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 60" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+        <span>{{ t('text.uploading-image') }}</span>
+      </div>
+    }
+
+    @if (uploadError(); as errorKey) {
+      <p class="branding-tab__error dialog-error" role="alert">{{ t(errorKey) }}</p>
+    }
+
+    <!-- Color Pickers -->
+    <div class="branding-tab__field">
+      <label class="branding-tab__label" for="primary-color">{{ t('text.primary-color') }}</label>
+      <div class="branding-tab__color-row">
+        <input id="primary-color" type="color" [(ngModel)]="draft.primaryColor" (ngModelChange)="markDirty()" [attr.aria-label]="t('text.primary-color')" />
+        <span class="branding-tab__color-value">{{ draft.primaryColor }}</span>
+      </div>
+    </div>
+    <div class="branding-tab__field">
+      <label class="branding-tab__label" for="secondary-color">{{ t('text.secondary-color') }}</label>
+      <div class="branding-tab__color-row">
+        <input id="secondary-color" type="color" [(ngModel)]="draft.secondaryColor" (ngModelChange)="markDirty()" [attr.aria-label]="t('text.secondary-color')" />
+        <span class="branding-tab__color-value">{{ draft.secondaryColor }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="branding-tab__actions">
+    <button class="branding-tab__action-button dialog-btn" mat-dialog-close type="button">{{ t('button.cancel') }}</button>
+    <button
+      class="branding-tab__action-button dialog-btn dialog-btn--primary"
+      [disabled]="saving() || uploading()"
+      (click)="save()"
+      type="button"
+    >
+      @if (saving()) {
+        <svg class="branding-tab__spinner" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 60" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+        {{ t('button.saving') }}
+      } @else {
+        {{ t('button.save') }}
+      }
+    </button>
+  </div>
+</main>

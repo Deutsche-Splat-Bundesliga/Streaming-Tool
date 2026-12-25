@@ -1,0 +1,231 @@
+@use '../../../../../_design-tokens.scss' as tokens;
+
+.branding-tab {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-6;
+}
+
+.branding-tab__title {
+  margin: 0 0 tokens.$space-3 0;
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
+.branding-tab__section {
+  display: grid;
+  gap: tokens.$space-4;
+  margin-right: auto;
+}
+
+.branding-tab__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.branding-tab__label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.branding-tab__input {
+  width: 100%;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-base;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.branding-tab__input:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.branding-tab__input:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  outline: none;
+}
+
+.branding-tab__input::placeholder {
+  color: var(--text-muted);
+}
+
+.branding-tab__input[readonly] {
+  background: var(--surface-elevated);
+  cursor: default;
+}
+
+.branding-tab__hint {
+  margin: 0;
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+.branding-tab__preview {
+  margin: tokens.$space-2 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+}
+
+.branding-tab__preview-caption {
+  margin: 0;
+  font-size: tokens.$font-size-xs;
+  color: var(--text-tertiary);
+}
+
+.branding-tab__preview-image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--surface-border);
+  background: var(--surface-base);
+}
+
+.branding-tab__dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-2;
+  padding: tokens.$space-6 tokens.$space-4;
+  border: 2px dashed var(--surface-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-base);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.branding-tab__dropzone:hover {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary) / 5%;
+  color: var(--color-brand-primary);
+}
+
+.branding-tab__dropzone:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.branding-tab__dropzone--dragging {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary) / 15%;
+  color: var(--color-brand-primary);
+}
+
+.branding-tab__dropzone-icon {
+  width: 32px;
+  height: 32px;
+  opacity: 0.7;
+}
+
+.branding-tab__dropzone-text {
+  font-size: tokens.$font-size-base;
+  font-weight: tokens.$font-weight-medium;
+}
+
+.branding-tab__dropzone-hint {
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+.branding-tab__file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.branding-tab__uploading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-3;
+  padding: tokens.$space-3;
+  color: var(--color-info);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-medium;
+}
+
+.branding-tab__error {
+  margin: 0;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-sm;
+  color: var(--color-error);
+  background: var(--color-error) / 10%;
+  border: 1px solid var(--color-error) / 30%;
+  border-radius: var(--radius-lg);
+}
+
+.branding-tab__color-row {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+}
+
+.branding-tab__color-value {
+  font-family: tokens.$font-family-mono;
+  font-size: tokens.$font-size-sm;
+  color: var(--text-tertiary);
+  min-width: 80px;
+}
+
+.branding-tab__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: tokens.$space-3;
+  margin-top: tokens.$space-2;
+}
+
+.branding-tab__action-button {
+  height: 40px;
+  padding: 0 tokens.$space-4;
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.branding-tab__action-button {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.branding-tab__action-button--primary {
+  background: var(--color-brand-primary);
+  border: none;
+  color: contrast-color(var(--color-brand-primary));
+}
+
+.branding-tab__action-button--primary:hover:not(:disabled) {
+  background: var(--color-brand-primary-light);
+}
+
+.branding-tab__action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.branding-tab__spinner {
+  width: 20px;
+  height: 20px;
+}
+
+

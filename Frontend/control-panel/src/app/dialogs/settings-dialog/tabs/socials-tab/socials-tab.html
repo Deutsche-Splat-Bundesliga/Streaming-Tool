@@ -1,0 +1,38 @@
+<main *transloco="let t" class="socials-tab">
+  <h2 class="socials-tab__title">{{ t('text.socials') }}</h2>
+
+  <div class="socials-tab__section">
+    <div class="socials-tab__field">
+      <label class="socials-tab__label" for="x-handle">{{ t('text.twitter-x') }}</label>
+      <div class="socials-tab__input-wrapper">
+        <span class="socials-tab__prefix" aria-hidden="true">@</span>
+        <input
+          id="x-handle"
+          class="socials-tab__input"
+          [placeholder]="t('text.placeholder.twitter-handle')"
+          [ngModel]="socials().xHandle"
+          (ngModelChange)="socialsService.update({ xHandle: $event })"
+          [attr.aria-label]="t('text.twitter-x')"
+          maxlength="15"
+        />
+      </div>
+      <span class="socials-tab__hint">{{ t('text.twitter-handle-hint') }}</span>
+    </div>
+
+    <div class="socials-tab__field">
+      <label class="socials-tab__label" for="discord-invite">{{ t('text.discord-invite') }}</label>
+      <div class="socials-tab__input-wrapper">
+        <span class="socials-tab__prefix socials-tab__prefix--discord" aria-hidden="true">discord.gg/</span>
+        <input
+          id="discord-invite"
+          class="socials-tab__input socials-tab__input--discord"
+          [placeholder]="t('text.placeholder.discord-invite')"
+          [ngModel]="socials().discordInvite"
+          (ngModelChange)="socialsService.update({ discordInvite: $event })"
+          [attr.aria-label]="t('text.discord-invite')"
+        />
+      </div>
+      <span class="socials-tab__hint">{{ t('text.discord-invite-hint') }}</span>
+    </div>
+  </div>
+</main>

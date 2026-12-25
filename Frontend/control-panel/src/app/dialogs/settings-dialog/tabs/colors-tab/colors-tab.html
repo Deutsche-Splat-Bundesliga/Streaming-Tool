@@ -1,0 +1,75 @@
+<main *transloco="let t" class="colors-tab">
+  <h2 class="colors-tab__title">{{ t('text.color-settings') }}</h2>
+
+  <div class="colors-tab__section">
+    <!-- Color Lock -->
+    <div class="colors-tab__field">
+      <label class="colors-tab__toggle-label" for="color-lock">
+        <app-toggle-slider
+          id="color-lock"
+          class="colors-tab__toggle"
+          [toggled]="state().colorLockActive"
+          [attr.aria-label]="t('text.color-lock')"
+          (click)="
+            stateService.update({
+              colorLockActive: !state().colorLockActive,
+              currentColorsId: 0,
+            })
+          "
+        />
+        <span class="colors-tab__toggle-text">{{ t('text.color-lock') }}</span>
+      </label>
+      <p class="colors-tab__hint">{{ t('text.color-lock-hint') }}</p>
+    </div>
+
+    <!-- Color Palettes -->
+    <h3 class="colors-tab__section-title">{{ t('text.colors') }}</h3>
+    <div
+      class="colors-tab__colors-container"
+      role="list"
+      [attr.aria-label]="t('text.colors')"
+    >
+      @let visibleColors =
+        state().colorLockActive ? stateService.colorLockColors : stateService.matchColors;
+      @for (color of visibleColors; track color.id) {
+        <div
+          class="colors-tab__color-item"
+          role="listitem"
+          [class.colors-tab__color-item--active]="state().currentColorsId === color.id"
+          (click)="
+            stateService.update({
+              currentColorsId: color.id,
+            })
+          "
+        >
+          <div class="colors-tab__color-preview" aria-hidden="true">
+            <div
+              class="colors-tab__color-swatch"
+              [style.background-color]="color.colorAlpha"
+              [attr.aria-label]="t('text.team-alpha') + ': ' + color.colorAlpha"
+            ></div>
+            <div
+              class="colors-tab__color-swatch"
+              [style.background-color]="color.colorBravo"
+              [attr.aria-label]="t('text.team-bravo') + ': ' + color.colorBravo"
+            ></div>
+          </div>
+
+          <div class="colors-tab__color-info">
+            <span class="colors-tab__color-id">{{ t('text.color-set') }} {{ color.id }}</span>
+            <span class="colors-tab__color-values"><code>{{ color.colorAlpha }}</code> / <code>{{ color.colorBravo }}</code></span>
+          </div>
+
+          <app-toggle-slider
+            class="colors-tab__toggle"
+            (click)="$event.stopPropagation()"
+            [toggled]="state().currentColorsId === color.id"
+            (onToggleSliderClick)="stateService.update({ currentColorsId: color.id })"
+            [attr.aria-label]="state().currentColorsId === color.id ? t('text.active') : t('text.select') + ' ' + t('text.color-set') + ' ' + color.id"
+            [attr.aria-pressed]="state().currentColorsId === color.id"
+          />
+        </div>
+      }
+    </div>
+  </div>
+</main>

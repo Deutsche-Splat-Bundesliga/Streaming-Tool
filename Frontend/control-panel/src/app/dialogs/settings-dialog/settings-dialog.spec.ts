@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatDialogRef } from '@angular/material/dialog';
 import { SettingsDialog } from './settings-dialog';
 import { getTranslocoModule } from '../../transloco-testing.module';
 
@@ -9,6 +10,7 @@ describe('SettingsDialog', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SettingsDialog, getTranslocoModule()],
+      providers: [{ provide: MatDialogRef, useValue: { close: () => {} } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SettingsDialog);

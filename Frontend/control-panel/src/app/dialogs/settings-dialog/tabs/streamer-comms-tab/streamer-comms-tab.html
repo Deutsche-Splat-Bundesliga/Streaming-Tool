@@ -1,0 +1,56 @@
+<main *transloco="let t" class="streamer-comms-tab">
+  <h2 class="streamer-comms-tab__title">{{ t('text.commentator-settings') }}</h2>
+
+  <div class="streamer-comms-tab__section">
+    <div class="streamer-comms-tab__field">
+      <label class="streamer-comms-tab__label" for="streamer">{{ t('text.streamer') }}</label>
+      <input
+        id="streamer"
+        class="streamer-comms-tab__input"
+        [placeholder]="t('text.placeholder.streamer')"
+        [ngModel]="state().streamer"
+        (ngModelChange)="stateService.update({ streamer: $event })"
+        [attr.aria-label]="t('text.streamer')"
+        maxlength="30"
+      />
+    </div>
+
+    <div class="streamer-comms-tab__field">
+      <label class="streamer-comms-tab__label">{{ t('text.commentators') }}</label>
+      <div class="streamer-comms-tab__input-group">
+        <div class="streamer-comms-tab__field streamer-comms-tab__field--inline">
+          <label
+            class="streamer-comms-tab__label streamer-comms-tab__label--inline"
+            for="commentator1"
+            >{{ t('text.caster-1') }}</label
+          >
+          <input
+            id="commentator1"
+            class="streamer-comms-tab__input"
+            [placeholder]="t('text.placeholder.caster-1')"
+            [ngModel]="state().commentator1"
+            (ngModelChange)="stateService.update({ commentator1: $event })"
+            [attr.aria-label]="t('text.caster-1')"
+            maxlength="30"
+          />
+        </div>
+        <div class="streamer-comms-tab__field streamer-comms-tab__field--inline">
+          <label
+            class="streamer-comms-tab__label streamer-comms-tab__label--inline"
+            for="commentator2"
+            >{{ t('text.caster-2') }}</label
+          >
+          <input
+            id="commentator2"
+            class="streamer-comms-tab__input"
+            [placeholder]="t('text.placeholder.caster-2')"
+            [ngModel]="state().commentator2"
+            (ngModelChange)="stateService.update({ commentator2: $event })"
+            [attr.aria-label]="t('text.caster-2')"
+            maxlength="30"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

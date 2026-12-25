@@ -1,0 +1,117 @@
+@use '../../../../../_design-tokens.scss' as tokens;
+
+.comm-box-tab {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-6;
+}
+
+.comm-box-tab__title {
+  margin: 0 0 tokens.$space-3 0;
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
+.comm-box-tab__section {
+  display: grid;
+  gap: tokens.$space-4;
+  margin-right: auto;
+}
+
+.comm-box-tab__field {
+  display: grid;
+  gap: tokens.$space-1;
+}
+
+.comm-box-tab__label {
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.comm-box-tab__input {
+  width: 100%;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-base;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.comm-box-tab__input:hover {
+  border-color: var(--surface-border-strong);
+}
+
+.comm-box-tab__input:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  outline: none;
+}
+
+.comm-box-tab__hint {
+  margin: 0;
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+.comm-box-tab__mode-buttons {
+  display: flex;
+  gap: tokens.$space-2;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  padding: tokens.$space-1;
+  background: var(--surface-base);
+}
+
+.comm-box-tab__mode-button {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+  padding: tokens.$space-3 tokens.$space-4;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.comm-box-tab__mode-button:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.comm-box-tab__mode-button--active {
+  background: var(--color-brand-primary) / 15%;
+  color: var(--color-brand-primary);
+}
+
+.comm-box-tab__mode-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.comm-box-tab__input-with-unit {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+}
+
+.comm-box-tab__input[type='number'] {
+  width: 80px;
+  padding: tokens.$space-3 tokens.$space-4;
+}
+
+.comm-box-tab__unit {
+  font-size: tokens.$font-size-sm;
+  color: var(--text-secondary);
+}
+
+
