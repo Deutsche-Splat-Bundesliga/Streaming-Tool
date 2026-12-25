@@ -13,11 +13,6 @@
   flex-shrink: 0;
 }
 
-/* Dialog title - removed, replaced by custom header bar */
-.settings-dialog::ng-deep .mat-mdc-dialog-title {
-  display: none;
-}
-
 .settings-dialog::ng-deep .mat-mdc-dialog-content {
   padding: 0;
   max-height: none;
