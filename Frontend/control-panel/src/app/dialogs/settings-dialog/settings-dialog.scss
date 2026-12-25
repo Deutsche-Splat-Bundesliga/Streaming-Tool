@@ -146,6 +146,11 @@
 .settings-dialog__section {
   display: grid;
   gap: tokens.$space-4;
+  margin-right: auto;
+}
+
+.branding-settings .settings-dialog__section {
+  margin-right: 0;
 }
 
 .settings-dialog__section-title {
