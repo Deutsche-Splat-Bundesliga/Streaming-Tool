@@ -39,10 +39,9 @@
 }
 
 .api-tab__field--flex {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: tokens.$space-4;
-  align-items: end;
+  display: flex;
+  flex-flow: column nowrap;
+  gap: tokens.$space-2;
 }
 
 .api-tab__label {
@@ -128,10 +127,10 @@
 }
 
 .api-tab__create-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: tokens.$space-4;
-  align-items: end;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: start;
+  gap: tokens.$space-2;
 }
 
 .api-tab__create-button {
@@ -183,6 +182,11 @@
   font-family: tokens.$font-family-mono;
   font-size: tokens.$font-size-sm;
   color: var(--text-primary);
+}
+
+.api-tab__clear-icon {
+  height: tokens.$space-6;
+  width: tokens.$space-6;
 }
 
 .api-tab__dismiss-button,
@@ -355,5 +359,3 @@
   color: var(--text-muted);
   font-size: tokens.$font-size-sm;
 }
-
-

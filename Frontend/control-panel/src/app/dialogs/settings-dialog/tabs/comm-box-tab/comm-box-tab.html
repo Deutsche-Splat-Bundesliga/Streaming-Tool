@@ -1,10 +1,10 @@
 <main *transloco="let t" class="comm-box-tab">
-  <h2 class="comm-box-tab__title">{{ t('text.show-hide-commbox') }}</h2>
+  <h2 class="dialog-title">{{ t('text.show-hide-commbox') }}</h2>
 
   <div class="comm-box-tab__section">
     <!-- Display Mode -->
-    <div class="comm-box-tab__field">
-      <label class="comm-box-tab__label">{{ t('text.comm-box-blend-mode') }}</label>
+    <div class="dialog-field">
+      <label class="dialog-label">{{ t('text.comm-box-blend-mode') }}</label>
       <div
         class="comm-box-tab__mode-buttons"
         role="radiogroup"
@@ -46,8 +46,8 @@
     <!-- Manual Mode Settings -->
     @switch (commentatorBoxTimeData().displayMode) {
       @case (commBoxDisplayMode.Manual) {
-        <div class="comm-box-tab__field">
-          <label class="comm-box-tab__label" for="hide-interval">{{ t('text.time-visible') }}</label>
+        <div class="dialog-field">
+          <label class="dialog-label" for="hide-interval">{{ t('text.time-visible') }}</label>
           <div class="comm-box-tab__input-with-unit">
             <input
               id="hide-interval"
@@ -60,12 +60,12 @@
             />
             <span class="comm-box-tab__unit">{{ t('text.seconds') }}</span>
           </div>
-          <span class="comm-box-tab__hint">{{ t('text.manual-mode-hint') }}</span>
+          <span class="dialog-hint">{{ t('text.manual-mode-hint') }}</span>
         </div>
       }
       @case (commBoxDisplayMode.Auto) {
-        <div class="comm-box-tab__field">
-          <label class="comm-box-tab__label" for="hide-interval-auto">{{ t('text.time-visible') }}</label>
+        <div class="dialog-field">
+          <label class="dialog-label" for="hide-interval-auto">{{ t('text.time-visible') }}</label>
           <div class="comm-box-tab__input-with-unit">
             <input
               id="hide-interval-auto"
@@ -78,10 +78,10 @@
             />
             <span class="comm-box-tab__unit">{{ t('text.seconds') }}</span>
           </div>
-          <span class="comm-box-tab__hint">{{ t('text.auto-visible-hint') }}</span>
+          <span class="dialog-hint">{{ t('text.auto-visible-hint') }}</span>
         </div>
-        <div class="comm-box-tab__field">
-          <label class="comm-box-tab__label" for="show-interval-auto">{{ t('text.time-hidden') }}</label>
+        <div class="dialog-field">
+          <label class="dialog-label" for="show-interval-auto">{{ t('text.time-hidden') }}</label>
           <div class="comm-box-tab__input-with-unit">
             <input
               id="show-interval-auto"
@@ -94,7 +94,7 @@
             />
             <span class="comm-box-tab__unit">{{ t('text.seconds') }}</span>
           </div>
-          <span class="comm-box-tab__hint">{{ t('text.auto-hidden-hint') }}</span>
+          <span class="dialog-hint">{{ t('text.auto-hidden-hint') }}</span>
         </div>
       }
     }

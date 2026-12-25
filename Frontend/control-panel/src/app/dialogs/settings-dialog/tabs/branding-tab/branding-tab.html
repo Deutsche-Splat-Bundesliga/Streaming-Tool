@@ -15,47 +15,47 @@
       <span id="org-name-hint" class="branding-tab__hint">{{ t('text.org-name-hint') }}</span>
     </div>
 
-    <div class="branding-tab__field">
-      <label class="branding-tab__label" for="org-short-name">{{
+    <div class="dialog-field">
+      <label class="dialog-label" for="org-short-name">{{
         t('text.organization-short-name')
       }}</label>
       <input
         id="org-short-name"
-        class="branding-tab__input"
+        class="dialog-input"
         [(ngModel)]="draft.organizationShortName"
         (ngModelChange)="markDirty()"
         maxlength="10"
         [attr.aria-describedby]="'org-short-name-hint'"
       />
-      <span id="org-short-name-hint" class="branding-tab__hint">{{
+      <span id="org-short-name-hint" class="dialog-hint">{{
         t('text.org-short-name-hint')
       }}</span>
     </div>
 
-    <div class="branding-tab__field">
-      <label class="branding-tab__label" for="tournament-name">{{
+    <div class="dialog-field">
+      <label class="dialog-label" for="tournament-name">{{
         t('text.tournament-name')
       }}</label>
       <input
         id="tournament-name"
-        class="branding-tab__input"
+        class="dialog-input"
         [(ngModel)]="draft.tournamentName"
         (ngModelChange)="markDirty()"
         maxlength="30"
         [attr.aria-describedby]="'tournament-name-hint'"
       />
-      <span id="tournament-name-hint" class="branding-tab__hint">{{
+      <span id="tournament-name-hint" class="dialog-hint">{{
         t('text.tournament-name-hint')
       }}</span>
     </div>
 
     <!-- Image Upload Fields -->
     @for (field of imageFields; track field.key) {
-      <div class="branding-tab__field">
-        <label class="branding-tab__label" [for]="field.key">{{ t(field.label) }}</label>
+      <div class="dialog-field">
+        <label class="dialog-label" [for]="field.key">{{ t(field.label) }}</label>
         <input
           [id]="field.key"
-          class="branding-tab__input"
+          class="dialog-input"
           [(ngModel)]="draft[field.key]"
           (ngModelChange)="markDirty()"
           [attr.aria-describedby]="field.key + '-hint'"
@@ -108,7 +108,7 @@
             aria-hidden="true"
           />
         </div>
-        <span [id]="field.key + '-hint'" class="branding-tab__hint">{{ t(field.hint) }}</span>
+        <span [id]="field.key + '-hint'" class="dialog-hint">{{ t(field.hint) }}</span>
       </div>
     }
 
@@ -144,8 +144,8 @@
     }
 
     <!-- Color Pickers -->
-    <div class="branding-tab__field">
-      <label class="branding-tab__label" for="primary-color">{{ t('text.primary-color') }}</label>
+    <div class="dialog-field">
+      <label class="dialog-label" for="primary-color">{{ t('text.primary-color') }}</label>
       <div class="branding-tab__color-row">
         <input
           id="primary-color"
@@ -157,8 +157,8 @@
         <span class="branding-tab__color-value">{{ draft.primaryColor }}</span>
       </div>
     </div>
-    <div class="branding-tab__field">
-      <label class="branding-tab__label" for="secondary-color">{{
+    <div class="dialog-field">
+      <label class="dialog-label" for="secondary-color">{{
         t('text.secondary-color')
       }}</label>
       <div class="branding-tab__color-row">

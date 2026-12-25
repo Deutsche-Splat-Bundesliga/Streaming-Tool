@@ -16,7 +16,6 @@
 .branding-tab__section {
   display: grid;
   gap: tokens.$space-4;
-  margin-right: auto;
 }
 
 .branding-tab__field {
@@ -67,6 +66,11 @@
   margin: 0;
   font-size: tokens.$font-size-xs;
   color: var(--text-muted);
+}
+
+input[type='color'] {
+  background-color: transparent;
+  border: none;
 }
 
 .branding-tab__preview {

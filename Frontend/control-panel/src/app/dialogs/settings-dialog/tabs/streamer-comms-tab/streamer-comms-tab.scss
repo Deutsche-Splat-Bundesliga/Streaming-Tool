@@ -47,6 +47,8 @@
 
 .streamer-comms-tab__input-group {
   display: flex;
+  padding-top: tokens.$space-3;
+  flex-flow: column nowrap;
   gap: tokens.$space-3;
 }
 
@@ -76,5 +78,3 @@
 .streamer-comms-tab__input::placeholder {
   color: var(--text-muted);
 }
-
-

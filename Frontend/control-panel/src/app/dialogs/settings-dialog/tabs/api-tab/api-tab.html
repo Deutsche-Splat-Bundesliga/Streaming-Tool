@@ -87,12 +87,24 @@
               type="button"
             >
               @if (copied()) {
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 {{ t('text.copied') }}
               } @else {
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                 </svg>
@@ -100,7 +112,11 @@
               }
             </button>
           </div>
-          <button class="api-tab__dismiss-button dialog-btn" (click)="dismissCreatedKey()" type="button">
+          <button
+            class="api-tab__dismiss-button dialog-btn"
+            (click)="dismissCreatedKey()"
+            type="button"
+          >
             {{ t('button.dismiss') }}
           </button>
         </div>
@@ -119,11 +135,19 @@
                   [class.api-tab__key-badge--readonly]="key.accessLevel === accessLevel.ReadOnly"
                   >{{ accessLevelLabel(key.accessLevel) }}</span
                 >
-                <span class="api-tab__key-date">{{ t('text.created') }} {{ key.createdAt | date: t('language.dateTimeFormat') }}</span>
+                <span class="api-tab__key-date"
+                  >{{ t('text.created') }}
+                  {{ key.createdAt | date: t('language.dateTimeFormat') }}</span
+                >
                 @if (key.lastUsedAt) {
-                  <span class="api-tab__key-date">{{ t('text.api-key-last-used') }} {{ key.lastUsedAt | date: t('language.dateTimeFormat') }}</span>
+                  <span class="api-tab__key-date"
+                    >{{ t('text.api-key-last-used') }}
+                    {{ key.lastUsedAt | date: t('language.dateTimeFormat') }}</span
+                  >
                 } @else {
-                  <span class="api-tab__key-date api-tab__key-date--unused">{{ t('text.api-key-unused') }}</span>
+                  <span class="api-tab__key-date api-tab__key-date--unused">{{
+                    t('text.api-key-unused')
+                  }}</span>
                 }
               </span>
             </div>
@@ -133,7 +157,13 @@
               [attr.aria-label]="t('text.revoke') + ': ' + key.name"
               type="button"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
                 <path d="M18 6L6 18M6 6l12 12" />
               </svg>
             </button>
@@ -148,9 +178,22 @@
     <div class="api-tab__section">
       <div class="api-tab__section-header">
         <h3 class="api-tab__section-title">{{ t('text.session-api-log') }}</h3>
-        <button class="api-tab__clear-button dialog-btn dialog-btn--danger" (click)="clearLog()" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+        <button
+          class="api-tab__clear-button dialog-btn dialog-btn--danger"
+          (click)="clearLog()"
+          type="button"
+        >
+          <svg
+            class="api-tab__clear-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+            />
           </svg>
           <span>{{ t('button.clear') }}</span>
         </button>
@@ -158,10 +201,16 @@
       <div class="api-tab__log-list" role="log" [attr.aria-label]="t('text.session-api-log')">
         @for (entry of reversedLog(); track $index) {
           <div class="api-tab__log-entry" [class.api-tab__log-entry--rejected]="entry.wasRejected">
-            <time class="api-tab__log-time" [dateTime]="entry.timestamp | date: 'ISO'">{{ entry.timestamp | date: t('language.timeFormat') }}</time>
-            <span class="api-tab__log-method" [attr.data-method]="entry.method">{{ entry.method }}</span>
+            <time class="api-tab__log-time" [dateTime]="entry.timestamp | date: 'ISO'">{{
+              entry.timestamp | date: t('language.timeFormat')
+            }}</time>
+            <span class="api-tab__log-method" [attr.data-method]="entry.method">{{
+              entry.method
+            }}</span>
             <span class="api-tab__log-path">{{ entry.path }}</span>
-            <span class="api-tab__log-status" [attr.data-status]="entry.statusCode">{{ entry.statusCode }}</span>
+            <span class="api-tab__log-status" [attr.data-status]="entry.statusCode">{{
+              entry.statusCode
+            }}</span>
             <span class="api-tab__log-source">{{ entry.source }}</span>
           </div>
         } @empty {

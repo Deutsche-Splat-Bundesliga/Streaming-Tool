@@ -1,10 +1,10 @@
 <main *transloco="let t" class="colors-tab">
-  <h2 class="colors-tab__title">{{ t('text.color-settings') }}</h2>
+  <h2 class="dialog-title">{{ t('text.color-settings') }}</h2>
 
   <div class="colors-tab__section">
     <!-- Color Lock -->
-    <div class="colors-tab__field">
-      <label class="colors-tab__toggle-label" for="color-lock">
+    <div class="dialog-field">
+      <label class="dialog-toggle-label" for="color-lock">
         <app-toggle-slider
           id="color-lock"
           class="colors-tab__toggle"
@@ -17,13 +17,13 @@
             })
           "
         />
-        <span class="colors-tab__toggle-text">{{ t('text.color-lock') }}</span>
+        <span class="dialog-toggle-text">{{ t('text.color-lock') }}</span>
       </label>
-      <p class="colors-tab__hint">{{ t('text.color-lock-hint') }}</p>
+      <p class="dialog-hint">{{ t('text.color-lock-hint') }}</p>
     </div>
 
     <!-- Color Palettes -->
-    <h3 class="colors-tab__section-title">{{ t('text.colors') }}</h3>
+    <h3 class="dialog-section-title">{{ t('text.colors') }}</h3>
     <div
       class="colors-tab__colors-container"
       role="list"
