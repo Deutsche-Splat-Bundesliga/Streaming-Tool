@@ -80,6 +80,11 @@
   stroke-width: 1.5;
   transition: transform var(--transition-fast);
   z-index: 1;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/plus.svg');
 }
 
 .dashboard__add-map:hover .dashboard__add-icon {
@@ -106,11 +111,16 @@
   color: var(--text-tertiary);
 }
 
-.dashboard__empty svg {
+.dashboard__empty-icon {
   width: 80px;
   height: 80px;
   margin-bottom: tokens.$space-4;
   opacity: 0.5;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/folder.svg');
 }
 
 .dashboard__empty-text {

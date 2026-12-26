@@ -35,9 +35,20 @@
   outline-offset: 2px;
 }
 
-.topbar__mobile-toggle svg {
+.topbar__mobile-toggle-icon {
   width: 24px;
   height: 24px;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+}
+
+.topbar__mobile-toggle-icon--close {
+  mask-image: url('/assets/misc/close-dismiss.svg');
+}
+
+.topbar__mobile-toggle-icon--menu {
+  mask-image: url('/assets/misc/menu.svg');
 }
 
 /* Responsive */
@@ -258,10 +269,14 @@
   animation: pulse 2s ease-in-out infinite;
 }
 
-.topbar__connection-warning svg {
+.topbar__connection-icon {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/connection-warning.svg');
 }
 
 /* Responsive */

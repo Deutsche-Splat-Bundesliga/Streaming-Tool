@@ -7,18 +7,7 @@
     type="button"
     aria-hidden="true"
   >
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </svg>
+    <span class="sidebar__mobile-close-icon" aria-hidden="true"></span>
   </button>
 
   <!-- Mobile Backdrop (click to close) -->
@@ -35,18 +24,7 @@
         [attr.aria-label]="t('button.next-color')"
         [disabled]="state().colorLockActive"
       >
-        <svg
-          class="sidebar__button-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-          <path d="M21 3v5h-5" />
-        </svg>
+        <span class="sidebar__button-icon sidebar__button-icon--refresh" aria-hidden="true"></span>
         {{ t('button.next-color') }}
       </button>
     </div>
@@ -131,24 +109,7 @@
         (click)="handleHideButtonClick()"
         [attr.aria-label]="t('text.hide-commbox')"
       >
-        <svg
-          class="sidebar__button-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path
-            d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"
-          />
-          <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
-          <path
-            d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"
-          />
-          <path d="m2 2 20 20" />
-        </svg>
+        <span class="sidebar__button-icon sidebar__button-icon--hide-commbox" aria-hidden="true"></span>
         {{ t('text.hide-commbox') }}
       </button>
 
@@ -159,20 +120,7 @@
         (click)="handleShowButtonClick()"
         [attr.aria-label]="t('text.show-commbox')"
       >
-        <svg
-          class="sidebar__button-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path
-            d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
-          />
-          <circle cx="12" cy="12" r="3" />
-        </svg>
+        <span class="sidebar__button-icon sidebar__button-icon--show-commbox-temp" aria-hidden="true"></span>
         {{ t('text.show-commbox') }}
       </button>
 
@@ -182,18 +130,7 @@
         (click)="handleShowTempButtonClick()"
         [attr.aria-label]="t('button.show-commbox-temp')"
       >
-        <svg
-          class="sidebar__button-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 6v6l4 2" />
-        </svg>
+        <span class="sidebar__button-icon sidebar__button-icon--show-commbox" aria-hidden="true"></span>
         {{ t('button.show-commbox-temp') }}
       </button>
     </div>
@@ -208,20 +145,7 @@
         (click)="handleSettingsButtonClick()"
         [attr.aria-label]="t('text.settings')"
       >
-        <svg
-          class="sidebar__button-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path
-            d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-          />
-          <circle cx="12" cy="12" r="3" />
-        </svg>
+        <span class="sidebar__button-icon sidebar__button-icon--settings" aria-hidden="true"></span>
         {{ t('text.settings') }}
       </button>
     </div>
@@ -237,3 +161,5 @@
     <span class="sidebar__org-name">{{ brandingService.branding().organizationShortName }}</span>
   </div>
 </div>
+
+

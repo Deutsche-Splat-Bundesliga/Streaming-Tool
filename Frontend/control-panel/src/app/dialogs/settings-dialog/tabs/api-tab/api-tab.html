@@ -86,27 +86,10 @@
             type="button"
           >
             @if (copied()) {
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+              <span class="api-tab__icon api-tab__icon--checkmark" aria-hidden="true"></span>
               {{ t('text.copied') }}
             } @else {
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-              </svg>
+              <span class="api-tab__icon api-tab__icon--document" aria-hidden="true"></span>
               {{ t('text.copy') }}
             }
           </button>
@@ -155,15 +138,7 @@
               [attr.aria-label]="t('text.revoke') + ': ' + key.name"
               type="button"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
+            <span class="api-tab__icon api-tab__icon--revoke" aria-hidden="true"></span>
             </button>
           </div>
         } @empty {
@@ -181,18 +156,7 @@
           (click)="clearLog()"
           type="button"
         >
-          <svg
-            class="api-tab__clear-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path
-              d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-            />
-          </svg>
+          <span class="api-tab__icon api-tab__icon--clear api-tab__clear-icon" aria-hidden="true"></span>
           <span>{{ t('button.clear') }}</span>
         </button>
       </div>

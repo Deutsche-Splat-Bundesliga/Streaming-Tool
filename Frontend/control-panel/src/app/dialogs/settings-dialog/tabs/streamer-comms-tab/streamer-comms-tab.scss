@@ -1,5 +1,9 @@
 @use '../../../../../_design-tokens.scss' as tokens;
 
+input {
+  width: 24rem;
+}
+
 .streamer-comms-tab {
   display: flex;
   flex-direction: column;
@@ -19,15 +23,11 @@
   margin-right: auto;
 }
 
-.streamer-comms-tab__field {
-  display: grid;
-  gap: tokens.$space-1;
-}
-
 .streamer-comms-tab__field--inline {
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: tokens.$space-3;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: start;
+  gap: tokens.$space-1;
 }
 
 .streamer-comms-tab__label--inline {

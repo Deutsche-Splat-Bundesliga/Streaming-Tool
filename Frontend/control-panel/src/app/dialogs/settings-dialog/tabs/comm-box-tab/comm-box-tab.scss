@@ -55,6 +55,18 @@
 .comm-box-tab__mode-icon {
   width: 18px;
   height: 18px;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+}
+
+.comm-box-tab__mode-icon--manual {
+  mask-image: url('/assets/misc/manual-mode.svg');
+}
+
+.comm-box-tab__mode-icon--auto {
+  mask-image: url('/assets/misc/show-commbox.svg');
 }
 
 .comm-box-tab__input {

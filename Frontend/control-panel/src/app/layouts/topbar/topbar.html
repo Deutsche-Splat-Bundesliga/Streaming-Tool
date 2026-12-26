@@ -8,13 +8,12 @@
     type="button"
     aria-hidden="true"
   >
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      @if (sidebarOpen) {
-        <path d="M18 6L6 18M6 6l12 12" />
-      } @else {
-        <path d="M3 12h18M3 6h18M3 18h18" />
-      }
-    </svg>
+    <span
+      class="topbar__mobile-toggle-icon"
+      [class.topbar__mobile-toggle-icon--close]="sidebarOpen"
+      [class.topbar__mobile-toggle-icon--menu]="!sidebarOpen"
+      aria-hidden="true"
+    ></span>
   </button>
 
   <!-- Tournament Name Section -->
@@ -163,24 +162,9 @@
   <!-- Connection Status -->
   @if (!signalrService.isConnected()) {
     <div class="topbar__connection-warning" role="alert" aria-live="polite">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M12 9v4" />
-        <path
-          d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"
-        />
-        <path d="M12 16h.01" />
-      </svg>
+      <span class="topbar__connection-icon" aria-hidden="true"></span>
       <span>{{ t('text.connection-lost') }}</span>
     </div>
   }
 </header>
+

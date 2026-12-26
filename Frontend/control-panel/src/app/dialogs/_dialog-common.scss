@@ -23,7 +23,7 @@
   outline: none;
 }
 
-.dialog-input:read-only {
+input.dialog-input:read-only {
   background: var(--surface-elevated);
   cursor: default;
 }

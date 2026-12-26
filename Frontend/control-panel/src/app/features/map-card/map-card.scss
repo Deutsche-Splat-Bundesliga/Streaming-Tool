@@ -174,6 +174,11 @@
   height: 20px;
   flex-shrink: 0;
   animation: pop-in var(--transition-fast) ease-out;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/checkmark.svg');
 }
 
 @keyframes pop-in {
@@ -258,11 +263,21 @@
   min-width: 100px;
 }
 
+.map-card__counterpick-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
 .map-card__action-icon {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
   stroke: currentColor;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/edit.svg');
 }
 
 /* Mode Image */

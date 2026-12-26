@@ -51,9 +51,13 @@
   outline-offset: 2px;
 }
 
-.sidebar__mobile-close svg {
+.sidebar__mobile-close-icon {
   width: 20px;
   height: 20px;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/close-dismiss.svg');
 }
 
 /* Mobile styles */
@@ -158,11 +162,13 @@
   @include mixins.sidebar-button;
   width: 100%;
   text-align: left;
+  display: flex;
+  flex-flow: column nowrap;
   justify-content: flex-start;
+  align-items: start;
   padding: tokens.$space-3 tokens.$space-4;
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-medium;
-  gap: tokens.$space-3;
   transition: all var(--transition-fast);
 }
 
@@ -208,6 +214,30 @@
   height: 20px;
   flex-shrink: 0;
   opacity: 0.8;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+}
+
+.sidebar__button-icon--refresh {
+  mask-image: url('/assets/misc/refresh.svg');
+}
+
+.sidebar__button-icon--hide-commbox {
+  mask-image: url('/assets/misc/hide-commbox.svg');
+}
+
+.sidebar__button-icon--show-commbox {
+  mask-image: url('/assets/misc/show-commbox.svg');
+}
+
+.sidebar__button-icon--show-commbox-temp {
+  mask-image: url('/assets/misc/show-commbox-temp.svg');
+}
+
+.sidebar__button-icon--settings {
+  mask-image: url('/assets/misc/gear.svg');
 }
 
 .sidebar__divider {

@@ -86,18 +86,7 @@
           (keydown.enter)="handleDropzoneKeydown($event)"
           (keydown.space)="handleDropzoneKeydown($event)"
         >
-          <svg
-            class="branding-tab__dropzone-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="17 8 12 3 7 8" />
-            <line x1="12" y1="3" x2="12" y2="15" />
-          </svg>
+          <span class="branding-tab__dropzone-icon" aria-hidden="true"></span>
           <span class="branding-tab__dropzone-text">{{ t('text.drop-or-choose-image') }}</span>
           <span class="branding-tab__dropzone-hint">{{ t('text.or-click-to-browse') }}</span>
           <input
@@ -114,27 +103,7 @@
 
     @if (uploading()) {
       <div class="branding-tab__uploading dialog-uploading" role="status" aria-live="polite">
-        <svg class="branding-tab__spinner" viewBox="0 0 24 24" aria-hidden="true">
-          <circle
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            stroke-width="3"
-            fill="none"
-            stroke-dasharray="30 60"
-            stroke-linecap="round"
-          >
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              from="0 12 12"
-              to="360 12 12"
-              dur="1s"
-              repeatCount="indefinite"
-            />
-          </circle>
-        </svg>
+        <span class="branding-tab__spinner" aria-hidden="true"></span>
         <span>{{ t('text.uploading-image') }}</span>
       </div>
     }
@@ -182,27 +151,7 @@
       type="button"
     >
       @if (saving()) {
-        <svg class="branding-tab__spinner" viewBox="0 0 24 24" aria-hidden="true">
-          <circle
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            stroke-width="3"
-            fill="none"
-            stroke-dasharray="30 60"
-            stroke-linecap="round"
-          >
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              from="0 12 12"
-              to="360 12 12"
-              dur="1s"
-              repeatCount="indefinite"
-            />
-          </circle>
-        </svg>
+        <span class="branding-tab__spinner" aria-hidden="true"></span>
         {{ t('button.saving') }}
       } @else {
         {{ t('button.save') }}
@@ -210,3 +159,4 @@
     </button>
   </div>
 </main>
+

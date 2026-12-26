@@ -57,8 +57,7 @@
   outline-offset: 2px;
 }
 
-.edit-menu__mode-button img,
-.edit-menu__mode-button svg {
+.edit-menu__mode-button img {
   width: 32px;
   height: 32px;
   object-fit: contain;
@@ -66,8 +65,7 @@
   transition: filter var(--transition-fast);
 }
 
-.edit-menu__mode-button:hover img,
-.edit-menu__mode-button:hover svg {
+.edit-menu__mode-button:hover img {
   filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.4));
 }
 
@@ -87,15 +85,15 @@
   }
 
   img,
-  svg {
+  .edit-menu__delete-icon {
     color: var(--color-error);
     stroke: var(--color-error);
   }
 }
 
 .edit-menu__mode-image {
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   object-fit: contain;
   filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.3));
   transition: filter var(--transition-fast);
@@ -131,9 +129,29 @@
   outline-offset: 2px;
 }
 
-.edit-menu__close svg {
-  width: 24px;
-  height: 24px;
+.edit-menu__close-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.edit-menu__delete-icon,
+.edit-menu__close-icon {
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+}
+
+.edit-menu__delete-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  mask-image: url('/assets/misc/delete.svg');
+}
+
+.edit-menu__close-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  mask-image: url('/assets/misc/close-dismiss.svg');
 }
 
 /* Responsive Breakpoints */
@@ -156,10 +174,9 @@
   }
 
   .edit-menu__mode-button img,
-  .edit-menu__mode-button svg,
   .edit-menu__mode-image {
-    width: 24px;
-    height: 24px;
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .edit-menu__close {

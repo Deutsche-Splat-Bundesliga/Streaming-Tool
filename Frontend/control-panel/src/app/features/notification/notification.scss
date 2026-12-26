@@ -164,9 +164,19 @@
   cursor: not-allowed;
 }
 
-.btn-dismiss-notification svg {
+.btn-dismiss-notification .notification-dismiss-icon {
   width: 16px;
   height: 16px;
+}
+
+.notification-dismiss-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/close-dismiss.svg');
 }
 
 .btn-dismiss-notification.hidden {

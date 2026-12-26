@@ -83,6 +83,11 @@ input[type='color'] {
   width: 32px;
   height: 32px;
   opacity: 0.7;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/upload.svg');
 }
 
 .branding-tab__dropzone-text {
@@ -179,4 +184,9 @@ input[type='color'] {
 .branding-tab__spinner {
   width: 20px;
   height: 20px;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/spinner.svg');
 }

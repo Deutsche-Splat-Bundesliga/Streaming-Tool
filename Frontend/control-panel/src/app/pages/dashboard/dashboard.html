@@ -5,16 +5,7 @@
     [attr.aria-label]="t('text.add-map')"
     type="button"
   >
-    <svg
-      class="dashboard__add-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      aria-hidden="true"
-    >
-      <path d="M12 5v14M5 12h14" />
-    </svg>
+    <span class="dashboard__add-icon" aria-hidden="true"></span>
     <span class="dashboard__add-text">{{ t('text.add-map') }}</span>
   </button>
 
@@ -24,16 +15,7 @@
 
   @if (state().maps.length === 0) {
     <div class="dashboard__empty" aria-live="polite">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        aria-hidden="true"
-      >
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <path d="M9 12h6M12 9v6" />
-      </svg>
+      <span class="dashboard__empty-icon" aria-hidden="true"></span>
       <p class="dashboard__empty-text">{{ t('text.no-maps-yet') }}</p>
       <p class="dashboard__empty-hint">{{ t('text.click-to-add-map') }}</p>
     </div>

@@ -1,7 +1,7 @@
 @use '../../../../../_design-tokens.scss' as tokens;
 
 input {
-  width: 20rem;
+  width: 24rem;
 }
 
 .access-key-field,
@@ -127,6 +127,31 @@ select {
 .api-tab__clear-icon {
   height: tokens.$space-6;
   width: tokens.$space-6;
+}
+
+.api-tab__icon {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+}
+
+.api-tab__icon--checkmark {
+  mask-image: url('/assets/misc/checkmark.svg');
+}
+
+.api-tab__icon--document {
+  mask-image: url('/assets/misc/document.svg');
+}
+
+.api-tab__icon--revoke {
+  mask-image: url('/assets/misc/close-dismiss.svg');
+}
+
+.api-tab__icon--clear {
+  mask-image: url('/assets/misc/delete.svg');
 }
 
 .api-tab__dismiss-button,
