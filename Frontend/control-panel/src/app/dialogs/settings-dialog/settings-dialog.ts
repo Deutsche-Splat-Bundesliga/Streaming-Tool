@@ -8,7 +8,6 @@ import { TournamentTab } from './tabs/tournament-tab/tournament-tab.component';
 import { StreamerCommsTab } from './tabs/streamer-comms-tab/streamer-comms-tab.component';
 import { CommBoxTab } from './tabs/comm-box-tab/comm-box-tab.component';
 import { BrandingTab } from './tabs/branding-tab/branding-tab.component';
-import { ColorsTab } from './tabs/colors-tab/colors-tab.component';
 import { SocialsTab } from './tabs/socials-tab/socials-tab.component';
 
 type SettingsCategory =
@@ -42,7 +41,6 @@ interface SettingsCategoryInfo {
     StreamerCommsTab,
     CommBoxTab,
     BrandingTab,
-    ColorsTab,
     SocialsTab,
   ],
   templateUrl: './settings-dialog.html',
@@ -68,7 +66,6 @@ export class SettingsDialog {
     { id: 'streamer-comms', labelKey: 'text.commentator-settings' },
     { id: 'comm-box', labelKey: 'text.show-hide-commbox' },
     { id: 'branding', labelKey: 'text.branding' },
-    { id: 'colors', labelKey: 'text.color-settings' },
     { id: 'socials', labelKey: 'text.socials' },
   ];
 
