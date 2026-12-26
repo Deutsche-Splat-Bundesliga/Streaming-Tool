@@ -11,7 +11,7 @@
   "text.hide-commbox": "Hide",
   "text.show-hide-commbox": "{{text.show-commbox}} / {{text.hide-commbox}}\n{{text.commentator-box}}",
   "text.other-settings": "Other {{text.settings}}",
-  "text.color-settings": "Color {{text.settings}}",
+  "text.color-settings": "Colors",
   "text.color-lock": "Color Lock",
   "text.color-lock-hint": "When enabled, team colors are locked to the selected palette",
   "text.streamer": "Streamer",
