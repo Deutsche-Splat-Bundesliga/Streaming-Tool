@@ -19,13 +19,22 @@
     <div class="sidebar__controls">
       <button
         class="sidebar__button"
-        matTooltip="{{ state().colorLockActive ? t('text.color-lock-tooltip') : 'Debug' }}"
         (click)="handleNextColorButtonClick()"
         [attr.aria-label]="t('button.next-color')"
         [disabled]="state().colorLockActive"
       >
         <span class="sidebar__button-icon sidebar__button-icon--refresh" aria-hidden="true"></span>
         {{ t('button.next-color') }}
+      </button>
+
+      <button
+        class="sidebar__button"
+        (click)="handleColorSettingsButtonClick()"
+        [attr.aria-label]="t('text.color-settings')"
+        [disabled]="state().colorLockActive"
+      >
+        <span class="sidebar__button-icon sidebar__button-icon--colors" aria-hidden="true"></span>
+        {{ t('text.color-settings') }}
       </button>
     </div>
   </section>
@@ -109,7 +118,10 @@
         (click)="handleHideButtonClick()"
         [attr.aria-label]="t('text.hide-commbox')"
       >
-        <span class="sidebar__button-icon sidebar__button-icon--hide-commbox" aria-hidden="true"></span>
+        <span
+          class="sidebar__button-icon sidebar__button-icon--hide-commbox"
+          aria-hidden="true"
+        ></span>
         {{ t('text.hide-commbox') }}
       </button>
 
@@ -120,7 +132,10 @@
         (click)="handleShowButtonClick()"
         [attr.aria-label]="t('text.show-commbox')"
       >
-        <span class="sidebar__button-icon sidebar__button-icon--show-commbox-temp" aria-hidden="true"></span>
+        <span
+          class="sidebar__button-icon sidebar__button-icon--show-commbox-temp"
+          aria-hidden="true"
+        ></span>
         {{ t('text.show-commbox') }}
       </button>
 
@@ -130,7 +145,10 @@
         (click)="handleShowTempButtonClick()"
         [attr.aria-label]="t('button.show-commbox-temp')"
       >
-        <span class="sidebar__button-icon sidebar__button-icon--show-commbox" aria-hidden="true"></span>
+        <span
+          class="sidebar__button-icon sidebar__button-icon--show-commbox"
+          aria-hidden="true"
+        ></span>
         {{ t('button.show-commbox-temp') }}
       </button>
     </div>
@@ -161,5 +179,3 @@
     <span class="sidebar__org-name">{{ brandingService.branding().organizationShortName }}</span>
   </div>
 </div>
-
-

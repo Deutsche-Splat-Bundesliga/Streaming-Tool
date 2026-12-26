@@ -28,6 +28,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { BrandingService } from '../../services/branding';
 import { NotificationManager } from '../../services/notification-manager';
 import { NotificationType } from '../../enums/notification-type';
+import { ChangeColorsDialog } from '../../dialogs/change-colors-dialog/change-colors-dialog';
 
 @Component({
   selector: 'app-sidebar',
@@ -128,6 +129,15 @@ export class Sidebar implements OnInit, OnDestroy {
   }
 
   /**
+   * Handle click event for color settings button that opens the dialog
+   */
+  handleColorSettingsButtonClick(): void {
+    this._dialog.closeAll();
+    this._log.trace('Opening dialog for colors settings');
+    this._dialog.open(ChangeColorsDialog, { panelClass: 'color-settings-dialog' });
+  }
+
+  /**
    * Handle click event for settings button that opens the unified settings dialog
    */
   handleSettingsButtonClick(): void {
@@ -135,13 +145,6 @@ export class Sidebar implements OnInit, OnDestroy {
     this._log.trace('Opening unified settings dialog (general)');
     const ref = this._dialog.open(SettingsDialog, { panelClass: 'settings-dialog' });
     ref.componentInstance.initialCategory = 'general';
-  }
-
-  handleBrandingSettingsButtonClick(): void {
-    this._dialog.closeAll();
-    this._log.trace('Opening unified settings dialog (branding)');
-    const ref = this._dialog.open(SettingsDialog, { panelClass: 'settings-dialog' });
-    ref.componentInstance.initialCategory = 'branding';
   }
 
   /**

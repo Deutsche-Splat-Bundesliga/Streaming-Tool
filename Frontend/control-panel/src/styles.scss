@@ -331,3 +331,7 @@ a {
     --focus-ring: var(--text-primary);
   }
 }
+
+.color-settings-dialog .mat-mdc-dialog-surface {
+  width: 0;
+}
