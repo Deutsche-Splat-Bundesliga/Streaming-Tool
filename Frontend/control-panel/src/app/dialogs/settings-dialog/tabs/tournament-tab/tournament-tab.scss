@@ -28,6 +28,17 @@
   background: var(--surface-base);
 }
 
+.tournament-tab__field {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: start;
+  gap: tokens.$space-1;
+}
+
+.tournament-mode-field {
+  margin-right: auto;
+}
+
 .tournament-tab__mode-button {
   display: flex;
   flex-direction: column;
@@ -118,5 +129,3 @@
   white-space: nowrap;
   border: 0;
 }
-
-

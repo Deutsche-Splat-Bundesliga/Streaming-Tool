@@ -2,8 +2,8 @@
 @use '../../../_design-tokens.scss' as tokens;
 
 .api-settings-dialog {
-  min-width: 560px;
-  max-width: 800px;
+  min-width: 35rem;
+  max-width: 50rem;
   max-height: 90vh;
 }
 
@@ -59,7 +59,7 @@
   font-family: inherit;
   color: var(--text-primary);
   background: var(--surface-base);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   transition: all var(--transition-fast);
   padding-right: tokens.$space-10;
@@ -76,34 +76,34 @@
 
 .api-settings-dialog__select:focus {
   border-color: var(--color-brand-primary);
-  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  box-shadow: 0 0 0 0.1875rem var(--color-brand-primary) / 20%;
   outline: none;
 }
 
 .api-settings-dialog__create-button {
-  height: 44px;
+  height: 2.75rem;
   padding: 0 tokens.$space-5;
   white-space: nowrap;
 }
 
 .api-settings-dialog__copy-button {
-  height: 40px;
+  height: 2.5rem;
   padding: 0 tokens.$space-4;
   white-space: nowrap;
 }
 
 .api-settings-dialog__copy-button svg {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 
 .api-settings-dialog__revoke-button svg {
-  width: 20px;
-  height: 20px;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .api-settings-dialog__close-button {
-  min-width: 100px;
+  min-width: 6.25rem;
 }
 
 /* Created Key */
@@ -122,7 +122,7 @@
   font-size: tokens.$font-size-sm;
   color: var(--text-primary);
   background: var(--surface-base);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   overflow-x: auto;
   white-space: nowrap;
@@ -132,7 +132,7 @@
 .api-settings-dialog__keys-list {
   display: grid;
   gap: tokens.$space-3;
-  max-height: 300px;
+  max-height: 18.75rem;
   overflow-y: auto;
 }
 
@@ -143,7 +143,7 @@
   gap: tokens.$space-4;
   padding: tokens.$space-3 tokens.$space-4;
   background: var(--surface-base);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
 }
 
@@ -181,7 +181,7 @@
 .api-settings-dialog__key-prefix {
   font-family: tokens.$font-family-mono;
   background: var(--surface-elevated);
-  padding: 2px tokens.$space-2;
+  padding: 0.125rem tokens.$space-2;
   border-radius: var(--radius-sm);
 }
 
@@ -198,7 +198,7 @@
 .api-settings-dialog__log-list {
   display: grid;
   gap: tokens.$space-1;
-  max-height: 300px;
+  max-height: 18.75rem;
   overflow-y: auto;
   font-family: tokens.$font-family-mono;
   font-size: tokens.$font-size-xs;
@@ -206,11 +206,11 @@
 
 .api-settings-dialog__log-entry {
   display: grid;
-  grid-template-columns: 70px 70px 1fr 60px 100px;
+  grid-template-columns: 4.375rem 4.375rem 1fr 3.75rem 6.25rem;
   gap: tokens.$space-3;
   padding: tokens.$space-2 tokens.$space-3;
   background: var(--surface-base);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-md);
   align-items: center;
 }
@@ -229,8 +229,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 60px;
-  height: 20px;
+  min-width: 3.75rem;
+  height: 1.25rem;
   padding: 0 tokens.$space-2;
   font-size: tokens.$font-size-xs;
   font-weight: tokens.$font-weight-bold;
@@ -266,8 +266,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 50px;
-  height: 22px;
+  min-width: 3.125rem;
+  height: 1.375rem;
   padding: 0 tokens.$space-2;
   font-size: tokens.$font-size-xs;
   font-weight: tokens.$font-weight-semibold;
@@ -313,7 +313,7 @@
   }
 
   .api-settings-dialog__log-entry {
-    grid-template-columns: 60px 60px 1fr;
+    grid-template-columns: 3.75rem 3.75rem 1fr;
     grid-template-rows: auto auto;
     grid-template-areas:
       'time method path'

@@ -3,7 +3,7 @@
 
   <div class="tournament-tab__section">
     <!-- Tournament Format -->
-    <div class="tournament-tab__field">
+    <div class="tournament-tab__field tournament-mode-field">
       <label class="dialog-label">{{ t('text.tourney-format') }}</label>
       <div
         class="tournament-tab__mode-buttons"
@@ -19,7 +19,9 @@
           type="button"
         >
           <span>{{ t('button.standard') }}</span>
-          <span class="tournament-tab__mode-button__desc">{{ t('text.standard-format-desc') }}</span>
+          <span class="tournament-tab__mode-button__desc">{{
+            t('text.standard-format-desc')
+          }}</span>
         </button>
         <button
           class="tournament-tab__mode-button"
@@ -53,11 +55,17 @@
   <!-- Import / Export -->
   <div class="tournament-tab__actions">
     <button class="tournament-tab__action-button" (click)="exportSetData()" type="button">
-      <span class="tournament-tab__action-icon tournament-tab__action-icon--download" aria-hidden="true"></span>
+      <span
+        class="tournament-tab__action-icon tournament-tab__action-icon--download"
+        aria-hidden="true"
+      ></span>
       <span>{{ t('button.export-to-json') }}</span>
     </button>
     <label class="tournament-tab__action-button" for="file-upload-input" type="button">
-      <span class="tournament-tab__action-icon tournament-tab__action-icon--upload" aria-hidden="true"></span>
+      <span
+        class="tournament-tab__action-icon tournament-tab__action-icon--upload"
+        aria-hidden="true"
+      ></span>
       <span>{{ t('button.import-from-json') }}</span>
     </label>
     <input
@@ -70,4 +78,3 @@
     />
   </div>
 </main>
-

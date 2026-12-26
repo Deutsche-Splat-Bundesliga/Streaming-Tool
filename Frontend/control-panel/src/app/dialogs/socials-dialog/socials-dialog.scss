@@ -2,8 +2,8 @@
 @use '../../../_design-tokens.scss' as tokens;
 
 .socials-dialog {
-  min-width: 380px;
-  max-width: 480px;
+  min-width: 23.75rem;
+  max-width: 30rem;
 }
 
 .socials-dialog__form {
@@ -48,7 +48,7 @@
   font-family: inherit;
   color: var(--text-primary);
   background: var(--surface-base);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   transition: all var(--transition-fast);
 }

@@ -8,12 +8,12 @@
   --mdc-dialog-container-shape: var(--radius-2xl);
   --mdc-dialog-container-shadow: var(--shadow-xl);
   --mdc-dialog-scrim-color: rgb(0 0 0 / 0.7);
-  --mdc-dialog-max-width: 640px;
-  --mdc-dialog-min-width: 280px;
+  --mdc-dialog-max-width: 40rem;
+  --mdc-dialog-min-width: 17.5rem;
 
   .mat-mdc-dialog-surface {
     padding: 0;
-    border: 1px solid var(--surface-border);
+    border: 0.0625rem solid var(--surface-border);
     background: var(--surface-elevated);
     display: flex;
     flex-direction: column;
@@ -26,7 +26,7 @@
   font-size: tokens.$font-size-xl;
   font-weight: tokens.$font-weight-semibold;
   color: var(--text-primary);
-  border-bottom: 1px solid var(--surface-border);
+  border-bottom: 0.0625rem solid var(--surface-border);
   margin: 0;
   flex-shrink: 0;
 }
@@ -45,7 +45,7 @@
   flex-wrap: wrap;
   gap: tokens.$space-3;
   padding: tokens.$space-4 tokens.$space-6 tokens.$space-5;
-  border-top: 1px solid var(--surface-border);
+  border-top: 0.0625rem solid var(--surface-border);
   justify-content: flex-end;
   flex-shrink: 0;
 }

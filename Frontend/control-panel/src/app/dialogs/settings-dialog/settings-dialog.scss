@@ -7,7 +7,7 @@
   height: 90vh;
   max-height: 90vh;
   background: var(--surface-elevated);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-2xl);
   overflow: hidden;
   flex-shrink: 0;
@@ -46,8 +46,8 @@
 .settings-dialog__nav {
   display: flex;
   flex-direction: column;
-  width: 220px;
-  border-right: 1px solid var(--surface-border);
+  width: 13.75rem;
+  border-right: 0.0625rem solid var(--surface-border);
   background: var(--surface-base);
   flex-shrink: 0;
 }
@@ -72,7 +72,7 @@
   color: var(--text-tertiary);
   cursor: pointer;
   transition: all var(--transition-fast);
-  border: 1px solid transparent;
+  border: 0.0625rem solid transparent;
   margin: 0 tokens.$space-1;
 }
 
@@ -89,8 +89,8 @@
 }
 
 .settings-dialog__nav-item-icon {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   flex-shrink: 0;
   display: inline-block;
   mask-repeat: no-repeat;
@@ -145,7 +145,7 @@
   justify-content: flex-end;
   gap: tokens.$space-3;
   padding: tokens.$space-4 tokens.$space-6;
-  border-top: 1px solid var(--surface-border);
+  border-top: 0.0625rem solid var(--surface-border);
   flex-shrink: 0;
   background: var(--surface-base);
 }
@@ -156,7 +156,7 @@
   padding: 0 tokens.$space-5;
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-semibold;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   background: var(--surface-base);
   color: var(--text-primary);
@@ -203,7 +203,7 @@
 }
 
 /* Responsive */
-@media (max-width: 700px) {
+@media (max-width: 43.75rem) {
   .settings-dialog {
     width: 100vw;
     height: 100vh;
@@ -213,7 +213,7 @@
   }
 
   .settings-dialog__nav {
-    width: 72px;
+      width: 4.5rem;
     padding-top: tokens.$space-1;
   }
 

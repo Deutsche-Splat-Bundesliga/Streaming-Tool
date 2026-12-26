@@ -23,7 +23,7 @@
   flex: 1;
   gap: tokens.$space-2;
   padding: tokens.$space-4 tokens.$space-3;
-  border: 2px solid var(--surface-border);
+  border: 0.125rem solid var(--surface-border);
   border-radius: var(--radius-xl);
   background: var(--surface-base);
   color: var(--text-secondary);
@@ -40,8 +40,8 @@
 }
 
 .comm-box-settings-dialog__mode-button:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
 }
 
 .comm-box-settings-dialog__mode-button--active {
@@ -55,8 +55,8 @@
 }
 
 .comm-box-settings-dialog__mode-icon {
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   stroke: currentColor;
 }
 
@@ -74,7 +74,7 @@
   font-variant-numeric: tabular-nums;
   color: var(--text-primary);
   background: var(--surface-base);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   transition: all var(--transition-fast);
 }
@@ -85,7 +85,7 @@
 
 .comm-box-settings-dialog__input:focus {
   border-color: var(--color-brand-primary);
-  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  box-shadow: 0 0 0 0.1875rem var(--color-brand-primary) / 20%;
   outline: none;
 }
 
