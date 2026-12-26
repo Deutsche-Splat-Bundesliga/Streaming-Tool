@@ -32,6 +32,14 @@
   color: var(--text-muted);
 }
 
+/* Dialog title */
+.dialog-title {
+  margin: 0 0 tokens.$space-3 0;
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
 /* Dialog label */
 .dialog-label {
   font-size: tokens.$font-size-sm;
@@ -39,6 +47,12 @@
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+/* Dialog field */
+.dialog-field {
+  display: grid;
+  gap: tokens.$space-1;
 }
 
 /* Dialog hint */

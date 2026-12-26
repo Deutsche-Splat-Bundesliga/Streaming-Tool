@@ -4,8 +4,8 @@
   <div class="api-tab__api-section">
     <!-- Authentication -->
     <div class="api-tab__section">
-      <h3 class="api-tab__section-title">{{ t('text.api-authentication') }}</h3>
-      <div class="api-tab__field">
+      <h3 class="dialog-section-title">{{ t('text.api-authentication') }}</h3>
+      <div class="dialog-field">
         <label class="api-tab__toggle-label" for="allow-unauthenticated">
           <app-toggle-slider
             id="allow-unauthenticated"
@@ -18,11 +18,11 @@
         </label>
       </div>
       @if (apiService.settings().allowUnauthenticatedRequests) {
-        <p class="api-tab__hint api-tab__hint--info" role="note">
+        <p class="dialog-hint api-tab__hint--info" role="note">
           {{ t('text.api-key-hint-unauthenticated') }}
         </p>
       } @else {
-        <p class="api-tab__hint api-tab__hint--warning" role="note">
+        <p class="dialog-hint api-tab__hint--warning" role="note">
           {{ t('text.api-key-hint-authenticated') }}
         </p>
       }
@@ -30,14 +30,14 @@
 
     <!-- API Keys -->
     <div class="api-tab__section">
-      <h3 class="api-tab__section-title">{{ t('text.api-keys') }}</h3>
+      <h3 class="dialog-section-title">{{ t('text.api-keys') }}</h3>
 
       <div class="api-tab__create-row">
-        <div class="api-tab__field api-tab__field--flex">
-          <label class="api-tab__label" for="key-name">{{ t('text.api-key-name') }}</label>
+        <div class="dialog-field api-tab__field--flex">
+          <label class="dialog-label" for="key-name">{{ t('text.api-key-name') }}</label>
           <input
             id="key-name"
-            class="api-tab__input"
+            class="dialog-input"
             [placeholder]="t('input.placeholder.api-key-name')"
             [ngModel]="newKeyName()"
             (ngModelChange)="newKeyName.set($event)"
@@ -45,11 +45,11 @@
             [attr.aria-label]="t('text.api-key-name')"
           />
         </div>
-        <div class="api-tab__field api-tab__field--flex">
-          <label class="api-tab__label" for="key-access-level">{{ t('text.access-level') }}</label>
+        <div class="dialog-field api-tab__field--flex access-key-field">
+          <label class="dialog-label" for="key-access-level">{{ t('text.access-level') }}</label>
           <select
             id="key-access-level"
-            class="api-tab__select"
+            class="dialog-input"
             [ngModel]="newKeyAccessLevel()"
             (ngModelChange)="newKeyAccessLevel.set($event)"
             [attr.aria-label]="t('text.access-level')"
@@ -78,40 +78,38 @@
           <p class="api-tab__created-hint dialog-success-hint">
             {{ t('text.api-key-created-hint') }}
           </p>
-          <div class="api-tab__key-display">
-            <code class="api-tab__key-code">{{ created.key }}</code>
-            <button
-              class="api-tab__copy-button dialog-btn dialog-btn--primary"
-              (click)="copyCreatedKey()"
-              [attr.aria-label]="copied() ? t('text.copied') : t('text.copy')"
-              type="button"
-            >
-              @if (copied()) {
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                {{ t('text.copied') }}
-              } @else {
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                {{ t('text.copy') }}
-              }
-            </button>
-          </div>
+          <code class="api-tab__key-code">{{ created.key }}</code>
+          <button
+            class="api-tab__copy-button dialog-btn dialog-btn--primary"
+            (click)="copyCreatedKey()"
+            [attr.aria-label]="copied() ? t('text.copied') : t('text.copy')"
+            type="button"
+          >
+            @if (copied()) {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              {{ t('text.copied') }}
+            } @else {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              {{ t('text.copy') }}
+            }
+          </button>
           <button
             class="api-tab__dismiss-button dialog-btn"
             (click)="dismissCreatedKey()"
@@ -177,7 +175,7 @@
     <!-- API Log -->
     <div class="api-tab__section">
       <div class="api-tab__section-header">
-        <h3 class="api-tab__section-title">{{ t('text.session-api-log') }}</h3>
+        <h3 class="dialog-section-title">{{ t('text.session-api-log') }}</h3>
         <button
           class="api-tab__clear-button dialog-btn dialog-btn--danger"
           (click)="clearLog()"

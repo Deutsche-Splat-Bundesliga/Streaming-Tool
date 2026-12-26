@@ -3,16 +3,16 @@
 
   <div class="branding-tab__section">
     <!-- Text Fields -->
-    <div class="branding-tab__field">
-      <label class="branding-tab__label" for="org-name">{{ t('text.organization-name') }}</label>
+    <div class="dialog-field">
+      <label class="dialog-label" for="org-name">{{ t('text.organization-name') }}</label>
       <input
         id="org-name"
-        class="branding-tab__input"
+        class="dialog-input"
         [(ngModel)]="draft.organizationName"
         (ngModelChange)="markDirty()"
         [attr.aria-describedby]="'org-name-hint'"
       />
-      <span id="org-name-hint" class="branding-tab__hint">{{ t('text.org-name-hint') }}</span>
+      <span id="org-name-hint" class="dialog-hint">{{ t('text.org-name-hint') }}</span>
     </div>
 
     <div class="dialog-field">

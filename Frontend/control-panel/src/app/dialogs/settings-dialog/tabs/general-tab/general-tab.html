@@ -3,11 +3,11 @@
   <p class="general-tab__subtitle">{{ t('text.language') }}</p>
 
   <div class="general-tab__section">
-    <div class="general-tab__field">
-      <label class="general-tab__label" for="language">{{ t('text.language') }}</label>
+    <div class="dialog-field">
+      <label class="dialog-label" for="language">{{ t('text.language') }}</label>
       <select
         id="language"
-        class="general-tab__select"
+        class="dialog-input"
         [ngModel]="currentLanguage"
         (ngModelChange)="onLanguageChange($event)"
         [attr.aria-label]="t('text.language')"

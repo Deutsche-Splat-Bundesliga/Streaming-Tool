@@ -4,7 +4,7 @@
   <div class="tournament-tab__section">
     <!-- Tournament Format -->
     <div class="tournament-tab__field">
-      <label class="tournament-tab__label">{{ t('text.tourney-format') }}</label>
+      <label class="dialog-label">{{ t('text.tourney-format') }}</label>
       <div
         class="tournament-tab__mode-buttons"
         role="radiogroup"
@@ -37,16 +37,16 @@
 
     <!-- Start Time -->
     <div class="tournament-tab__field">
-      <label class="tournament-tab__label" for="start-time">{{ t('text.start-time') }}</label>
+      <label class="dialog-label" for="start-time">{{ t('text.start-time') }}</label>
       <input
         id="start-time"
-        class="tournament-tab__input"
+        class="dialog-input"
         type="datetime-local"
         [ngModel]="state().startTime"
         (ngModelChange)="stateService.update({ startTime: $event })"
         [attr.aria-label]="t('text.start-time')"
       />
-      <span class="tournament-tab__hint">{{ t('text.start-time-hint') }}</span>
+      <span class="dialog-hint">{{ t('text.start-time-hint') }}</span>
     </div>
   </div>
 

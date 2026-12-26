@@ -30,14 +30,6 @@
   gap: tokens.$space-3;
 }
 
-.streamer-comms-tab__label {
-  font-size: tokens.$font-size-sm;
-  font-weight: tokens.$font-weight-semibold;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
 .streamer-comms-tab__label--inline {
   text-transform: none;
   font-size: tokens.$font-size-base;
@@ -50,31 +42,4 @@
   padding-top: tokens.$space-3;
   flex-flow: column nowrap;
   gap: tokens.$space-3;
-}
-
-.streamer-comms-tab__input {
-  width: 100%;
-  padding: tokens.$space-3 tokens.$space-4;
-  font-size: tokens.$font-size-base;
-  font-family: inherit;
-  color: var(--text-primary);
-  background: var(--surface-base);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-lg);
-  transition: all var(--transition-fast);
-  min-width: 0;
-}
-
-.streamer-comms-tab__input:hover {
-  border-color: var(--surface-border-strong);
-}
-
-.streamer-comms-tab__input:focus {
-  border-color: var(--color-brand-primary);
-  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
-  outline: none;
-}
-
-.streamer-comms-tab__input::placeholder {
-  color: var(--text-muted);
 }

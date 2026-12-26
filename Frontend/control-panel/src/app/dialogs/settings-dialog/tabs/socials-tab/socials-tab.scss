@@ -19,19 +19,6 @@
   margin-right: auto;
 }
 
-.socials-tab__field {
-  display: grid;
-  gap: tokens.$space-1;
-}
-
-.socials-tab__label {
-  font-size: tokens.$font-size-sm;
-  font-weight: tokens.$font-weight-semibold;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
 .socials-tab__input-wrapper {
   position: relative;
   display: flex;
@@ -85,11 +72,3 @@
 .socials-tab__input::placeholder {
   color: var(--text-muted);
 }
-
-.socials-tab__hint {
-  margin: 0;
-  font-size: tokens.$font-size-xs;
-  color: var(--text-muted);
-}
-
-
