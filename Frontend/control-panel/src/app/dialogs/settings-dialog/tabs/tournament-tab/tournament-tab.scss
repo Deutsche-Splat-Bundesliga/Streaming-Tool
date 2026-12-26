@@ -22,7 +22,7 @@
 .tournament-tab__mode-buttons {
   display: flex;
   gap: tokens.$space-2;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   padding: tokens.$space-1;
   background: var(--surface-base);
@@ -83,11 +83,11 @@
   display: inline-flex;
   align-items: center;
   gap: tokens.$space-2;
-  height: 40px;
+  height: 2.5rem;
   padding: 0 tokens.$space-4;
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-semibold;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -102,8 +102,8 @@
 }
 
 .tournament-tab__action-icon {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   display: inline-block;
   mask-repeat: no-repeat;
   mask-size: contain;
@@ -120,10 +120,10 @@
 
 .tournament-tab__file-input {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
   padding: 0;
-  margin: -1px;
+  margin: -0.0625rem;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;

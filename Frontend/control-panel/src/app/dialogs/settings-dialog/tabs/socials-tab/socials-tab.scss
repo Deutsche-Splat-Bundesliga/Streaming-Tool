@@ -42,7 +42,7 @@
   font-family: inherit;
   color: var(--text-primary);
   background: var(--surface-base);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   transition: all var(--transition-fast);
 }
@@ -65,7 +65,7 @@
 
 .socials-tab__input:focus {
   border-color: var(--color-brand-primary);
-  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  box-shadow: 0 0 0 0.1875rem var(--color-brand-primary) / 20%;
   outline: none;
 }
 

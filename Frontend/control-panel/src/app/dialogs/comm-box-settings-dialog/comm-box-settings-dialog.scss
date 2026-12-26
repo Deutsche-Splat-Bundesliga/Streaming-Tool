@@ -102,11 +102,11 @@
 }
 
 .comm-box-settings-dialog__action-button {
-  min-width: 100px;
+  min-width: 6.25rem;
 }
 
 /* Responsive */
-@media (max-width: 480px) {
+@media (max-width: 30rem) {
   .comm-box-settings-dialog {
     min-width: 100%;
     max-width: 100%;

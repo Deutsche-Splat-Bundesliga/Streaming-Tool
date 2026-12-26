@@ -2,8 +2,8 @@
 @use '../../../_design-tokens.scss' as tokens;
 
 .tourney-settings-dialog {
-  min-width: 420px;
-  max-width: 560px;
+  min-width: 26.25rem;
+  max-width: 35rem;
 }
 
 .tourney-settings-dialog__form {
@@ -40,7 +40,7 @@
   height: auto;
   padding: tokens.$space-3 tokens.$space-4;
   white-space: normal;
-  border: 2px solid var(--surface-border);
+  border: 0.125rem solid var(--surface-border);
   border-radius: var(--radius-xl);
   background: var(--surface-base);
   color: var(--text-secondary);
@@ -55,8 +55,8 @@
 }
 
 .tourney-settings-dialog__format-button:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
 }
 
 .tourney-settings-dialog__format-button--active {
@@ -70,8 +70,8 @@
 }
 
 .tourney-settings-dialog__format-icon {
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   stroke: currentColor;
   opacity: 0.8;
 }
@@ -105,8 +105,8 @@
 }
 
 .tourney-settings-dialog__action-button:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
 }
 
 .tourney-settings-dialog__action-button--export:hover {
@@ -120,17 +120,17 @@
 }
 
 .tourney-settings-dialog__action-icon {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   stroke: currentColor;
 }
 
 .tourney-settings-dialog__close-button {
-  min-width: 100px;
+  min-width: 6.25rem;
 }
 
 /* Responsive */
-@media (max-width: 480px) {
+@media (max-width: 30rem) {
   .tourney-settings-dialog {
     min-width: 100%;
     max-width: 100%;

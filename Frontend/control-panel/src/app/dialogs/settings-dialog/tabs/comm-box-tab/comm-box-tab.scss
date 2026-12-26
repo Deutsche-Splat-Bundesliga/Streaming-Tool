@@ -22,7 +22,7 @@
 .comm-box-tab__mode-buttons {
   display: flex;
   gap: tokens.$space-2;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   padding: tokens.$space-1;
   background: var(--surface-base);
@@ -53,8 +53,8 @@
 }
 
 .comm-box-tab__mode-icon {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   display: inline-block;
   mask-repeat: no-repeat;
   mask-size: contain;
@@ -76,7 +76,7 @@
   font-family: inherit;
   color: var(--text-primary);
   background: var(--surface-base);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   transition: all var(--transition-fast);
 }
@@ -87,7 +87,7 @@
 
 .comm-box-tab__input:focus {
   border-color: var(--color-brand-primary);
-  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  box-shadow: 0 0 0 0.1875rem var(--color-brand-primary) / 20%;
   outline: none;
 }
 
@@ -98,7 +98,7 @@
 }
 
 .comm-box-tab__input[type='number'] {
-  width: 80px;
+  width: 5rem;
   padding: tokens.$space-3 tokens.$space-4;
 }
 

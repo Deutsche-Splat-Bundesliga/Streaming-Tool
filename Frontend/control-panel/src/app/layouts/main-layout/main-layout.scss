@@ -24,7 +24,7 @@
 }
 
 // Responsive: collapse sidebar on small screens
-@media (max-width: 1024px) {
+@media (max-width: 64rem) {
   .layout {
     grid-template-columns: auto 1fr;
   }

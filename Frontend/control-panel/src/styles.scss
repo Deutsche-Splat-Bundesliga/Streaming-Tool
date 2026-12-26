@@ -162,7 +162,7 @@ body {
 *::-webkit-scrollbar-thumb {
   background: var(--text-tertiary);
   border-radius: var(--radius-full);
-  border: 2px solid var(--surface-border);
+  border: 0.125rem solid var(--surface-border);
   background-clip: padding-box;
 }
 
@@ -212,10 +212,10 @@ a {
 // Utility classes
 .sr-only {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
   padding: 0;
-  margin: -1px;
+  margin: -0.0625rem;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -247,7 +247,7 @@ a {
 @keyframes slide-in-from-top {
   from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-0.625rem);
   }
   to {
     opacity: 1;
@@ -258,7 +258,7 @@ a {
 @keyframes slide-in-from-bottom {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(0.625rem);
   }
   to {
     opacity: 1;
@@ -296,7 +296,7 @@ a {
 .mat-mdc-tooltip-panel {
   background-color: var(--surface-elevated);
   color: var(--text-primary);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-md);
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-medium;

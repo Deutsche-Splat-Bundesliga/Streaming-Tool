@@ -75,11 +75,11 @@ select {
 }
 
 .api-tab__create-button {
-  height: 40px;
+  height: 2.5rem;
   padding: 0 tokens.$space-4;
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-semibold;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -158,11 +158,11 @@ select {
 .api-tab__clear-button,
 .api-tab__revoke-button,
 .api-tab__copy-button {
-  height: 40px;
+  height: 2.5rem;
   padding: 0 tokens.$space-4;
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-semibold;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -210,7 +210,7 @@ select {
   align-items: center;
   gap: tokens.$space-3;
   padding: tokens.$space-3 tokens.$space-4;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   background: var(--surface-base);
 }
@@ -243,7 +243,7 @@ select {
 .api-tab__key-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px tokens.$space-2;
+  padding: 0.125rem tokens.$space-2;
   font-size: tokens.$font-size-xs;
   font-weight: tokens.$font-weight-semibold;
   text-transform: uppercase;
@@ -280,10 +280,10 @@ select {
   flex-direction: column;
   gap: tokens.$space-1;
   padding: tokens.$space-3;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   background: var(--surface-base);
-  max-height: 300px;
+  max-height: 18.75rem;
   overflow-y: auto;
 }
 
@@ -305,15 +305,15 @@ select {
 
 .api-tab__log-time {
   color: var(--text-muted);
-  min-width: 130px;
+  min-width: 8.125rem;
 }
 
 .api-tab__log-method {
-  min-width: 60px;
+  min-width: 3.75rem;
 }
 
 .api-tab__log-status {
-  min-width: 40px;
+  min-width: 2.5rem;
   text-align: right;
 }
 

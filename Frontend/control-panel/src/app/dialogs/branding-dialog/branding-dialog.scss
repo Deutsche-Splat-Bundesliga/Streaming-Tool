@@ -76,7 +76,7 @@
 }
 
 /* Responsive */
-@media (max-width: 480px) {
+@media (max-width: 30rem) {
   .branding-dialog {
     min-width: 100%;
     max-width: 100%;
@@ -88,7 +88,7 @@
   }
 
   .branding-dialog__preview-image {
-    height: 60px;
+    height: 3.75rem;
   }
 }
 

@@ -51,7 +51,7 @@
 }
 
 /* Responsive dialog padding for smaller screens */
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   .mat-mdc-dialog-title {
     padding: tokens.$space-4 tokens.$space-5 tokens.$space-1;
   }
@@ -66,7 +66,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30rem) {
   .mat-mdc-dialog-container {
     --mdc-dialog-max-width: 100%;
     --mdc-dialog-min-width: 100%;
@@ -114,7 +114,7 @@
 
 /* Button overrides for dialog actions */
 .mat-mdc-dialog-actions button {
-  height: 40px;
+  height: 2.5rem;
   padding: 0 tokens.$space-5;
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-semibold;
@@ -124,7 +124,7 @@
 
 .mat-mdc-dialog-actions button[mat-dialog-close] {
   background: var(--surface-base);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   color: var(--text-secondary);
 }
 
@@ -177,7 +177,7 @@
 
 .mat-mdc-dialog-content .mat-mdc-select-panel {
   background: var(--surface-elevated) !important;
-  border: 1px solid var(--surface-border) !important;
+  border: 0.0625rem solid var(--surface-border) !important;
 }
 
 .mat-mdc-dialog-content .mat-mdc-option {
@@ -195,10 +195,10 @@
 
 /* Color input */
 input[type='color'] {
-  width: 48px;
-  height: 36px;
-  padding: 2px;
-  border: 1px solid var(--surface-border);
+  width: 3rem;
+  height: 2.25rem;
+  padding: 0.125rem;
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-md);
   background: none;
   cursor: pointer;
@@ -212,7 +212,7 @@ input[type='color']:hover {
 
 input[type='color']::color-swatch-wrapper {
   border-radius: var(--radius-sm);
-  border: 2px solid var(--surface-border);
+  border: 0.125rem solid var(--surface-border);
 }
 
 input[type='color']::color-swatch {
@@ -222,6 +222,6 @@ input[type='color']::color-swatch {
 
 /* Focus visible for dialog elements */
 .mat-mdc-dialog-content *:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
 }
