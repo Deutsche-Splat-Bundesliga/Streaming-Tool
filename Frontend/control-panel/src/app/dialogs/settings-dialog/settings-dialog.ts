@@ -11,14 +11,7 @@ import { BrandingTab } from './tabs/branding-tab/branding-tab.component';
 import { SocialsTab } from './tabs/socials-tab/socials-tab.component';
 
 type SettingsCategory =
-  | 'general'
-  | 'api'
-  | 'tournament'
-  | 'streamer-comms'
-  | 'comm-box'
-  | 'branding'
-  | 'colors'
-  | 'socials';
+  'general' | 'api' | 'tournament' | 'streamer-comms' | 'comm-box' | 'branding' | 'socials';
 
 interface SettingsCategoryInfo {
   id: SettingsCategory;
