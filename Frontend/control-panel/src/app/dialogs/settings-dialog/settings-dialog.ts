@@ -74,8 +74,6 @@ export class SettingsDialog {
   isCommBoxActive = computed(() => this.activeCategory() === 'comm-box');
   /** Whether the branding category is active. */
   isBrandingActive = computed(() => this.activeCategory() === 'branding');
-  /** Whether the colors category is active. */
-  isColorsActive = computed(() => this.activeCategory() === 'colors');
   /** Whether the socials category is active. */
   isSocialsActive = computed(() => this.activeCategory() === 'socials');
 
