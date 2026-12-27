@@ -14,6 +14,25 @@ public class DashboardTests : PageTest
 {
     private const string BaseUrl = "http://localhost:4200";
 
+    /// <summary>
+    /// Opens the unified settings dialog from the sidebar.
+    /// </summary>
+    private async Task OpenSettingsDialog()
+    {
+        var settingsButton = Page.Locator(".sidebar__button[aria-label='Settings']");
+        await settingsButton.ClickAsync();
+        await Expect(Page.Locator(".settings-dialog")).ToBeVisibleAsync();
+    }
+
+    /// <summary>
+    /// Selects a category tab inside the open settings dialog by its visible label text.
+    /// </summary>
+    private async Task SelectSettingsCategory(string categoryLabel)
+    {
+        var navItem = Page.Locator(".settings-dialog__nav-item", new() { HasTextString = categoryLabel });
+        await navItem.ClickAsync();
+    }
+
     [Test]
     public async Task Dashboard_Loads_ShowsTopbar()
     {
@@ -209,21 +228,17 @@ public class DashboardTests : PageTest
     /// <param name="formatLabel">Localized label of the format button ("standard" or "league")</param>
     public async Task TourneySettingsDialog_ClickTourneyFormatButton(IPage currentPage, string formatLabel)
     {
-        var dialogOpenButton = currentPage.Locator(".sidebar__button[aria-label='Tournament Settings']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("Tournament Settings");
 
-        var formatButton = currentPage.Locator($".tourney-settings-dialog .tourney-settings-dialog__format-button:has-text(\"{formatLabel}\")");
+        var formatButton = currentPage.Locator($".tournament-tab__mode-button:has-text(\"{formatLabel}\")");
         await Expect(formatButton).ToBeVisibleAsync();
 
-        var formatButtonIsActive = await formatButton.EvaluateAsync<bool>("el => el.classList.contains('tourney-settings-dialog__format-button--active')");
+        var formatButtonIsActive = await formatButton.EvaluateAsync<bool>("el => el.classList.contains('tournament-tab__mode-button--active')");
         if (!formatButtonIsActive)
         {
             await formatButton.ClickAsync();
-            await Expect(formatButton).ToHaveClassAsync(new Regex(@"\btourney-settings-dialog__format-button--active\b"));
+            await Expect(formatButton).ToHaveClassAsync(new Regex(@"\btournament-tab__mode-button--active\b"));
         }
-
-        var closeButton = currentPage.Locator(".tourney-settings-dialog .tourney-settings-dialog__close-button");
-        await Expect(closeButton).ToBeVisibleAsync();
-        await closeButton.ClickAsync();
     }
 }
