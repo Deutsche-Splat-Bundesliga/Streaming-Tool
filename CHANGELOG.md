@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Unified the settings dialogs into a single popup with tabs (branding, API settings, change colors, comms, socials, streamer comms, tourney settings), replacing the old standalone dialogs; added a close button, new SVG icons, and rem-based spacing throughout
 - Added secondary brand color support across all overlays (score box, map screen, commentator box, info box) with contrast color functions for readability and division color fallbacks
 - Converted static pixel units to rems and replaced inline SVGs with dedicated SVG icon components
+- Update `ajv` and `katex` libraries
 
 ## [2.0.0-alpha.1](2.0.0-alpha.1) - (2026-12-21)
 
