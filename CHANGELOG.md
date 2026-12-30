@@ -276,6 +276,8 @@ Use semantic versioning: `MAJOR.MINOR.PATCH`
 Add links at the bottom for easy version comparison:
 
 ```markdown
+[2.0.0-alpha.2]: https://github.com/Deutsche-Splat-Bundesliga/Streaming-Tool/releases/tag/v2.0.0-alpha.2
+[2.0.0-alpha.1]: https://github.com/Deutsche-Splat-Bundesliga/Streaming-Tool/releases/tag/v2.0.0-alpha.1
 [1.3.3]: https://github.com/Deutsche-Splat-Bundesliga/Streaming-Tool/releases/tag/v1.3.3
 [1.3.2]: https://github.com/Deutsche-Splat-Bundesliga/Streaming-Tool/releases/tag/v1.3.2
 [1.3.1]: https://github.com/Deutsche-Splat-Bundesliga/Streaming-Tool/releases/tag/v1.3.1
