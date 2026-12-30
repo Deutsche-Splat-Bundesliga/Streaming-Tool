@@ -1,4 +1,5 @@
-using System.Drawing;
+using System.Text.RegularExpressions;
+using Microsoft.Playwright;
 using Microsoft.Playwright.NUnit;
 
 namespace DSB.StreamTool.E2E.Tests;
@@ -24,39 +25,54 @@ public class DialogTests : PageTest
     public async Task Dialog_OpenButtons_IsVisible()
     {
         await Expect(Page.Locator(".sidebar__button[aria-label='Settings']").First).ToBeVisibleAsync();
-        await Expect(Page.Locator(".sidebar__button[aria-label='Tournament Settings']")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".sidebar__button[aria-label='Streamer & Commentators']")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".sidebar__button[aria-label*='Commentator Box']")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".sidebar__button[aria-label='Socials']")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".sidebar__button[aria-label='API Settings']")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".sidebar__button[aria-label='Colors']")).ToBeVisibleAsync();
+    }
+
+    /// <summary>
+    /// Opens the unified settings dialog from the sidebar.
+    /// </summary>
+    private async Task OpenSettingsDialog()
+    {
+        var settingsButton = Page.Locator(".sidebar__button[aria-label='Settings']");
+        await settingsButton.ClickAsync();
+        await Expect(Page.Locator("main.settings-dialog")).ToBeVisibleAsync();
+    }
+
+    /// <summary>
+    /// Selects a category tab inside the open settings dialog by its visible label text.
+    /// </summary>
+    private async Task SelectSettingsCategory(string categoryLabel)
+    {
+        var navItem = Page.Locator(".settings-dialog__nav-item", new() { HasTextString = categoryLabel });
+        await navItem.ClickAsync();
     }
 
     [Test]
     public async Task Dialog_TourneySettings_TourneyFormatButtons_Visible()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label='Tournament Settings']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("Tournament Settings");
 
-        await Expect(Page.Locator(".tourney-settings-dialog .tourney-settings-dialog__format-button:has-text('Standard')")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".tourney-settings-dialog .tourney-settings-dialog__format-button:has-text('League')")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".tournament-tab__mode-button:has-text('Standard')")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".tournament-tab__mode-button:has-text('League')")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Dialog_TourneySettings_StartTime_IsVisible()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label='Tournament Settings']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("Tournament Settings");
 
-        await Expect(Page.Locator(".tourney-settings-dialog .tourney-settings-dialog__input")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#start-time")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Dialog_StreamerCommsSettings_Streamer_InputAcceptsText()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label='Streamer & Commentators']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("Streamer & Commentators");
 
-        var streamerInput = Page.Locator(".streamer-comms-dialog__input[placeholder='Streamer name']");
+        var streamerInput = Page.Locator("#streamer");
         await streamerInput.ClearAsync();
         await streamerInput.FillAsync("TestStreamer");
 
@@ -66,10 +82,10 @@ public class DialogTests : PageTest
     [Test]
     public async Task Dialog_StreamerCommsSettings_Commentator1_InputAcceptsText()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label='Streamer & Commentators']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("Streamer & Commentators");
 
-        var caster1 = Page.Locator(".streamer-comms-dialog__input[placeholder='Caster 1 name']");
+        var caster1 = Page.Locator("#commentator1");
         await caster1.ClearAsync();
         await caster1.FillAsync("CasterOne");
 
@@ -79,10 +95,10 @@ public class DialogTests : PageTest
     [Test]
     public async Task Dialog_StreamerCommsSettings_Commentator2_InputAcceptsText()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label='Streamer & Commentators']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("Streamer & Commentators");
 
-        var caster2 = Page.Locator(".streamer-comms-dialog__input[placeholder='Caster 2 name']");
+        var caster2 = Page.Locator("#commentator2");
         await caster2.ClearAsync();
         await caster2.FillAsync("CasterTwo");
 
@@ -92,37 +108,35 @@ public class DialogTests : PageTest
     [Test]
     public async Task Dialog_CommBoxDisplaySettings_ModeButtons_AreVisible()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label*='Commentator Box']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("Commentator Box");
 
-        await Expect(Page.Locator(".comm-box-settings-dialog__mode-button:has-text('Manual')")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".comm-box-settings-dialog__mode-button:has-text('Automatic')")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".comm-box-tab__mode-button:has-text('Manual')")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".comm-box-tab__mode-button:has-text('Automatic')")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Dialog_CommBoxDisplaySettings_ShowCommBoxIntervalInput_IsVisible()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label*='Commentator Box']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("Commentator Box");
 
-        await Expect(Page.Locator(".comm-box-settings-dialog__input")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".comm-box-tab__input")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Dialog_ColorSettings_ColorLockToggleSlider_IsVisible()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button.sidebar__button--secondary[aria-label='Settings']");
-        await dialogOpenButton.ClickAsync();
-
+        var colorsButton = Page.Locator(".sidebar__button[aria-label='Colors']");
+        await colorsButton.ClickAsync();
         await Expect(Page.Locator("[id='color-lock'].change-colors-dialog__toggle")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Dialog_ColorSettings_Colors_HasOptions()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button.sidebar__button--secondary[aria-label='Settings']");
-        await dialogOpenButton.ClickAsync();
-
+        var colorsButton = Page.Locator(".sidebar__button[aria-label='Colors']");
+        await colorsButton.ClickAsync();
         await Expect(Page.Locator(".change-colors-dialog__colors-container")).ToBeVisibleAsync();
 
         var colorContainers = Page.Locator(".change-colors-dialog__colors-container .change-colors-dialog__color-item");
@@ -133,68 +147,68 @@ public class DialogTests : PageTest
     [Test]
     public async Task Dialog_ApiSettings_OpensAndShowsAuthToggle()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label='API Settings']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("API Settings");
 
-        await Expect(Page.Locator("main.api-settings-dialog")).ToBeVisibleAsync();
+        await Expect(Page.Locator("main.api-tab")).ToBeVisibleAsync();
         await Expect(
-            Page.Locator(".api-settings-dialog__toggle")
+            Page.Locator(".api-tab__toggle")
         ).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Dialog_ApiSettings_CreateKeyForm_IsVisible()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label='API Settings']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("API Settings");
 
-        await Expect(Page.Locator(".api-settings-dialog__input")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".api-settings-dialog__select")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".api-settings-dialog__create-button")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#key-name")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#key-access-level")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".api-tab__create-button")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Dialog_ApiSettings_LogSection_IsVisible()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label='API Settings']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("API Settings");
 
-        await Expect(Page.Locator(".api-settings-dialog__log-list")).ToBeAttachedAsync();
-        await Expect(Page.Locator(".api-settings-dialog__clear-button")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".api-tab__log-list")).ToBeAttachedAsync();
+        await Expect(Page.Locator(".api-tab__clear-button")).ToBeVisibleAsync();
     }
 
     [Test]
     public async Task Dialog_ApiSettings_CreateKey_RevealsPlaintextKeyOnce()
     {
-        var dialogOpenButton = Page.Locator(".sidebar__button[aria-label='API Settings']");
-        await dialogOpenButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("API Settings");
 
-        var nameInput = Page.Locator(".api-settings-dialog__input");
+        var nameInput = Page.Locator("#key-name");
         await nameInput.FillAsync("E2E Test Key");
 
-        await Page.Locator(".api-settings-dialog__create-button").ClickAsync();
+        await Page.Locator(".api-tab__create-button").ClickAsync();
 
         // Wait for the key creation API response so the plaintext key is revealed.
         await Page.WaitForResponseAsync(response =>
             response.Url.Contains("/api/api-keys") && response.Status == 200);
 
         // The plaintext key is revealed exactly once and starts with the "stt_" prefix.
-        var createdKeyCode = Page.Locator(".api-settings-dialog__key-code");
+        var createdKeyCode = Page.Locator(".api-tab__key-code");
         await Expect(createdKeyCode).ToBeVisibleAsync();
         await Expect(createdKeyCode).ToContainTextAsync("stt_");
 
         // The key also shows up in the issued-keys list.
         await Expect(
-            Page.Locator(".api-settings-dialog__key-name", new() { HasTextString = "E2E Test Key" })
+            Page.Locator(".api-tab__key-name", new() { HasTextString = "E2E Test Key" })
         ).ToBeVisibleAsync();
 
         // Clean up: revoke the key we just created so the test is repeatable.
-        await Page.Locator(".api-settings-dialog__key-item", new() { HasTextString = "E2E Test Key" })
-            .Locator(".api-settings-dialog__revoke-button")
+        await Page.Locator(".api-tab__key-item", new() { HasTextString = "E2E Test Key" })
+            .Locator(".api-tab__revoke-button")
             .ClickAsync(new() { Force = true });
 
         await Expect(
-            Page.Locator(".api-settings-dialog__key-name", new() { HasTextString = "E2E Test Key" })
+            Page.Locator(".api-tab__key-name", new() { HasTextString = "E2E Test Key" })
         ).ToHaveCountAsync(0);
     }
 }

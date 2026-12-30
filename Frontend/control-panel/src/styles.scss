@@ -17,6 +17,8 @@ $custom-dialog-theme: (
   content-padding: tokens.$space-4,
   with-actions-content-padding: tokens.$space-4,
   container-shape: tokens.$radius-xl,
+  container-max-width: tokens.$content-max-width,
+  container-min-width: tokens.$content-min-width,
   actions-padding: tokens.$space-2 tokens.$space-4,
 );
 
@@ -126,8 +128,8 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
 }
 
 // Remove focus ring for mouse users
@@ -148,8 +150,8 @@ body {
 }
 
 *::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 0.625rem;
+  height: 0.625rem;
 }
 
 *::-webkit-scrollbar-track {
@@ -160,7 +162,7 @@ body {
 *::-webkit-scrollbar-thumb {
   background: var(--text-tertiary);
   border-radius: var(--radius-full);
-  border: 2px solid var(--surface-border);
+  border: 0.125rem solid var(--surface-border);
   background-clip: padding-box;
 }
 
@@ -210,10 +212,10 @@ a {
 // Utility classes
 .sr-only {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
   padding: 0;
-  margin: -1px;
+  margin: -0.0625rem;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -245,7 +247,7 @@ a {
 @keyframes slide-in-from-top {
   from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-0.625rem);
   }
   to {
     opacity: 1;
@@ -256,7 +258,7 @@ a {
 @keyframes slide-in-from-bottom {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(0.625rem);
   }
   to {
     opacity: 1;
@@ -290,6 +292,25 @@ a {
   animation: pulse 2s ease-in-out infinite;
 }
 
+// Tooltip styling - readable background on dark theme, with smooth fade animation
+.mat-mdc-tooltip-panel {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 0.0625rem solid var(--surface-border);
+  border-radius: var(--radius-md);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-medium;
+  padding: tokens.$space-2 tokens.$space-3;
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease !important;
+}
+
+.mat-mdc-tooltip {
+  font-family: tokens.$font-family-base;
+  transition: opacity 150ms ease !important;
+}
+
 // Reduced motion
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -309,4 +330,8 @@ a {
     --surface-border-strong: var(--text-primary);
     --focus-ring: var(--text-primary);
   }
+}
+
+.color-settings-dialog .mat-mdc-dialog-surface {
+  width: 0;
 }

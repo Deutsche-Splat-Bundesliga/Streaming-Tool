@@ -4,6 +4,14 @@ All notable changes to the DSB Streaming Tool will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0-alpha.2](2.0.0-alpha.2) - (2026-12-30)
+
+### Changed
+
+- Unified the settings dialogs into a single popup with tabs (branding, API settings, change colors, comms, socials, streamer comms, tourney settings), replacing the old standalone dialogs; added a close button, new SVG icons, and rem-based spacing throughout
+- Added secondary brand color support across all overlays (score box, map screen, commentator box, info box) with contrast color functions for readability and division color fallbacks
+- Converted static pixel units to rems and replaced inline SVGs with dedicated SVG icon components
+
 ## [2.0.0-alpha.1](2.0.0-alpha.1) - (2026-12-21)
 
 ### Changed
@@ -268,6 +276,8 @@ Use semantic versioning: `MAJOR.MINOR.PATCH`
 Add links at the bottom for easy version comparison:
 
 ```markdown
+[2.0.0-alpha.2]: https://github.com/Deutsche-Splat-Bundesliga/Streaming-Tool/releases/tag/v2.0.0-alpha.2
+[2.0.0-alpha.1]: https://github.com/Deutsche-Splat-Bundesliga/Streaming-Tool/releases/tag/v2.0.0-alpha.1
 [1.3.3]: https://github.com/Deutsche-Splat-Bundesliga/Streaming-Tool/releases/tag/v1.3.3
 [1.3.2]: https://github.com/Deutsche-Splat-Bundesliga/Streaming-Tool/releases/tag/v1.3.2
 [1.3.1]: https://github.com/Deutsche-Splat-Bundesliga/Streaming-Tool/releases/tag/v1.3.1

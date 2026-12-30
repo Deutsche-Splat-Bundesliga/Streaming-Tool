@@ -9,9 +9,9 @@
 }
 
 :host {
-  --mode-outline: drop-shadow(-0.0625rem -0.0625rem 0px #ffffff)
-    drop-shadow(-0.0625rem 0.0625rem 0px #ffffff) drop-shadow(0.0625rem -0.0625rem 0px #ffffff)
-    drop-shadow(0.0625rem 0.0625rem 0px #ffffff);
+  --mode-outline: drop-shadow(-0.0625rem -0.0625rem 0 #ffffff)
+    drop-shadow(-0.0625rem 0.0625rem 0 #ffffff) drop-shadow(0.0625rem -0.0625rem 0 #ffffff)
+    drop-shadow(0.0625rem 0.0625rem 0 #ffffff);
 
   --winner-logo-max-width: 15.625rem;
 
@@ -175,7 +175,7 @@ app-resizable-text {
 
   /* No outline for turf war image needed, already has one in the image */
   &[mode='tw'] {
-    --mode-outline: drop-shadow(0px 0px 0px #000000);
+      --mode-outline: drop-shadow(0 0 0 #000000);
   }
 }
 

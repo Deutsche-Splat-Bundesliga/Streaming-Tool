@@ -11,7 +11,7 @@
   background: transparent;
   cursor: pointer;
   touch-action: manipulation;
-  --thumb-size: calc(var(--track-height) - 4px);
+  --thumb-size: calc(var(--track-height) - 0.25rem);
 }
 
 .toggle-slider:focus-visible {
@@ -19,7 +19,7 @@
 }
 
 .toggle-slider:focus-visible .toggle-slider__track {
-  box-shadow: 0 0 0 3px var(--focus-ring) / 40%;
+  box-shadow: 0 0 0 0.1875rem var(--focus-ring) / 40%;
 }
 
 .toggle-slider:disabled {
@@ -34,21 +34,25 @@
   height: var(--track-height);
   border-radius: var(--radius-full);
   background: var(--surface-border-strong);
-  transition: background-color var(--transition-base) ease, box-shadow var(--transition-fast) ease;
+  transition:
+    background-color var(--transition-base) ease,
+    box-shadow var(--transition-fast) ease;
 }
 
 .toggle-slider__track::before {
   content: '';
   position: absolute;
   top: 50%;
-  left: 2px;
+  left: 0.125rem;
   width: var(--thumb-size);
   height: var(--thumb-size);
   border-radius: var(--radius-full);
   background: var(--text-tertiary);
   box-shadow: var(--shadow-md);
   transform: translateY(-50%) translateX(0) rotate(0deg);
-  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease;
+  transition:
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms ease;
 }
 
 .toggle-slider.toggled .toggle-slider__track {
@@ -56,17 +60,18 @@
 }
 
 .toggle-slider.toggled .toggle-slider__track::before {
-  transform: translateY(-50%) translateX(calc(var(--track-width) - var(--thumb-size) - 4px)) rotate(180deg);
+  transform: translateY(-50%) translateX(calc(var(--track-width) - var(--thumb-size) - 0.25rem))
+    rotate(180deg);
   background: var(--text-on-brand);
 }
 
 .toggle-slider:hover:not(:disabled) .toggle-slider__track {
-  box-shadow: 0 0 0 1px var(--surface-border-strong);
+  box-shadow: 0 0 0 0.0625rem var(--surface-border-strong);
 }
 
 .toggle-slider.toggled:hover:not(:disabled) .toggle-slider__track {
   background: var(--color-brand-primary-light);
-  box-shadow: 0 0 0 1px var(--color-brand-primary-light);
+  box-shadow: 0 0 0 0.0625rem var(--color-brand-primary-light);
 }
 
 .toggle-slider:active:not(:disabled) .toggle-slider__track::before {
@@ -74,13 +79,14 @@
 }
 
 .toggle-slider.toggled:active:not(:disabled) .toggle-slider__track::before {
-  transform: translateY(-50%) translateX(calc(var(--track-width) - var(--thumb-size) - 4px)) rotate(180deg) scale(1.1);
+  transform: translateY(-50%) translateX(calc(var(--track-width) - var(--thumb-size) - 0.25rem))
+    rotate(180deg) scale(1.1);
 }
 
 /* CSS Custom Properties for sizing */
 .toggle-slider {
-  --track-height: 28px;
-  --track-width: 52px;
+  --track-height: 1.75rem;
+  --track-width: 3.25rem;
 }
 
 /* Reduced Motion */

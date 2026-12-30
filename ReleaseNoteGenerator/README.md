@@ -16,11 +16,11 @@ Generiert automatisch Release Notes für das **DSB Streaming-Tool** bei jedem Gi
 
 ## Dateien
 
-| Datei | Beschreibung |
-|---|---|
-| `generate_release_notes.py` | Haupt-Script – GitHub API, Anthropic API, Ausgabe |
-| `dsb_pdf_template.py` | PDF-Template mit DSB-Branding (Farben, Layout) |
-| `requirements.txt` | Python-Abhängigkeiten |
+| Datei                          | Beschreibung                                             |
+| ------------------------------ | -------------------------------------------------------- |
+| `generate_release_notes.py`    | Haupt-Script – GitHub API, Anthropic API, Ausgabe        |
+| `dsb_pdf_template.py`          | PDF-Template mit DSB-Branding (Farben, Layout)           |
+| `requirements.txt`             | Python-Abhängigkeiten                                    |
 | `release_notes_cost_log.jsonl` | Automatisch erstelltes Kosten-Log (wird nicht committed) |
 
 Die zugehörige GitHub Action liegt unter `.github/workflows/release-notes.yml`.
@@ -33,8 +33,8 @@ Die zugehörige GitHub Action liegt unter `.github/workflows/release-notes.yml`.
 
 Im Repo unter **Settings → Secrets and variables → Actions → New repository secret**:
 
-| Name | Wert |
-|---|---|
+| Name                | Wert                                  |
+| ------------------- | ------------------------------------- |
 | `ANTHROPIC_API_KEY` | Dein Anthropic API Key (`sk-ant-...`) |
 
 Das `GITHUB_TOKEN` wird automatisch von GitHub Actions bereitgestellt – kein eigener Secret nötig.
@@ -75,7 +75,7 @@ Jede Generierung schreibt einen Eintrag in `release_notes_cost_log.jsonl`:
   "model": "claude-haiku-4-5-20251001",
   "input_tokens": 312,
   "output_tokens": 487,
-  "cost_input_usd": 0.000250,
+  "cost_input_usd": 0.00025,
   "cost_output_usd": 0.001948,
   "cost_total_usd": 0.002198
 }

@@ -13,6 +13,25 @@ public partial class OverlayTests : PageTest
 {
     private const string BaseUrl = "http://localhost:4200";
 
+    /// <summary>
+    /// Opens the unified settings dialog from the sidebar.
+    /// </summary>
+    private async Task OpenSettingsDialog()
+    {
+        var settingsButton = Page.Locator(".sidebar__button[aria-label='Settings']");
+        await settingsButton.ClickAsync();
+        await Expect(Page.Locator("main.settings-dialog")).ToBeVisibleAsync();
+    }
+
+    /// <summary>
+    /// Selects a category tab inside the open settings dialog by its visible label text.
+    /// </summary>
+    private async Task SelectSettingsCategory(string categoryLabel)
+    {
+        var navItem = Page.Locator(".settings-dialog__nav-item", new() { HasTextString = categoryLabel });
+        await navItem.ClickAsync();
+    }
+
     // --- Score Box ---
 
     [Test]
@@ -175,11 +194,11 @@ public partial class OverlayTests : PageTest
     {
         await Page.GotoAsync(BaseUrl);
 
-        var socialsDialogButton = Page.Locator(".sidebar__button[aria-label='Socials']");
-        await socialsDialogButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("Socials");
 
-        var twitterInput = Page.Locator(".socials-dialog__input[placeholder='TwitterHandle']");
-        var discordInput = Page.Locator(".socials-dialog__input.socials-dialog__input--discord");
+        var twitterInput = Page.Locator("#x-handle");
+        var discordInput = Page.Locator("#discord-invite");
 
         await twitterInput.FillAsync("@E2ETestDSB");
         await Expect(twitterInput).ToHaveValueAsync("@E2ETestDSB");
@@ -207,11 +226,11 @@ public partial class OverlayTests : PageTest
     {
         await Page.GotoAsync(BaseUrl);
 
-        var socialsDialogButton = Page.Locator(".sidebar__button[aria-label='Socials']");
-        await socialsDialogButton.ClickAsync();
+        await OpenSettingsDialog();
+        await SelectSettingsCategory("Socials");
 
-        var twitterInput = Page.Locator(".socials-dialog__input[placeholder='TwitterHandle']");
-        var discordInput = Page.Locator(".socials-dialog__input.socials-dialog__input--discord");
+        var twitterInput = Page.Locator("#x-handle");
+        var discordInput = Page.Locator("#discord-invite");
 
         await twitterInput.FillAsync(string.Empty);
         await Expect(twitterInput).ToHaveValueAsync(string.Empty);

@@ -1,0 +1,20 @@
+<main *transloco="let t" class="general-tab">
+  <h2 class="general-tab__title">{{ t('text.settings') }}</h2>
+
+  <div class="general-tab__section">
+    <div class="dialog-field">
+      <label class="dialog-label" for="language">{{ t('text.language') }}</label>
+      <select
+        id="language"
+        class="dialog-input"
+        [ngModel]="currentLanguage"
+        (ngModelChange)="onLanguageChange($event)"
+        [attr.aria-label]="t('text.language')"
+      >
+        @for (language of availableLanguages; track language) {
+          <option [ngValue]="language">{{ t('language.' + language) }}</option>
+        }
+      </select>
+    </div>
+  </div>
+</main>

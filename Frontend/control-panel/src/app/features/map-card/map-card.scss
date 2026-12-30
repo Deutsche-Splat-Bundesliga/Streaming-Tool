@@ -7,10 +7,10 @@
   border-radius: var(--radius-2xl);
   overflow: hidden;
   background: var(--surface-elevated);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   width: 100%;
-  min-height: 220px;
-  max-width: 400px;
+  min-height: 13.75rem;
+  max-width: 25rem;
   box-shadow: var(--shadow-md);
   align-self: start;
   justify-self: center;
@@ -35,7 +35,7 @@
 .map-card:focus-within {
   border-color: var(--color-brand-primary);
   box-shadow:
-    0 0 0 3px var(--color-brand-primary) / 20%,
+    0 0 0 0.1875rem var(--color-brand-primary) / 20%,
     var(--shadow-lg);
 }
 
@@ -97,16 +97,16 @@
   gap: tokens.$space-2;
   flex: 1;
   min-width: 0;
-  height: 44px;
+  height: 2.75rem;
   padding: 0 tokens.$space-4;
-  border: 2px solid transparent;
+  border: 0.125rem solid transparent;
   border-radius: var(--radius-xl);
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-bold;
   letter-spacing: 0.02em;
   color: var(--text-primary);
   background: rgb(0 0 0 / 0.4);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(0.5rem);
   transition: all var(--transition-fast);
   white-space: nowrap;
   overflow: hidden;
@@ -128,8 +128,8 @@
 }
 
 .map-card__team-button:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
 }
 
 /* Alpha Team Button */
@@ -170,10 +170,15 @@
 }
 
 .map-card__win-icon {
-  width: 20px;
-  height: 20px;
+  width: 1.25rem;
+  height: 1.25rem;
   flex-shrink: 0;
   animation: pop-in var(--transition-fast) ease-out;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/checkmark.svg');
 }
 
 @keyframes pop-in {
@@ -206,9 +211,9 @@
   align-items: center;
   justify-content: center;
   gap: tokens.$space-2;
-  height: 36px;
+  height: 2.25rem;
   padding: 0 tokens.$space-3;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-semibold;
@@ -222,7 +227,7 @@
   border-color: var(--surface-border-strong);
   background: var(--surface-hover);
   color: var(--text-primary);
-  transform: translateY(-1px);
+  transform: translateY(-0.0625rem);
 }
 
 .map-card__action-button:active:not(:disabled) {
@@ -230,8 +235,8 @@
 }
 
 .map-card__action-button:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
 }
 
 .map-card__action-button:disabled {
@@ -255,22 +260,32 @@
 }
 
 .map-card__action-button--edit {
-  min-width: 100px;
+  min-width: 6.25rem;
+}
+
+.map-card__counterpick-icon {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .map-card__action-icon {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   flex-shrink: 0;
   stroke: currentColor;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/edit.svg');
 }
 
 /* Mode Image */
 .map-card__mode-image {
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.3));
+  filter: drop-shadow(0 0.125rem 0.25rem rgb(0 0 0 / 0.3));
   flex-shrink: 0;
 }
 
@@ -278,10 +293,10 @@
 .map-card__map-select {
   flex: 1;
   min-width: 0;
-  height: 36px;
+  height: 2.25rem;
   padding: 0 tokens.$space-3;
   padding-right: tokens.$space-8;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   font-size: tokens.$font-size-sm;
   font-weight: tokens.$font-weight-semibold;
@@ -301,7 +316,7 @@
 
 .map-card__map-select:focus {
   border-color: var(--color-brand-primary);
-  box-shadow: 0 0 0 3px var(--color-brand-primary) / 20%;
+  box-shadow: 0 0 0 0.1875rem var(--color-brand-primary) / 20%;
 }
 
 .map-card__map-select:disabled {
@@ -317,12 +332,12 @@
   transform: translate(-50%, -50%);
   z-index: 10;
   pointer-events: auto;
-  max-width: 320px;
+  max-width: 20rem;
   width: 100%;
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
   .map-card {
     max-width: none;
     min-height: auto;
@@ -338,7 +353,7 @@
   }
 
   .map-card__team-button {
-    height: 40px;
+    height: 2.5rem;
     font-size: tokens.$font-size-xs;
     padding: 0 tokens.$space-3;
   }
@@ -366,9 +381,9 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30rem) {
   .map-card {
-    min-height: 180px;
+    min-height: 11.25rem;
     border-radius: var(--radius-xl);
   }
 
@@ -386,7 +401,7 @@
   }
 
   .map-card__team-button {
-    height: 36px;
+    height: 2.25rem;
     font-size: tokens.$font-size-xs;
     padding: 0 tokens.$space-2;
   }
@@ -402,12 +417,12 @@
   }
 
   .map-card__mode-image {
-    width: 36px;
-    height: 36px;
+    width: 2.25rem;
+    height: 2.25rem;
   }
 
   .map-card__action-button {
-    height: 32px;
+    height: 2rem;
     font-size: tokens.$font-size-xs;
     padding: 0 tokens.$space-2;
   }

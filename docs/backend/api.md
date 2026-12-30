@@ -18,10 +18,10 @@ the common case where the tool only listens on `localhost`.
 Because the tool can also be bound to a LAN address or exposed via port-forwarding, authentication
 can be **enforced**. This is a "better to have it and not need it" precaution.
 
-| Mode                                | Behaviour                                                                             |
-| ----------------------------------- | ------------------------------------------------------------------------------------- |
-| `allowUnauthenticatedRequests=true` | (Default) Every request is allowed.                                                   |
-| `allowUnauthenticatedRequests=false`| Requests must carry a valid API key via the `X-Api-Key` header.                       |
+| Mode                                 | Behaviour                                                       |
+| ------------------------------------ | --------------------------------------------------------------- |
+| `allowUnauthenticatedRequests=true`  | (Default) Every request is allowed.                             |
+| `allowUnauthenticatedRequests=false` | Requests must carry a valid API key via the `X-Api-Key` header. |
 
 ### Rules while authentication is enforced
 
@@ -53,18 +53,18 @@ can be **enforced**. This is a "better to have it and not need it" precaution.
 See [`backend.md`](./backend.md) for the full `BroadcastStateDto`, `SocialsDto` and
 `CommentatorBoxTimeDataDto` shapes.
 
-| Method | Path                                              | Description                          |
-| ------ | ------------------------------------------------- | ------------------------------------ |
-| `GET`  | `/api/broadcast/state`                            | Get the current broadcast state.     |
-| `POST` | `/api/broadcast/state`                            | Overwrite the broadcast state.       |
-| `GET`  | `/api/socials/socials`                            | Get the current socials.             |
-| `POST` | `/api/socials/socials`                            | Overwrite the socials.               |
-| `GET`  | `/api/branding`                                   | Get organization branding settings. |
-| `POST` | `/api/branding`                                   | Update branding and notify clients through SignalR. |
-| `POST` | `/api/branding/assets`                            | Upload a branding image.             |
-| `GET`  | `/api/branding/assets/{fileName}`                 | Retrieve an uploaded branding image. |
-| `GET`  | `/api/commentator-box-time-data/commentator-box-time-data` | Get the commentator box timing. |
-| `POST` | `/api/commentator-box-time-data/commentator-box-time-data` | Overwrite the commentator box timing. |
+| Method | Path                                                       | Description                                         |
+| ------ | ---------------------------------------------------------- | --------------------------------------------------- |
+| `GET`  | `/api/broadcast/state`                                     | Get the current broadcast state.                    |
+| `POST` | `/api/broadcast/state`                                     | Overwrite the broadcast state.                      |
+| `GET`  | `/api/socials/socials`                                     | Get the current socials.                            |
+| `POST` | `/api/socials/socials`                                     | Overwrite the socials.                              |
+| `GET`  | `/api/branding`                                            | Get organization branding settings.                 |
+| `POST` | `/api/branding`                                            | Update branding and notify clients through SignalR. |
+| `POST` | `/api/branding/assets`                                     | Upload a branding image.                            |
+| `GET`  | `/api/branding/assets/{fileName}`                          | Retrieve an uploaded branding image.                |
+| `GET`  | `/api/commentator-box-time-data/commentator-box-time-data` | Get the commentator box timing.                     |
+| `POST` | `/api/commentator-box-time-data/commentator-box-time-data` | Overwrite the commentator box timing.               |
 
 The branding resource contains `organizationName`, `organizationShortName`, `tournamentName`,
 `logoUrl`, `largeLogoUrl`, `outlineLogoUrl`, `primaryColor`, and `secondaryColor`. Logo values may
@@ -84,10 +84,10 @@ to the corresponding logo field and are served by the backend.
 These let a single button trigger a change without a full get-modify-post cycle. They broadcast the
 updated state via SignalR just like a full `POST /api/broadcast/state`.
 
-| Method | Path                                              | Description                                            |
-| ------ | ------------------------------------------------- | ------------------------------------------------------ |
-| `POST` | `/api/broadcast/maps/{mapId}/winner?winner=…`     | Set a map's winner (`alpha`, `bravo`, or `none`).      |
-| `POST` | `/api/broadcast/visibility/{element}/toggle`      | Toggle an overlay element's visibility.                |
+| Method | Path                                          | Description                                       |
+| ------ | --------------------------------------------- | ------------------------------------------------- |
+| `POST` | `/api/broadcast/maps/{mapId}/winner?winner=…` | Set a map's winner (`alpha`, `bravo`, or `none`). |
+| `POST` | `/api/broadcast/visibility/{element}/toggle`  | Toggle an overlay element's visibility.           |
 
 `{element}` is one of `map-screen`, `score-box`, `commentator-box`, `info-box`.
 An unknown element is answered with `400 Bad Request`.
@@ -113,15 +113,15 @@ curl -X POST "http://localhost:7000/api/broadcast/visibility/score-box/toggle" \
 
 ### API management (Control Panel)
 
-| Method   | Path                    | Description                                                             |
-| -------- | ----------------------- | ----------------------------------------------------------------------- |
-| `GET`    | `/api/api-settings`     | Get the API settings.                                                   |
-| `POST`   | `/api/api-settings`     | Update the API settings (`{ "allowUnauthenticatedRequests": bool }`).   |
-| `GET`    | `/api/api-keys`         | List issued keys (metadata only — never the key or hash).              |
-| `POST`   | `/api/api-keys`         | Create a key (`{ "name": string, "accessLevel": 0\|1 }`). Returns the plaintext key once. |
-| `DELETE` | `/api/api-keys/{id}`    | Revoke a key.                                                           |
-| `GET`    | `/api/api-log`          | Get the in-memory request log of the current session.                  |
-| `DELETE` | `/api/api-log`          | Clear the request log.                                                  |
+| Method   | Path                 | Description                                                                               |
+| -------- | -------------------- | ----------------------------------------------------------------------------------------- |
+| `GET`    | `/api/api-settings`  | Get the API settings.                                                                     |
+| `POST`   | `/api/api-settings`  | Update the API settings (`{ "allowUnauthenticatedRequests": bool }`).                     |
+| `GET`    | `/api/api-keys`      | List issued keys (metadata only — never the key or hash).                                 |
+| `POST`   | `/api/api-keys`      | Create a key (`{ "name": string, "accessLevel": 0\|1 }`). Returns the plaintext key once. |
+| `DELETE` | `/api/api-keys/{id}` | Revoke a key.                                                                             |
+| `GET`    | `/api/api-log`       | Get the in-memory request log of the current session.                                     |
+| `DELETE` | `/api/api-log`       | Clear the request log.                                                                    |
 
 `accessLevel`: `0` = read-only, `1` = read-write.
 
@@ -134,14 +134,14 @@ requests). The log is intentionally **not persisted** and is empty after a backe
 
 Each entry contains:
 
-| Field         | Description                                                             |
-| ------------- | ----------------------------------------------------------------------- |
-| `timestamp`   | When the request was handled (UTC).                                     |
-| `method`      | HTTP method.                                                            |
-| `path`        | Request path.                                                           |
-| `statusCode`  | Response status code.                                                   |
-| `source`      | `"Control Panel"`, the name of the API key used, or `"Anonym"`.        |
-| `wasRejected` | `true` if the request was rejected by API authentication (401/403).    |
+| Field         | Description                                                         |
+| ------------- | ------------------------------------------------------------------- |
+| `timestamp`   | When the request was handled (UTC).                                 |
+| `method`      | HTTP method.                                                        |
+| `path`        | Request path.                                                       |
+| `statusCode`  | Response status code.                                               |
+| `source`      | `"Control Panel"`, the name of the API key used, or `"Anonym"`.     |
+| `wasRejected` | `true` if the request was rejected by API authentication (401/403). |
 
 New entries are pushed to Control Panel clients via SignalR (`apiLogEntryAdded`), so the API log in
 the Control Panel updates live.
@@ -153,12 +153,13 @@ the Control Panel updates live.
 In addition to the existing overlay events, the `/overlayHub` now emits the following events on the
 `IOverlayClient` interface (consumed by the Control Panel's API settings dialog):
 
-| Event               | Triggered by                          | Payload            |
-| ------------------- | ------------------------------------- | ------------------ |
-| `apiSettingsUpdated`| `POST /api/api-settings`              | `ApiSettingsDto`   |
-| `apiKeysUpdated`    | `POST`/`DELETE /api/api-keys`         | `ApiKeyDto[]`      |
-| `apiLogEntryAdded`  | Any handled `/api` request            | `ApiLogEntryDto`   |
-| `apiLogCleared`     | `DELETE /api/api-log`                 | *(none)*           |
+| Event                | Triggered by                  | Payload          |
+| -------------------- | ----------------------------- | ---------------- |
+| `apiSettingsUpdated` | `POST /api/api-settings`      | `ApiSettingsDto` |
+| `apiKeysUpdated`     | `POST`/`DELETE /api/api-keys` | `ApiKeyDto[]`    |
+| `apiLogEntryAdded`   | Any handled `/api` request    | `ApiLogEntryDto` |
+| `apiLogCleared`      | `DELETE /api/api-log`         | _(none)_         |
 
 This is what makes the Control Panel's API dialog update live when a change is made from another
 client (e.g. issuing a key or toggling authentication elsewhere).
+

@@ -12,7 +12,7 @@
   max-width: calc(100vw - tokens.$space-12);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   :host {
     bottom: tokens.$space-4;
     left: tokens.$space-4;

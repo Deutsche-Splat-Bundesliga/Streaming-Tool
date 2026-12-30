@@ -442,3 +442,6 @@ yarn.lock
 
 # Claude Code
 .claude/
+
+# ViTest output
+.vitest/

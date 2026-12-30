@@ -1,0 +1,26 @@
+@use '../../../../../_design-tokens.scss' as tokens;
+
+.general-tab {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-6;
+}
+
+.general-tab__title {
+  margin: 0 0 tokens.$space-3 0;
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
+.general-tab__subtitle {
+  margin: 0 0 tokens.$space-4 0;
+  font-size: tokens.$font-size-sm;
+  color: var(--text-tertiary);
+}
+
+.general-tab__section {
+  display: grid;
+  gap: tokens.$space-4;
+  margin-right: auto;
+}

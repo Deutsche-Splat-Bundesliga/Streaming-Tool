@@ -1,0 +1,192 @@
+@use '../../../../../_design-tokens.scss' as tokens;
+
+.branding-tab {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-6;
+}
+
+.branding-tab__title {
+  margin: 0 0 tokens.$space-3 0;
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
+.branding-tab__section {
+  display: grid;
+  gap: tokens.$space-4;
+}
+
+input[type='color'] {
+  background-color: transparent;
+  border: none;
+}
+
+.branding-tab__preview {
+  margin: tokens.$space-2 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+}
+
+.branding-tab__preview-caption {
+  margin: 0;
+  font-size: tokens.$font-size-xs;
+  color: var(--text-tertiary);
+}
+
+.branding-tab__preview-image {
+  width: 7.5rem;
+  height: 7.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 0.0625rem solid var(--surface-border);
+  background: var(--surface-base);
+}
+
+.branding-tab__dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-2;
+  padding: tokens.$space-6 tokens.$space-4;
+  border: 0.125rem dashed var(--surface-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-base);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.branding-tab__dropzone:hover {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary) / 5%;
+  color: var(--color-brand-primary);
+}
+
+.branding-tab__dropzone:focus-visible {
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
+}
+
+.branding-tab__dropzone--dragging {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary) / 15%;
+  color: var(--color-brand-primary);
+}
+
+.branding-tab__dropzone-icon {
+  width: 2rem;
+  height: 2rem;
+  opacity: 0.7;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/upload.svg');
+}
+
+.branding-tab__dropzone-text {
+  font-size: tokens.$font-size-base;
+  font-weight: tokens.$font-weight-medium;
+}
+
+.branding-tab__dropzone-hint {
+  font-size: tokens.$font-size-xs;
+  color: var(--text-muted);
+}
+
+.branding-tab__file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.branding-tab__uploading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.$space-3;
+  padding: tokens.$space-3;
+  color: var(--color-info);
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-medium;
+}
+
+.branding-tab__error {
+  margin: 0;
+  padding: tokens.$space-3 tokens.$space-4;
+  font-size: tokens.$font-size-sm;
+  color: var(--color-error);
+  background: var(--color-error) / 10%;
+  border: 0.0625rem solid var(--color-error) / 30%;
+  border-radius: var(--radius-lg);
+}
+
+.branding-tab__color-row {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+}
+
+.branding-tab__color-value {
+  font-family: tokens.$font-family-mono;
+  font-size: tokens.$font-size-sm;
+  color: var(--text-tertiary);
+  min-width: 5rem;
+}
+
+.branding-tab__actions {
+  display: flex;
+  gap: tokens.$space-3;
+  margin-top: tokens.$space-2;
+}
+
+.branding-tab__action-button {
+  height: 2.5rem;
+  padding: 0 tokens.$space-4;
+  font-size: tokens.$font-size-sm;
+  font-weight: tokens.$font-weight-semibold;
+  border: 0.0625rem solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.branding-tab__action-button {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.branding-tab__action-button--primary {
+  background: var(--color-brand-primary);
+  border: none;
+  color: contrast-color(var(--color-brand-primary));
+}
+
+.branding-tab__action-button--primary:hover:not(:disabled) {
+  background: var(--color-brand-primary-light);
+}
+
+.branding-tab__action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.branding-tab__spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/spinner.svg');
+}

@@ -31,11 +31,11 @@ body:
       label: Target Component
       description: Please select the target component and add the corresponding labels. Multiple selections possible.
       options:
-      - Control Panel
-      - Overlays
-      - Backend
-      - Deployment / Infrastructure
-      - Documentation
+        - Control Panel
+        - Overlays
+        - Backend
+        - Deployment / Infrastructure
+        - Documentation
       multiple: true
     validations:
       required: true
@@ -44,13 +44,13 @@ body:
       label: Affected Features
       description: Please select all overlays or features this would complement.
       options:
-      - Control Panel
-      - Score-Box Overlay
-      - Map-Screen Overlay
-      - Commentator-Box Overlay
-      - Info-Box Overlay
-      - SignalR Updates
-      - Settings / Configuration
+        - Control Panel
+        - Score-Box Overlay
+        - Map-Screen Overlay
+        - Commentator-Box Overlay
+        - Info-Box Overlay
+        - SignalR Updates
+        - Settings / Configuration
       multiple: true
     validations:
       required: true

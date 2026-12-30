@@ -8,15 +8,15 @@ body:
       label: Affected Documentation
       description: What Documentation is affected? Multiple selections possible.
       options:
-      - README
-      - CONTRIBUTING
-      - Setup Instructions
-      - API Documentation
-      - Overlay Configuration
-      - Deployment Guide
-      - Code Comments
-      - Streamer Manual
-      - Other (Describe below)
+        - README
+        - CONTRIBUTING
+        - Setup Instructions
+        - API Documentation
+        - Overlay Configuration
+        - Deployment Guide
+        - Code Comments
+        - Streamer Manual
+        - Other (Describe below)
       multiple: true
     validations:
       required: true

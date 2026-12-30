@@ -8,9 +8,7 @@
     [class.hidden]="duration <= 0"
     (click)="dismissBtnClick($event)"
   >
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <path d="M18 6L6 18M6 6l12 12" />
-    </svg>
+    <span class="notification-dismiss-icon" aria-hidden="true"></span>
   </button>
 
   <div class="notification-timer" [class.hidden]="duration <= 0" #ntfTimer></div>

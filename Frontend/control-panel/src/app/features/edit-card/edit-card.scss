@@ -2,7 +2,7 @@
 
 .edit-menu {
   width: 100%;
-  max-width: 320px;
+  max-width: 20rem;
   max-height: 60vh;
   overflow-y: auto;
   display: flex;
@@ -11,10 +11,10 @@
   gap: tokens.$space-4;
   padding: tokens.$space-5;
   background: var(--surface-elevated-2);
-  border: 1px solid var(--surface-border-strong);
+  border: 0.0625rem solid var(--surface-border-strong);
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-xl);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(1rem);
   animation: fade-in var(--transition-base) ease-out;
   z-index: 10;
 }
@@ -33,19 +33,19 @@
   justify-content: center;
   aspect-ratio: 1;
   padding: tokens.$space-4;
-  border: 2px solid var(--surface-border);
+  border: 0.125rem solid var(--surface-border);
   border-radius: var(--radius-xl);
   background: var(--surface-base);
   transition: all var(--transition-fast);
   cursor: pointer;
   min-width: 0;
-  min-height: 60px;
+  min-height: 3.75rem;
 }
 
 .edit-menu__mode-button:hover {
   border-color: var(--color-brand-primary);
   background: var(--surface-hover);
-  transform: translateY(-2px);
+  transform: translateY(-0.125rem);
 }
 
 .edit-menu__mode-button:active {
@@ -53,22 +53,20 @@
 }
 
 .edit-menu__mode-button:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
 }
 
-.edit-menu__mode-button img,
-.edit-menu__mode-button svg {
-  width: 32px;
-  height: 32px;
+.edit-menu__mode-button img {
+  width: 2rem;
+  height: 2rem;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.3));
+  filter: drop-shadow(0 0.125rem 0.25rem rgb(0 0 0 / 0.3));
   transition: filter var(--transition-fast);
 }
 
-.edit-menu__mode-button:hover img,
-.edit-menu__mode-button:hover svg {
-  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.4));
+.edit-menu__mode-button:hover img {
+  filter: drop-shadow(0 0.25rem 0.5rem rgb(0 0 0 / 0.4));
 }
 
 .edit-menu__mode-button--delete {
@@ -79,7 +77,7 @@
     border-color: var(--color-error);
     background: var(--color-error) / 15%;
     color: var(--color-error);
-    box-shadow: 0 0 0 2px var(--color-error) / 30%;
+    box-shadow: 0 0 0 0.125rem var(--color-error) / 30%;
   }
 
   &:focus-visible {
@@ -87,17 +85,17 @@
   }
 
   img,
-  svg {
+  .edit-menu__delete-icon {
     color: var(--color-error);
     stroke: var(--color-error);
   }
 }
 
 .edit-menu__mode-image {
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.3));
+  filter: drop-shadow(0 0.125rem 0.25rem rgb(0 0 0 / 0.3));
   transition: filter var(--transition-fast);
 }
 
@@ -105,9 +103,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--surface-border);
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-xl);
   background: var(--surface-base);
   color: var(--text-tertiary);
@@ -119,7 +117,7 @@
   border-color: var(--surface-border-strong);
   background: var(--surface-hover);
   color: var(--text-primary);
-  transform: translateY(-2px);
+  transform: translateY(-0.125rem);
 }
 
 .edit-menu__close:active {
@@ -127,17 +125,37 @@
 }
 
 .edit-menu__close:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--focus-ring);
+  outline-offset: 0.125rem;
 }
 
-.edit-menu__close svg {
-  width: 24px;
-  height: 24px;
+.edit-menu__close-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.edit-menu__delete-icon,
+.edit-menu__close-icon {
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+}
+
+.edit-menu__delete-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  mask-image: url('/assets/misc/delete.svg');
+}
+
+.edit-menu__close-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  mask-image: url('/assets/misc/close-dismiss.svg');
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 480px) {
+@media (max-width: 30rem) {
   .edit-menu {
     padding: tokens.$space-4;
     max-width: calc(100% - 1rem);
@@ -152,19 +170,18 @@
 
   .edit-menu__mode-button {
     padding: tokens.$space-3;
-    min-height: 50px;
+    min-height: 3.125rem;
   }
 
   .edit-menu__mode-button img,
-  .edit-menu__mode-button svg,
   .edit-menu__mode-image {
-    width: 24px;
-    height: 24px;
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .edit-menu__close {
-    width: 40px;
-    height: 40px;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }
 

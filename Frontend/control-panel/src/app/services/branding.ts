@@ -1,11 +1,4 @@
-import {
-  afterNextRender,
-  effect,
-  inject,
-  Injectable,
-  signal,
-  WritableSignal,
-} from '@angular/core';
+import { afterNextRender, effect, inject, Injectable, signal, WritableSignal } from '@angular/core';
 import { Branding, DEFAULT_BRANDING } from '../models/branding';
 import { BrandingApi } from './branding-api';
 import { LogService } from './log';
@@ -48,8 +41,7 @@ export class BrandingService {
     return this._api.updateBranding(branding).pipe(
       tap({
         next: (updated) => this.branding.set(updated),
-        error: (err: unknown) =>
-          this._log.error('Branding update request failed', err, branding),
+        error: (err: unknown) => this._log.error('Branding update request failed', err, branding),
       }),
     );
   }

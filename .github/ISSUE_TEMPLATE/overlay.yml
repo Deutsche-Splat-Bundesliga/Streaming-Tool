@@ -8,13 +8,13 @@ body:
       label: Affected Overlay
       description: Please select the overlay that this enhancement targets.
       options:
-      - Score-Box
-      - Map-Screen
-      - Commentator-Box
-      - Info-Box
-      - Starting Screen
-      - Ending Screen
-      - New Overlay
+        - Score-Box
+        - Map-Screen
+        - Commentator-Box
+        - Info-Box
+        - Starting Screen
+        - Ending Screen
+        - New Overlay
     validations:
       required: true
   - type: textarea
@@ -63,11 +63,11 @@ body:
       label: Integration Points
       description: Please select all integration points. Multiple selections possible.
       options:
-      - Needs Control Panel controls
-      - Needs new database fields
-      - Needs new SignalR messages
-      - Needs CSS / Styling updates
-      - Needs OBS browser source configuration docs
+        - Needs Control Panel controls
+        - Needs new database fields
+        - Needs new SignalR messages
+        - Needs CSS / Styling updates
+        - Needs OBS browser source configuration docs
       multiple: true
     validations:
       required: true

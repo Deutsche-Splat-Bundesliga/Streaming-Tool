@@ -7,7 +7,7 @@
 
 .dashboard {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
   gap: tokens.$space-6;
   padding: tokens.$space-6;
   align-content: start;
@@ -25,13 +25,13 @@
   justify-content: center;
   gap: tokens.$space-4;
   aspect-ratio: 16 / 9;
-  min-height: 220px;
-  max-width: 400px;
+  min-height: 13.75rem;
+  max-width: 25rem;
   width: 100%;
   margin: 0;
   align-self: start;
   justify-self: center;
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-2xl);
   background: var(--surface-elevated);
   color: var(--text-tertiary);
@@ -57,7 +57,7 @@
 .dashboard__add-map:hover {
   border-color: var(--color-brand-primary);
   color: var(--color-brand-primary);
-  transform: translateY(-2px);
+  transform: translateY(-0.125rem);
   box-shadow: var(--shadow-lg);
 }
 
@@ -66,8 +66,8 @@
 }
 
 .dashboard__add-map:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--color-brand-primary);
+  outline-offset: 0.125rem;
 }
 
 .dashboard__add-map:active {
@@ -75,11 +75,16 @@
 }
 
 .dashboard__add-icon {
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   stroke-width: 1.5;
   transition: transform var(--transition-fast);
   z-index: 1;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/plus.svg');
 }
 
 .dashboard__add-map:hover .dashboard__add-icon {
@@ -100,17 +105,22 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 300px;
+  min-height: 18.75rem;
   padding: tokens.$space-12;
   text-align: center;
   color: var(--text-tertiary);
 }
 
-.dashboard__empty svg {
-  width: 80px;
-  height: 80px;
+.dashboard__empty-icon {
+  width: 5rem;
+  height: 5rem;
   margin-bottom: tokens.$space-4;
   opacity: 0.5;
+  display: inline-block;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: currentColor;
+  mask-image: url('/assets/misc/folder.svg');
 }
 
 .dashboard__empty-text {

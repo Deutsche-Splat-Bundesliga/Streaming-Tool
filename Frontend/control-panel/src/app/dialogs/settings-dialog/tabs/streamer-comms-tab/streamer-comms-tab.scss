@@ -1,0 +1,45 @@
+@use '../../../../../_design-tokens.scss' as tokens;
+
+input {
+  width: 24rem;
+}
+
+.streamer-comms-tab {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-6;
+}
+
+.streamer-comms-tab__title {
+  margin: 0 0 tokens.$space-3 0;
+  font-size: tokens.$font-size-lg;
+  font-weight: tokens.$font-weight-semibold;
+  color: var(--text-primary);
+}
+
+.streamer-comms-tab__section {
+  display: grid;
+  gap: tokens.$space-4;
+  margin-right: auto;
+}
+
+.streamer-comms-tab__field--inline {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: start;
+  gap: tokens.$space-1;
+}
+
+.streamer-comms-tab__label--inline {
+  text-transform: none;
+  font-size: tokens.$font-size-base;
+  font-weight: tokens.$font-weight-medium;
+  color: var(--text-primary);
+}
+
+.streamer-comms-tab__input-group {
+  display: flex;
+  padding-top: tokens.$space-3;
+  flex-flow: column nowrap;
+  gap: tokens.$space-3;
+}

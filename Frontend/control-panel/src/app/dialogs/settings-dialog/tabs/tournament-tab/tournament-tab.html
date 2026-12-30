@@ -1,0 +1,80 @@
+<main *transloco="let t" class="tournament-tab">
+  <h2 class="tournament-tab__title">{{ t('text.tourney-settings') }}</h2>
+
+  <div class="tournament-tab__section">
+    <!-- Tournament Format -->
+    <div class="tournament-tab__field tournament-mode-field">
+      <label class="dialog-label">{{ t('text.tourney-format') }}</label>
+      <div
+        class="tournament-tab__mode-buttons"
+        role="radiogroup"
+        [attr.aria-label]="t('text.tourney-format')"
+      >
+        <button
+          class="tournament-tab__mode-button"
+          [class.tournament-tab__mode-button--active]="!state().isLeague"
+          (click)="stateService.update({ isLeague: false })"
+          [attr.aria-pressed]="!state().isLeague"
+          role="radio"
+          type="button"
+        >
+          <span>{{ t('button.standard') }}</span>
+          <span class="tournament-tab__mode-button__desc">{{
+            t('text.standard-format-desc')
+          }}</span>
+        </button>
+        <button
+          class="tournament-tab__mode-button"
+          [class.tournament-tab__mode-button--active]="state().isLeague"
+          (click)="stateService.update({ isLeague: true })"
+          [attr.aria-pressed]="state().isLeague"
+          role="radio"
+          type="button"
+        >
+          <span>{{ t('button.league') }}</span>
+          <span class="tournament-tab__mode-button__desc">{{ t('text.league-format-desc') }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Start Time -->
+    <div class="tournament-tab__field">
+      <label class="dialog-label" for="start-time">{{ t('text.start-time') }}</label>
+      <input
+        id="start-time"
+        class="dialog-input"
+        type="datetime-local"
+        [ngModel]="state().startTime"
+        (ngModelChange)="stateService.update({ startTime: $event })"
+        [attr.aria-label]="t('text.start-time')"
+      />
+      <span class="dialog-hint">{{ t('text.start-time-hint') }}</span>
+    </div>
+  </div>
+
+  <!-- Import / Export -->
+  <div class="tournament-tab__actions">
+    <button class="tournament-tab__action-button" (click)="exportSetData()" type="button">
+      <span
+        class="tournament-tab__action-icon tournament-tab__action-icon--download"
+        aria-hidden="true"
+      ></span>
+      <span>{{ t('button.export-to-json') }}</span>
+    </button>
+    <label class="tournament-tab__action-button" for="file-upload-input" type="button">
+      <span
+        class="tournament-tab__action-icon tournament-tab__action-icon--upload"
+        aria-hidden="true"
+      ></span>
+      <span>{{ t('button.import-from-json') }}</span>
+    </label>
+    <input
+      id="file-upload-input"
+      type="file"
+      accept="application/json"
+      (change)="importSetData($event)"
+      class="tournament-tab__file-input"
+      aria-hidden="true"
+    />
+  </div>
+</main>

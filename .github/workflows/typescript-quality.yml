@@ -4,44 +4,44 @@
 name: TypeScript Code Quality CI
 
 permissions:
-    contents: read
+  contents: read
 
 env:
-    FRONTEND_PATH: ./Frontend/control-panel
+  FRONTEND_PATH: ./Frontend/control-panel
 
 defaults:
-    run:
-        shell: bash
+  run:
+    shell: bash
 
 on:
-    push:
-        branches: ["master"]
-    pull_request:
-        branches: ["master"]
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
 
 concurrency:
-    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-    typescript-quality-check:
-        runs-on: ubuntu-latest
+  typescript-quality-check:
+    runs-on: ubuntu-latest
 
-        strategy:
-            matrix:
-                node-version: [26.x]
+    strategy:
+      matrix:
+        node-version: [26.x]
 
-        steps:
-            - uses: actions/checkout@v7
-            - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v7
-              with:
-                  node-version: ${{ matrix.node-version }}
-                  cache: "npm"
-                  cache-dependency-path: ${{ env.FRONTEND_PATH }}/package-lock.json
-            - name: Install dependencies
-              run: npm ci
-              working-directory: ${{ env.FRONTEND_PATH }}
-            - name: Check TypeScript code quality
-              run: npm run code-quality -- --format gha
-              working-directory: ${{ env.FRONTEND_PATH }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "npm"
+          cache-dependency-path: ${{ env.FRONTEND_PATH }}/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ${{ env.FRONTEND_PATH }}
+      - name: Check TypeScript code quality
+        run: npm run code-quality -- --format gha
+        working-directory: ${{ env.FRONTEND_PATH }}

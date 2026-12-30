@@ -2,8 +2,8 @@
 @use '../../../_design-tokens.scss' as tokens;
 
 .change-colors-dialog {
-  min-width: 360px;
-  max-width: 560px;
+  min-width: 22.5rem;
+  max-width: 35rem;
 }
 
 .change-colors-dialog__form {
@@ -38,7 +38,6 @@
   margin: 0;
   font-size: tokens.$font-size-sm;
   color: var(--text-muted);
-  padding-left: tokens.$space-6; /* Align with toggle text */
 }
 
 .change-colors-dialog__subsection-title {
@@ -62,7 +61,7 @@
   gap: tokens.$space-4;
   padding: tokens.$space-3 tokens.$space-4;
   background: var(--surface-base);
-  border: 1px solid var(--surface-border);
+  border: 0.0625rem solid var(--surface-border);
   border-radius: var(--radius-lg);
   transition: all var(--transition-fast);
 }
@@ -72,6 +71,11 @@
   background: var(--surface-hover);
 }
 
+.change-colors-dialog__color-item--active {
+  border-color: var(--color-brand-primary) / 40%;
+  background: var(--color-brand-primary) / 15%;
+}
+
 .change-colors-dialog__color-preview {
   display: flex;
   gap: tokens.$space-2;
@@ -79,17 +83,17 @@
 }
 
 .change-colors-dialog__color-swatch {
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   border-radius: var(--radius-md);
-  border: 2px solid var(--surface-border);
+  border: 0.125rem solid var(--surface-border);
   box-shadow: var(--shadow-sm);
 }
 
 .change-colors-dialog__color-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0.125rem;
   min-width: 0;
   flex: 1;
 }
@@ -116,11 +120,11 @@
 }
 
 .change-colors-dialog__close-button {
-  min-width: 100px;
+  min-width: 6.25rem;
 }
 
 /* Responsive */
-@media (max-width: 480px) {
+@media (max-width: 30rem) {
   .change-colors-dialog {
     min-width: 100%;
     max-width: 100%;

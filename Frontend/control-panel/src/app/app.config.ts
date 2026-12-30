@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
 
     {
       provide: MAT_DIALOG_DEFAULT_OPTIONS,
-      useValue: { ...new MatDialogConfig(), hasBackdrop: true },
+      useValue: { ...new MatDialogConfig(), hasBackdrop: true, width: 'min(1600px, 98vw)' },
     },
     {
       provide: OVERLAY_DEFAULT_CONFIG,

@@ -2,13 +2,13 @@
 
 ## Stack
 
-| Component | Technology |
-|---|---|
-| Framework | .NET 9.0 / NUnit 4.2.2 |
-| Database | Microsoft.EntityFrameworkCore.InMemory 9.0.4 |
-| Mocking | Moq 4.20.72 |
-| Test Adapter | NUnit3TestAdapter 4.6.0 |
-| Coverage | coverlet.collector 6.0.2 |
+| Component    | Technology                                   |
+| ------------ | -------------------------------------------- |
+| Framework    | .NET 9.0 / NUnit 4.2.2                       |
+| Database     | Microsoft.EntityFrameworkCore.InMemory 9.0.4 |
+| Mocking      | Moq 4.20.72                                  |
+| Test Adapter | NUnit3TestAdapter 4.6.0                      |
+| Coverage     | coverlet.collector 6.0.2                     |
 
 ---
 
@@ -62,18 +62,18 @@ Bestanden!   : Fehler:     0, erfolgreich:    15, übersprungen:     0, gesamt: 
 
 Tests `BroadcastStateService` against an isolated in-memory database. Each `[SetUp]` creates a new `DbContextOptions` with a unique database name (`Guid.NewGuid().ToString()`), so tests never share state.
 
-| Test | What it verifies |
-|---|---|
+| Test                                                            | What it verifies                                                                                                                           |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GetStateAsync_WhenNoStateExists_CreatesAndReturnsDefaultState` | When the DB is empty, a new singleton row (Id=1) is created with the default values (`"Team Alpha"`, `"Team Bravo"`, `AlphaIsLeft = true`) |
-| `GetStateAsync_WhenStateExists_ReturnsPersisted` | When a row already exists, its persisted values are returned unchanged |
-| `GetStateAsync_ReturnsMapsOrderedByOrder` | Maps are always returned sorted by `Order`, regardless of insertion order |
-| `UpdateStateAsync_UpdatesAllFields` | All scalar fields (team names, scores, streamer, commentators, visibility flags, season, division) are written correctly |
-| `UpdateStateAsync_PersistsChangesToDatabase` | Changes are flushed to the database and readable on the next query |
-| `UpdateStateAsync_AddsNewMaps` | Maps with an empty `Id` are added; the returned DTO contains all new maps |
-| `UpdateStateAsync_UpdatesExistingMap` | A map that already exists (matched by GUID) has its fields updated in place |
-| `UpdateStateAsync_RemovesMapsNotInDto` | Maps present in the database but absent from the DTO are deleted |
-| `UpdateStateAsync_MapsOrderedByOrder` | Maps passed in arbitrary order are inserted and returned sorted by `Order` |
-| `UpdateStateAsync_NewMapWithEmptyId_GetsGeneratedId` | A map submitted with `Id = ""` receives an auto-generated non-empty GUID |
+| `GetStateAsync_WhenStateExists_ReturnsPersisted`                | When a row already exists, its persisted values are returned unchanged                                                                     |
+| `GetStateAsync_ReturnsMapsOrderedByOrder`                       | Maps are always returned sorted by `Order`, regardless of insertion order                                                                  |
+| `UpdateStateAsync_UpdatesAllFields`                             | All scalar fields (team names, scores, streamer, commentators, visibility flags, season, division) are written correctly                   |
+| `UpdateStateAsync_PersistsChangesToDatabase`                    | Changes are flushed to the database and readable on the next query                                                                         |
+| `UpdateStateAsync_AddsNewMaps`                                  | Maps with an empty `Id` are added; the returned DTO contains all new maps                                                                  |
+| `UpdateStateAsync_UpdatesExistingMap`                           | A map that already exists (matched by GUID) has its fields updated in place                                                                |
+| `UpdateStateAsync_RemovesMapsNotInDto`                          | Maps present in the database but absent from the DTO are deleted                                                                           |
+| `UpdateStateAsync_MapsOrderedByOrder`                           | Maps passed in arbitrary order are inserted and returned sorted by `Order`                                                                 |
+| `UpdateStateAsync_NewMapWithEmptyId_GetsGeneratedId`            | A map submitted with `Id = ""` receives an auto-generated non-empty GUID                                                                   |
 
 > [!NOTE]
 > The singleton design of `BroadcastStateEntity` (always `Id = 1`) means `GetOrCreateStateAsync` either fetches the existing row or inserts a new one. Tests that rely on a pre-existing row seed it directly via `_db.BroadcastStates.Add(...)` before calling the service.
@@ -84,13 +84,13 @@ Tests `BroadcastStateService` against an isolated in-memory database. Each `[Set
 
 Tests `BroadcastController` using the real `BroadcastStateService` (backed by in-memory EF Core) and a mocked `IHubContext<OverlayHub, IOverlayClient>`.
 
-| Test | What it verifies |
-|---|---|
-| `GetState_ReturnsOkWithState` | `GET /api/broadcast/state` returns an `OkObjectResult` containing a `BroadcastStateDto` |
-| `GetState_ReturnsCurrentBroadcastState` | The returned DTO reflects the current state (defaults: `"Team Alpha"`, `"Team Bravo"`) |
-| `UpdateState_ReturnsOkWithUpdatedState` | `POST /api/broadcast/state` returns `200 OK` with the updated DTO |
-| `UpdateState_NotifiesAllOverlayClients` | `hub.Clients.All.BroadcastStateUpdated(...)` is called exactly once after each update |
-| `UpdateState_SendsUpdatedStateToOverlayClients` | The state passed to the SignalR notification matches the DTO that was submitted |
+| Test                                            | What it verifies                                                                        |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `GetState_ReturnsOkWithState`                   | `GET /api/broadcast/state` returns an `OkObjectResult` containing a `BroadcastStateDto` |
+| `GetState_ReturnsCurrentBroadcastState`         | The returned DTO reflects the current state (defaults: `"Team Alpha"`, `"Team Bravo"`)  |
+| `UpdateState_ReturnsOkWithUpdatedState`         | `POST /api/broadcast/state` returns `200 OK` with the updated DTO                       |
+| `UpdateState_NotifiesAllOverlayClients`         | `hub.Clients.All.BroadcastStateUpdated(...)` is called exactly once after each update   |
+| `UpdateState_SendsUpdatedStateToOverlayClients` | The state passed to the SignalR notification matches the DTO that was submitted         |
 
 > [!NOTE]
 > The mock setup chains `IHubContext → IHubClients<IOverlayClient> → IOverlayClient`. `_hubClientsMock.Setup(x => x.All).Returns(_overlayClientMock.Object)` wires the `.All` property so that `hub.Clients.All.BroadcastStateUpdated(...)` resolves to the mock without requiring a real SignalR connection.

@@ -61,7 +61,7 @@ app-resizable-text {
   height: 2.25rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  filter: drop-shadow(1px 0 1px var(--text-border-color))
-    drop-shadow(0 1px 1px var(--text-border-color)) drop-shadow(-1px 0 1px var(--text-border-color))
-    drop-shadow(0 -1px 1px var(--text-border-color));
+  filter: drop-shadow(0.0625rem 0 0.0625rem var(--text-border-color))
+    drop-shadow(0 0.0625rem 0.0625rem var(--text-border-color)) drop-shadow(-0.0625rem 0 0.0625rem var(--text-border-color))
+    drop-shadow(0 -0.0625rem 0.0625rem var(--text-border-color));
 }

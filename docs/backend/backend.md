@@ -86,30 +86,30 @@ The entire Broadcast State is held in the database as **a single row** (`Broadca
 
 ### `BroadcastStates` (1 Column)
 
-| Column               | Type       | Description                                                                    |
-| -------------------- | ---------- | ------------------------------------------------------------------------------ |
-| `Id`                 | `int`      | Always `1` (Singleton)                                                         |
-| `TeamAlphaName`      | `string`   | Name Team Alpha                                                                |
-| `TeamBravoName`      | `string`   | Name Team Bravo                                                                |
-| `AlphaIsLeft`        | `bool`     | Side Display Alpha                                                             |
-| `ScoreAlpha`         | `int`      | Point Score Alpha                                                              |
-| `ScoreBravo`         | `int`      | Point Score Bravo                                                              |
-| `Streamer`           | `string`   | Streamer Name                                                                  |
-| `Commentator1/2`     | `string`   | Commentator Names                                                              |
-| `ShowMapScreen`      | `bool`     | Overlay Visibility                                                             |
-| `ShowScoreBox`       | `bool`     |                                                                                |
-| `ShowCommentatorBox`       | `bool`      |                                                                                |
-| `ShowCommentatorBoxManualMode` | `bool?`  | `null` in automatic mode, `true`/`false` in manual mode                      |
-| `ShowInfobox`              | `bool`      |                                                                                |
-| `Season`                   | `int`       | Current Season                                                                 |
-| `Division`                 | `int`       | Current Division                                                               |
-| `Week`                     | `int`       | Current Week                                                                   |
-| `StartTime`                | `DateTime`  | Start time of the next match                                                   |
-| `CurrentColorsId`    | `int`      | Current id of the displayed match colors                                       |
-| `ColorLockActive`    | `boolean`  |                                                                                |
-| `IsLeague`           | `boolean`  | Boolean that defines if the current bracket format is a league or a tournament |
-| `TournamentName`     | `string`   |                                                                                |
-| `BracketName`        | `string`   |                                                                                |
+| Column                         | Type       | Description                                                                    |
+| ------------------------------ | ---------- | ------------------------------------------------------------------------------ |
+| `Id`                           | `int`      | Always `1` (Singleton)                                                         |
+| `TeamAlphaName`                | `string`   | Name Team Alpha                                                                |
+| `TeamBravoName`                | `string`   | Name Team Bravo                                                                |
+| `AlphaIsLeft`                  | `bool`     | Side Display Alpha                                                             |
+| `ScoreAlpha`                   | `int`      | Point Score Alpha                                                              |
+| `ScoreBravo`                   | `int`      | Point Score Bravo                                                              |
+| `Streamer`                     | `string`   | Streamer Name                                                                  |
+| `Commentator1/2`               | `string`   | Commentator Names                                                              |
+| `ShowMapScreen`                | `bool`     | Overlay Visibility                                                             |
+| `ShowScoreBox`                 | `bool`     |                                                                                |
+| `ShowCommentatorBox`           | `bool`     |                                                                                |
+| `ShowCommentatorBoxManualMode` | `bool?`    | `null` in automatic mode, `true`/`false` in manual mode                        |
+| `ShowInfobox`                  | `bool`     |                                                                                |
+| `Season`                       | `int`      | Current Season                                                                 |
+| `Division`                     | `int`      | Current Division                                                               |
+| `Week`                         | `int`      | Current Week                                                                   |
+| `StartTime`                    | `DateTime` | Start time of the next match                                                   |
+| `CurrentColorsId`              | `int`      | Current id of the displayed match colors                                       |
+| `ColorLockActive`              | `boolean`  |                                                                                |
+| `IsLeague`                     | `boolean`  | Boolean that defines if the current bracket format is a league or a tournament |
+| `TournamentName`               | `string`   |                                                                                |
+| `BracketName`                  | `string`   |                                                                                |
 
 ### `MapStates` (0..N Columns)
 
