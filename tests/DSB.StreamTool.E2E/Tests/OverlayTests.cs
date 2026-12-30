@@ -20,7 +20,7 @@ public partial class OverlayTests : PageTest
     {
         var settingsButton = Page.Locator(".sidebar__button[aria-label='Settings']");
         await settingsButton.ClickAsync();
-        await Expect(Page.Locator(".settings-dialog")).ToBeVisibleAsync();
+        await Expect(Page.Locator("main.settings-dialog")).ToBeVisibleAsync();
     }
 
     /// <summary>
